@@ -18,13 +18,14 @@ Arabic RTL static site for student/knowledge services. Customers build a custom 
 | `tools/update-csp.py` | Recomputes CSP script hashes for both HTML files. |
 | `manifest.webmanifest`, `sw.js`, `icons/` | PWA (installable app, offline). |
 | `netlify.toml` | Netlify headers, and 404s for dev files. |
-| `_headers`, `tools/build-pages.sh` | Cloudflare Pages: security headers, and a build that copies only site files to `dist/` (gitignored). |
+| `_headers`, `tools/build-pages.sh`, `wrangler.jsonc` | Cloudflare: security headers, a build that copies only site files to `dist/` (gitignored), and the Worker config that serves `dist/` as static assets. |
 
 ## Links and hosting
 
-- Official site: https://zubdat-alafkar.netlify.app/ — Netlify deploys `main` automatically on every merge.
-- GitHub Pages still publishes `main` at https://mff593396-gif.github.io/-/ . It hosts the points tool at `/tools/points-signer.html`, and the site redirects its visitors to Netlify with `location.hash` kept. The tool stays on the GitHub origin because the owner's key and ledger are stored there.
-- **Moving to Cloudflare Pages (in progress).** Step 1 (this branch): `_headers` and `tools/build-pages.sh`; the owner creates the Pages project (build command `sh tools/build-pages.sh`, output `dist`). Step 2, once the owner sends the real `*.pages.dev` URL: make it the official URL (canonical, og tags, `SITE` in the points tool), redirect github.io there, and redirect the Netlify host there while carrying the visitor's `kf.*` localStorage in the hash so logins, orders and points survive (see skill `static-hosting-moves`). Keep the Netlify site alive for a few weeks after.
+- Official site: https://zubdat-alafkar.mff593396.workers.dev/ — a Cloudflare Worker (static assets from `dist/`, see `wrangler.jsonc`) that Cloudflare Workers Builds deploys from `main` on every merge.
+- Netlify (https://zubdat-alafkar.netlify.app/) still deploys `main` and keeps deploy previews for PRs, but its page now redirects visitors to the official site, carrying their `kf.*` localStorage in the hash (`#kf-move=…&then=<old hash>`); the new origin imports it only if it has no `kf.users`/`kf.orders` yet, then restores the old hash. Keep the Netlify site alive for a few weeks.
+- GitHub Pages still publishes `main` at https://mff593396-gif.github.io/-/ . It hosts the points tool at `/tools/points-signer.html`, and the site redirects its visitors to the official site with `location.hash` kept. The tool's `SITE` is the official URL and it auto-upgrades a saved GitHub or Netlify URL. The tool stays on the GitHub origin because the owner's key and ledger are stored there.
+- **Moving to Cloudflare (in progress).** Cloudflare's dashboard now creates a Worker by default (Workers Builds: build command + deploy command), so the site is served as a Worker with static assets: `wrangler.jsonc` (`name` must equal the project name in the dashboard, `zubdat-alafkar`), build command `sh tools/build-pages.sh`, deploy command `npx wrangler deploy`. A Pages project (output `dist`) also works with the same build. `_headers` applies in both. Step 1 merged. Step 2, once the owner sends the real `*.workers.dev` / `*.pages.dev` URL: make it the official URL (canonical, og tags, `SITE` in the points tool), redirect github.io there, and redirect the Netlify host there while carrying the visitor's `kf.*` localStorage in the hash so logins, orders and points survive (see skill `static-hosting-moves`). Keep the Netlify site alive for a few weeks after.
 - Workflow: commit on the session branch, open a PR to `main`, and merge only after the owner asks to publish.
 
 ## Invariants
@@ -57,4 +58,6 @@ Live and working on Netlify: custom orders, login, signed points links (owner te
 
 Merged: PR #8 (prices from 20 SAR, delivery-speed bar, Cloudflare build files).
 
-Open: the redesign (on branch, owner reviews it on the Netlify deploy preview of its PR); Cloudflare Pages move (step 1 merged; step 2 waits for the owner to create the Pages project and send its URL, after the redesign is approved).
+Merged: PR #9 (redesign), PR #10 (scroll reveal, tilted price tiers).
+
+Open: Cloudflare move. Owner is creating the Worker project; step 2 waits for its URL.

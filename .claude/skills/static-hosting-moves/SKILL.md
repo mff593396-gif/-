@@ -35,6 +35,14 @@ Playwright can serve both hosts locally with `context.route('https://old.host/**
 - Rerun the CSP hash script before building, or the copy in `dist/` carries stale hashes and the page script is blocked.
 - Deploy the new host first and learn its real URL (a taken `*.pages.dev` name gets a suffix) before turning on any redirect to it.
 
+## Cloudflare Workers (what the dashboard creates now)
+
+- "Create application" now usually opens a **Worker** form with *Build command*, *Deploy command* (`npx wrangler deploy`) and *Preview command*, not the Pages form with an output directory. A static site works there as a Worker with static assets.
+- Commit `wrangler.jsonc` with `"name"` equal to the project name typed in the dashboard and `"assets": { "directory": "./dist" }`; set the build command to the copy script. Check locally with `npx --yes wrangler@4 deploy --dry-run --config wrangler.jsonc` (no login needed); it lists the asset count.
+- Without a config, `wrangler deploy` may still succeed by publishing the repo root, dev files included. After the config is merged, confirm by opening `<site>/README.md`: it must 404.
+- `_headers` in the assets directory works the same as on Pages. The URL is `<name>.<account-subdomain>.workers.dev`.
+- Merge the config first and confirm the new build before turning on any redirect to it: if that build fails, the old deployment keeps serving and visitors carrying data would land on a page that cannot import it.
+
 ## Carrying visitor data to the new origin
 
 When the old host redirects, it can pack the visitor's own `localStorage` keys (a fixed prefix such as `kf.`) into the URL hash, which never reaches a server: `#move=<encodeURIComponent(JSON)>&then=<old hash>`. The new host's first `<head>` script imports it only when it has no data of its own and only whitelisted keys, then `history.replaceState` to the original hash before the app routes. Keep the old host serving that redirect for a few weeks.

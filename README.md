@@ -2,7 +2,7 @@
 
 موقع خدمات طلابية ومعرفية في ملف واحد: `index.html`. الطلبات تُرسل عبر واتساب، والسعر يُحدد لكل طلب. بيانات كل زائر (الدخول، السلة، الطلبات، النقاط) تُحفظ في متصفحه فقط.
 
-- الموقع: `https://zubdat-alafkar.netlify.app/`
+- الموقع: `https://zubdat-alafkar.mff593396.workers.dev/`
 - أداة تأكيد النقاط (لصاحب المشروع): `https://mff593396-gif.github.io/-/tools/points-signer.html`
   (تبقى على رابط GitHub لأن المفتاح وسجل العملاء محفوظان في متصفحك على هذا الرابط)
 
@@ -16,15 +16,10 @@
 
 ## النشر
 
-- **Netlify** (الرابط الرسمي): مربوط بفرع `main`، وإعداداته في `netlify.toml`. أي دمج في `main` يُنشر خلال ثوانٍ.
-- **Cloudflare Pages** (الرابط الرسمي الجديد، قيد النقل). إعداد المشروع مرة واحدة:
-  1. ادخل dash.cloudflare.com ← **Workers & Pages** ← **Create application** ← تبويب **Pages** ← **Connect to Git**.
-  2. اربط حساب GitHub واختر المستودع `-`، والفرع `main`.
-  3. Framework preset: **None**. Build command: `sh tools/build-pages.sh`. Build output directory: `dist`.
-  4. اسم المشروع: `zubdat-alafkar` ← **Save and Deploy**. بعد دقيقة يصير الموقع على رابط ينتهي بـ `pages.dev`.
-  
-  بعدها نخلي رابط Cloudflare هو الرسمي، وزوار Netlify ينتقلون له مع بياناتهم (الدخول والطلبات والنقاط).
-- **GitHub Pages** يبقى مفعّلاً من `main` لسببين: يستضيف أداة النقاط، ويحوّل زوار الرابط القديم إلى Netlify مع الإبقاء على روابط النقاط.
+- **Cloudflare** (الرابط الرسمي): مشروع `zubdat-alafkar` مربوط بفرع `main`. أي دمج في `main` يُنشر خلال دقيقة أو دقيقتين. إعداداته في `wrangler.jsonc` و `_headers`، والبناء في `tools/build-pages.sh` (ينشر ملفات الموقع فقط).
+  - إذا احتجت تسويه من جديد: dash.cloudflare.com ← **Workers & Pages** ← **Create application** ← **Import a repository** ← المستودع `-` ← اسم المشروع `zubdat-alafkar` ← Build command: `sh tools/build-pages.sh` ← Deploy command: `npx wrangler deploy` ← **Deploy**.
+- **Netlify** (الرابط القديم): ما زال مربوطاً بـ `main`، وصفحته تنقل الزائر للرابط الرسمي **ومعه بياناته** (الدخول والطلبات والنقاط). خلّه شغال كم أسبوع بعد النقل. ويعطيك أيضاً رابط معاينة لكل طلب دمج.
+- **GitHub Pages** يبقى مفعّلاً من `main` لسببين: يستضيف أداة النقاط، ويحوّل زوار الرابط القديم إلى الرابط الرسمي مع الإبقاء على روابط النقاط.
 
 > افتح الموقع من رابطه في Safari أو Chrome. نوافذ المعاينة داخل التطبيقات (مثل معاينة الملفات) لا تحفظ البيانات، فيعمل الدخول فيها حتى تُغلق الصفحة فقط، ويظهر تنبيه بذلك.
 

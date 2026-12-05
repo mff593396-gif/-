@@ -41,6 +41,7 @@ Playwright can serve both hosts locally with `context.route('https://old.host/**
 - Commit `wrangler.jsonc` with `"name"` equal to the project name typed in the dashboard and `"assets": { "directory": "./dist" }`; set the build command to the copy script. Check locally with `npx --yes wrangler@4 deploy --dry-run --config wrangler.jsonc` (no login needed); it lists the asset count.
 - Without a config, `wrangler deploy` may still succeed by publishing the repo root, dev files included. After the config is merged, confirm by opening `<site>/README.md`: it must 404.
 - `_headers` in the assets directory works the same as on Pages. The URL is `<name>.<account-subdomain>.workers.dev`.
+- A branch that adds a Durable Object (`migrations` / new class) fails its Workers Builds preview (`versions upload` cannot apply DO lifecycle changes); only the production `wrangler deploy` after merge creates it. Expect the red preview check, merge, then confirm the production build. Dashboard secrets can only be added once the Worker has code, not while it serves static assets only.
 - Merge the config first and confirm the new build before turning on any redirect to it: if that build fails, the old deployment keeps serving and visitors carrying data would land on a page that cannot import it.
 
 ## Carrying visitor data to the new origin

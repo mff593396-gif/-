@@ -13,7 +13,7 @@ Arabic RTL static site for student/knowledge services. Customers build a custom 
 
 | Path | What |
 |---|---|
-| `index.html` | The whole site: markup, CSS, JS in one file. Hash routes `#about #order #orders #points #faq`. |
+| `index.html` | The whole site: markup, CSS, JS in one file. Hash routes `#about #order #orders #points #faq`. `#about` is the home page: hero with an example order slip, services, steps, prices by delivery speed, why us, FAQ teaser, closing CTA. |
 | `tools/points-signer.html` | Owner-only tool that signs points/status links. Holds the private key in the owner's browser. |
 | `tools/update-csp.py` | Recomputes CSP script hashes for both HTML files. |
 | `manifest.webmanifest`, `sw.js`, `icons/` | PWA (installable app, offline). |
@@ -32,6 +32,8 @@ Arabic RTL static site for student/knowledge services. Customers build a custom 
 - **CSP:** both pages allow only hashed inline scripts. After editing any `<script>`, run `python3 tools/update-csp.py` (check with `--check`). Editing the `kf-points-key` meta needs no rehash.
 - **Points key:** `<meta name="kf-points-key">` in `index.html` holds the owner's real public key (ECDSA P-256). Keep it as is. Points are granted only by signed links verified against it (see skill `signed-links`). Private keys and backup files stay out of the repo.
 - **Orders and prices:** custom orders only. Prices start from 20 SAR (`CONFIG.MIN_PRICE`, also written in page text: search `20 ريال`). The order form has a delivery-speed choice (`URGENCY`): عادي +0% (by size), مستعجل +10% (within 1 to 1.5 days), ضروري +30% (same day). It is stored per order and shown in cart, preview, WhatsApp message and order cards; it resets to عادي after sending. The owner still sends the final price on WhatsApp. Default theme is light (white); dark only when chosen.
+- **Design (Dec 2026 redesign, from the owner's reference screenshots):** paper `#F7F4EE`, deep plum `--plum #2B1858` for featured surfaces (slip, featured cards, footer), gold `--gold #F2AC17` (the logo drop) as accent. Fonts: Alexandria (headings) + Readex Pro (body). Floating pill top bar with inline nav on desktop (`.topnav`, kept in sync by `route()`), drawer on mobile. Line icons are SVG symbols (`i-sum i-cap i-image i-book i-bulb i-tag i-clock i-shield i-bolt i-flame`, `drop-mark`); emojis remain only in the WhatsApp message. Owner asked that it must not look AI-made: no invented stats or claims, no eyebrow labels, numbers only on the real 4-step sequence.
+- **Hero motion:** one CSS-only load sequence (skill `css-load-sequence`): the head script adds `hero-anim` unless reduced motion; headline lines rise, then the slip prints in when 30% visible (IntersectionObserver adds `.play`), the logo drop falls onto the price, `.done` stops replays. Slip speed buttons and price-tier buttons set `state.urgency` (`pick-speed`, `slip-order`). Prices shown from `startPrice()` via `data-price-of`.
 - **Logo:** inline SVG `<symbol id="logo-mark">` (purple single-stroke «خ» via `currentColor`, gold drop). Icons in `icons/` are rendered from it (skill `logo-to-svg`). When cached files change, bump `VERSION` in `sw.js`.
 - **Preview-safe:** storage falls back to memory, forms work by button click, intro re-measures on resize (skill `preview-safe-pages`).
 
@@ -52,4 +54,6 @@ Project skill in `.claude/skills/graphify/` (from Graphify-Labs/graphify v0.9.12
 
 Live and working on Netlify: custom orders, login, signed points links (owner tested successfully), new logo, installable PWA. Last merged PR: #6.
 
-Open: prices from 20 SAR and the delivery-speed bar (done on branch, awaiting publish); Cloudflare Pages move (step 1 done, step 2 waits for the owner's URL); a redesign from reference sites the owner will send.
+Merged: PR #8 (prices from 20 SAR, delivery-speed bar, Cloudflare build files).
+
+Open: the redesign (on branch, owner reviews it on the Netlify deploy preview of its PR); Cloudflare Pages move (step 1 merged; step 2 waits for the owner to create the Pages project and send its URL, after the redesign is approved).

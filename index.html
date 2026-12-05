@@ -7,14 +7,14 @@
   ولا تُحمَّل خطوط أو أنماط إلا من Google Fonts. بعد أي تعديل على السكربتات شغّل:
   python3 tools/update-csp.py
 -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-C5kU/0RNlujr9xipnG1X4lTNdQmNWB/avm5ihxOmdyA=' 'sha256-bs10KswI5bRXzDQEy7uQTGplAHPxo/rlrcb3zxSD/ko='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; manifest-src 'self'; connect-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-KLPiExP2belTDQyh1mr9wJq0tNvMyhVTyPGlfqqbHeo=' 'sha256-0Cx3BJXSGiIfLJAYjXzjlVUhwzAg9WAspSF/XiydOQg='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; manifest-src 'self'; connect-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="no-referrer">
 <!-- مفتاح تأكيد النقاط العام: الصق هنا السطر الذي تعطيك إياه أداة tools/points-signer.html (ليس سراً) -->
 <meta name="kf-points-key" content="P1_4OJz7ZqASYbdhogoQhjXE7dhkNMnQHq4vxdfKp6I.pe02cS6Dnx6bJ2eMv0rK0q2xr0voXsK53V7WPz3bTSg">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>خلاصة الفكرة</title>
 <meta name="description" content="خلاصة الفكرة: ملخصات كتب، بحوث ومشاريع، تصاميم، وزبدة الأفكار التي تغير حياتك.">
-<meta name="theme-color" content="#FFFFFF">
+<meta name="theme-color" content="#F7F4EE">
 <meta name="color-scheme" content="light dark">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -36,10 +36,10 @@
 <meta property="og:image:height" content="1200">
 <meta name="twitter:card" content="summary">
 
-<!-- الخطوط: Baloo Bhaijaan 2 للعناوين (مستدير وحيوي) و Readex Pro للنصوص، مع خطوط النظام كاحتياط عند انقطاع الإنترنت -->
+<!-- الخطوط: Alexandria للعناوين (هندسي واثق) و Readex Pro للنصوص، مع خطوط النظام كاحتياط عند انقطاع الإنترنت -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@600;700;800&family=Readex+Pro:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@600;700;800&family=Readex+Pro:wght@400;500;600;700&display=swap">
 
 <link rel="canonical" href="https://zubdat-alafkar.netlify.app/">
 
@@ -52,6 +52,8 @@
       location.replace('https://zubdat-alafkar.netlify.app/' + location.hash);
       return;
     }
+    // حركة الافتتاح تُجهَّز قبل أول رسم، فلا يظهر المحتوى ثم يختفي
+    try { if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('hero-anim'); } catch (e) {}
     var t = null;
     try { t = JSON.parse(localStorage.getItem('kf.theme')); } catch (e) {}
     if (t !== 'dark') t = 'light';
@@ -62,22 +64,31 @@
 <style>
 /* =========================================================
    1) رموز التصميم (Design Tokens)
-   الفكرة: حبر عميق على ورق بارد + أصفر "زبدة" كقلم تظليل.
+   الفكرة: ورق دافئ، بنفسجي الشعار العميق للأسطح البارزة، وذهب القطرة للتمييز.
    ========================================================= */
 :root {
-  --paper: #FFFFFF;
+  --paper: #F7F4EE;
   --surface: #FFFFFF;
-  --surface-2: #EEF2F6;
-  --ink: #142538;
-  --ink-2: #4B5D70;
-  --line: #D5DDE5;
-  --butter: #F5C531;
-  --butter-soft: #FBEDB5;
-  --on-butter: #142538;
-  --primary: #142538;
+  --surface-2: #F0EBE2;
+  --ink: #20163A;
+  --ink-2: #5F5873;
+  --line: #E6DFD3;
+  --plum: #2B1858;
+  --plum-2: #3B2577;
+  --on-plum: #F7F2FF;
+  --on-plum-2: rgba(247, 242, 255, .74);
+  --gold: #F2AC17;
+  --gold-deep: #B97D00;
+  --gold-soft: #FCEFCC;
+  --on-gold: #24123F;
+  /* أسماء قديمة ما زالت مستخدمة في الصفحات الداخلية */
+  --butter: var(--gold);
+  --butter-soft: var(--gold-soft);
+  --on-butter: var(--on-gold);
+  --primary: var(--plum);
+  --on-primary: var(--on-plum);
   --logo-ink: #2E164A;
-  --on-primary: #F3F5F8;
-  --focus: #1E63B5;
+  --focus: #6B46D6;
   --ok: #1D7350;
   --on-ok: #FFFFFF;
   --ok-soft: #DCF0E6;
@@ -85,17 +96,11 @@
   --warn-soft: #FBEFD5;
   --danger: #B42318;
   --danger-soft: #FBE3DF;
-  --shadow-float: 0 18px 48px -20px rgba(20, 37, 56, .35), 0 2px 6px rgba(20, 37, 56, .06);
-  /* طبقات العمق: ارتفاع خفيف للوحات وأقوى للبطاقات البارزة */
-  --elev-1: 0 1px 0 rgba(20, 37, 56, .04), 0 14px 30px -22px rgba(20, 37, 56, .35);
-  --elev-2: 0 2px 0 rgba(20, 37, 56, .05), 0 26px 50px -28px rgba(20, 37, 56, .45);
-  --glow: rgba(245, 197, 49, .22);
-  --floor: rgba(20, 37, 56, .22);
-  /* ألوان جوانب العنوان المجسّم من الأقرب إلى الأبعد */
-  --e1: #3B5370; --e2: #4A6380; --e3: #5A7390; --e4: #6B839F; --e5: #7C93AD; --e6: #8EA3BB;
-  --e-amb: rgba(20, 37, 56, .28);
+  --shadow-float: 0 24px 60px -24px rgba(43, 24, 88, .45), 0 2px 6px rgba(43, 24, 88, .06);
+  --elev-1: 0 1px 0 rgba(43, 24, 88, .03), 0 16px 34px -26px rgba(43, 24, 88, .35);
+  --elev-2: 0 2px 0 rgba(43, 24, 88, .04), 0 34px 60px -32px rgba(43, 24, 88, .55);
 
-  --font-display: "Baloo Bhaijaan 2", "Readex Pro", "Segoe UI", Tahoma, "Geeza Pro", sans-serif;
+  --font-display: "Alexandria", "Readex Pro", "Segoe UI", Tahoma, "Geeza Pro", sans-serif;
   --font-body: "Readex Pro", "Segoe UI", Tahoma, "Geeza Pro", "Noto Sans Arabic", system-ui, sans-serif;
 
   /* سلم طباعي بنسبة 1.25 */
@@ -105,27 +110,25 @@
   --fs-lg: 1.25rem;
   --fs-xl: 1.5625rem;
   --fs-2xl: 1.953rem;
-  --fs-hero: clamp(2.6rem, 7vw, 4.2rem);
 
-  --r-panel: 20px;
-  --r-ctl: 12px;
+  --r-panel: 22px;
+  --r-card: 26px;
+  --r-ctl: 14px;
   --r-seg: 4px;
   --gutter: 16px;
-  --topbar: 64px;
+  --topbar: 78px;
 }
 
-/* الوضع الليلي: فقط عندما يختاره المستخدم من زر الثيم. الافتراضي أبيض */
+/* الوضع الليلي: فقط عندما يختاره المستخدم من زر الثيم. الافتراضي فاتح */
 :root[data-theme="dark"] {
-  --paper: #0D1722; --surface: #142130; --surface-2: #1C2B3C; --ink: #E6EDF4; --ink-2: #9DB0C3;
-  --line: #26384B; --logo-ink: #EDE6F7; --butter-soft: rgba(245, 197, 49, .16); --primary: #F5C531; --on-primary: #142538;
-  --focus: #F5C531; --ok: #5CC99A; --on-ok: #0D1722; --ok-soft: rgba(92, 201, 154, .14);
+  --paper: #130C24; --surface: #1C1332; --surface-2: #241A3F; --ink: #EFEAF8; --ink-2: #ABA1C2;
+  --line: #33285A; --plum: #2E1D60; --plum-2: #3B2777; --gold-soft: rgba(242, 172, 23, .15); --gold-deep: #F2AC17;
+  --logo-ink: #EDE6F7; --primary: var(--gold); --on-primary: #1A0F33;
+  --focus: #F2AC17; --ok: #5CC99A; --on-ok: #0D1722; --ok-soft: rgba(92, 201, 154, .14);
   --warn: #F0B24A; --warn-soft: rgba(240, 178, 74, .14); --danger: #FF8A7A; --danger-soft: rgba(255, 138, 122, .14);
-  --shadow-float: 0 18px 48px -18px rgba(0, 0, 0, .7), 0 2px 6px rgba(0, 0, 0, .3);
+  --shadow-float: 0 24px 60px -20px rgba(0, 0, 0, .75), 0 2px 6px rgba(0, 0, 0, .3);
   --elev-1: 0 1px 0 rgba(255, 255, 255, .03), 0 16px 32px -22px rgba(0, 0, 0, .8);
-  --elev-2: 0 1px 0 rgba(255, 255, 255, .04), 0 28px 54px -26px rgba(0, 0, 0, .9);
-  --glow: rgba(245, 197, 49, .09); --floor: rgba(0, 0, 0, .6);
-  --e1: #AFC0D1; --e2: #8FA3B8; --e3: #71879E; --e4: #566C84; --e5: #40556C; --e6: #2E4157;
-  --e-amb: rgba(0, 0, 0, .55);
+  --elev-2: 0 1px 0 rgba(255, 255, 255, .04), 0 30px 56px -26px rgba(0, 0, 0, .9);
 }
 
 /* =========================================================
@@ -145,7 +148,8 @@ body {
 }
 body.lock { overflow: hidden; }
 h1, h2, h3, h4 { font-family: var(--font-display); line-height: 1.4; margin: 0 0 .5em; font-weight: 800; }
-h2 { font-size: var(--fs-2xl); }
+h3, h4 { font-weight: 700; }
+h2 { font-size: clamp(1.6rem, 3.4vw, 2.4rem); line-height: 1.35; }
 h3 { font-size: var(--fs-lg); }
 p { margin: 0 0 1em; max-width: 68ch; }
 a { color: inherit; }
@@ -157,38 +161,47 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .ltr { direction: ltr; unicode-bidi: isolate; display: inline-block; }
 .muted { color: var(--ink-2); }
 .small { font-size: var(--fs-sm); }
-.wrap { width: 100%; max-width: 1120px; margin-inline: auto; padding-inline: var(--gutter); }
+.wrap { width: 100%; max-width: 1180px; margin-inline: auto; padding-inline: var(--gutter); }
 @media (min-width: 640px) { :root { --gutter: 24px; } }
 
 /* =========================================================
-   3) الشريط العلوي
+   3) الشريط العلوي: شريط عائم مستدير
    ========================================================= */
-.topbar {
-  position: sticky; top: 0; z-index: 40;
-  height: var(--topbar);
-  background: color-mix(in srgb, var(--paper) 86%, transparent);
-  backdrop-filter: saturate(1.4) blur(10px);
-  -webkit-backdrop-filter: saturate(1.4) blur(10px);
-  border-bottom: 1px solid var(--line);
+.topbar { position: sticky; top: 0; z-index: 40; height: var(--topbar); padding-top: 10px; pointer-events: none; }
+.bar {
+  pointer-events: auto; height: 58px; display: flex; align-items: center; gap: 6px;
+  padding-inline: 16px 8px; border-radius: 999px; border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--surface) 90%, transparent);
+  -webkit-backdrop-filter: saturate(1.3) blur(12px); backdrop-filter: saturate(1.3) blur(12px);
+  box-shadow: 0 12px 32px -24px rgba(43, 24, 88, .5);
 }
-@supports not (background: color-mix(in srgb, red 50%, blue)) { .topbar { background: var(--paper); } }
+@supports not (background: color-mix(in srgb, red 50%, blue)) { .bar { background: var(--surface); } }
 /* على الجوال: خلفية صلبة بدل الضبابية لأنها مكلفة أثناء التمرير */
 @media (hover: none), (max-width: 760px) {
-  .topbar { -webkit-backdrop-filter: none; backdrop-filter: none; background: var(--paper); }
+  .bar { -webkit-backdrop-filter: none; backdrop-filter: none; background: var(--surface); }
 }
-.topbar .wrap { height: 100%; display: flex; align-items: center; gap: 10px; }
-.brand { display: flex; align-items: center; gap: 8px; text-decoration: none; font-family: var(--font-display); font-weight: 700; font-size: var(--fs-lg); }
-.logo { width: 34px; height: 42px; flex: none; color: var(--logo-ink); }
-.topbar-actions { margin-inline-start: auto; display: flex; gap: 6px; }
+.brand { display: flex; align-items: center; gap: 8px; text-decoration: none; font-family: var(--font-display); font-weight: 700; font-size: 1.12rem; white-space: nowrap; }
+.logo { width: 28px; height: 35px; flex: none; color: var(--logo-ink); }
+.topnav { display: none; }
+@media (min-width: 1000px) {
+  .topnav { display: flex; gap: 2px; margin-inline: auto; }
+  .topnav a { padding: 8px 14px; border-radius: 999px; text-decoration: none; font-size: var(--fs-sm); font-weight: 600; color: var(--ink-2); }
+  .topnav a:hover { color: var(--ink); background: var(--surface-2); }
+  .topnav a[aria-current="page"] { color: var(--ink); background: var(--gold-soft); }
+}
+.topbar-actions { margin-inline-start: auto; display: flex; gap: 2px; }
+@media (min-width: 1000px) { .topbar-actions { margin-inline-start: 0; } }
+.bar .bar-cta { display: none; }
+@media (min-width: 640px) { .bar .bar-cta { display: inline-flex; margin-inline-start: 4px; } }
 .icon-btn {
-  width: 44px; height: 44px; display: grid; place-items: center; border-radius: var(--r-ctl);
+  width: 42px; height: 42px; display: grid; place-items: center; border-radius: 999px;
   background: transparent; border: 1px solid transparent; cursor: pointer; position: relative; color: var(--ink);
 }
 .icon-btn:hover { background: var(--surface-2); }
-.icon-btn svg { width: 22px; height: 22px; }
+.icon-btn svg { width: 21px; height: 21px; }
 .badge {
-  position: absolute; top: 4px; inset-inline-end: 2px; min-width: 19px; height: 19px; padding: 0 5px;
-  border-radius: 999px; background: var(--butter); color: var(--on-butter); font-size: 11px; font-weight: 700;
+  position: absolute; top: 2px; inset-inline-end: 0; min-width: 19px; height: 19px; padding: 0 5px;
+  border-radius: 999px; background: var(--gold); color: var(--on-gold); font-size: 11px; font-weight: 700;
   display: grid; place-items: center; line-height: 1;
 }
 .badge.bump { animation: bump .35s ease-out; }
@@ -201,7 +214,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
    4) القائمة الجانبية
    ========================================================= */
 .overlay {
-  position: fixed; inset: 0; z-index: 60; background: rgba(8, 15, 25, .5);
+  position: fixed; inset: 0; z-index: 60; background: rgba(22, 12, 44, .5);
   opacity: 0; transition: opacity .25s ease;
 }
 .overlay.show { opacity: 1; }
@@ -244,14 +257,14 @@ button, input, select, textarea { font: inherit; color: inherit; }
    ========================================================= */
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-  min-height: 46px; padding: 10px 18px; border-radius: var(--r-ctl); border: 1px solid transparent;
+  min-height: 46px; padding: 10px 20px; border-radius: 999px; border: 1px solid transparent;
   font-weight: 600; cursor: pointer; text-decoration: none; line-height: 1.3;
   transition: background-color .15s ease, border-color .15s ease, transform .08s ease;
 }
 .btn svg { width: 19px; height: 19px; flex: none; }
 .btn:active:not([disabled]) { transform: translateY(1px); }
 .btn[disabled] { opacity: .45; cursor: not-allowed; }
-.btn-primary { background: var(--primary); color: var(--on-primary); box-shadow: inset 0 -2px 0 rgba(0, 0, 0, .22), 0 8px 18px -10px rgba(20, 37, 56, .55); }
+.btn-primary { background: var(--primary); color: var(--on-primary); box-shadow: 0 10px 22px -12px rgba(43, 24, 88, .7); }
 .btn-primary:hover:not([disabled]) { filter: brightness(1.12); }
 .btn-ghost { background: transparent; border-color: var(--line); }
 .btn-ghost:hover:not([disabled]) { background: var(--surface-2); }
@@ -261,11 +274,16 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .btn-ok:hover:not([disabled]) { filter: brightness(1.08); }
 .btn-danger { background: transparent; color: var(--danger); border-color: var(--line); }
 .btn-danger:hover { background: var(--danger-soft); }
-.btn-sm { min-height: 36px; padding: 6px 12px; font-size: var(--fs-sm); border-radius: 10px; }
+.btn-sm { min-height: 38px; padding: 6px 16px; font-size: var(--fs-sm); }
+.btn-lg { min-height: 54px; padding: 12px 28px; font-size: 1.02rem; }
+.btn-gold { background: var(--gold); color: var(--on-gold); }
+.btn-gold:hover:not([disabled]) { filter: brightness(1.06); }
+.btn-on-plum { background: rgba(255, 255, 255, .08); color: var(--on-plum); border-color: rgba(255, 255, 255, .24); }
+.btn-on-plum:hover { background: rgba(255, 255, 255, .14); }
 .btn-block { width: 100%; }
 .btn-row { display: flex; flex-wrap: wrap; gap: 10px; }
 
-.panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-panel); padding: 20px; box-shadow: var(--elev-1); }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-panel); padding: 20px; }
 @media (min-width: 640px) { .panel { padding: 24px; } }
 .panel + .panel { margin-top: 16px; }
 .panel-title { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
@@ -314,207 +332,215 @@ input.code-input { letter-spacing: .12em; font-weight: 600; text-transform: uppe
 /* =========================================================
    6) الصفحات (Views)
    ========================================================= */
-main { padding-bottom: 96px; }
+main { padding-bottom: 24px; }
 .view { padding-top: 28px; }
 .view:focus { outline: none; }
 .view-head { margin-bottom: 20px; }
-.view-head h1 { font-size: var(--fs-2xl); margin-bottom: 4px; }
+.view-head h1 { font-size: clamp(1.8rem, 4vw, 2.6rem); margin-bottom: 6px; }
+#view-about { padding-top: 0; }
 .view-head p { color: var(--ink-2); margin: 0; }
 
-/* ---------- مشهد الافتتاح: العنوان المجسّم وقطرة الزبدة ---------- */
-.intro { position: relative; }
-.intro.js { height: 280vh; height: 280svh; }
-@media (max-width: 760px) { .intro.js { height: 240vh; height: 240svh; } }
-.intro-stage {
-  position: relative; display: grid; place-items: center; overflow: hidden;
-  min-height: calc(100vh - var(--topbar)); min-height: calc(100svh - var(--topbar));
-  padding-block: 40px 96px; perspective: 1100px;
-}
-.intro.js .intro-stage {
-  position: sticky; top: var(--topbar); min-height: 480px; padding-block: 0;
-  height: calc(100vh - var(--topbar)); height: calc(100svh - var(--topbar));
-}
-.intro-glow { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(55% 45% at 50% 44%, var(--glow), transparent 72%); }
-.scene { position: relative; text-align: center; padding-inline: var(--gutter); transform-style: preserve-3d; }
-.title {
-  margin: 0; font-family: var(--font-display); font-weight: 800; color: var(--ink);
-  font-size: min(13vw, 9.5rem); line-height: 1.35; white-space: nowrap;
-}
-.title-face {
-  display: inline-block; position: relative;
-  text-shadow:
-    -.01em .01em 0 var(--e1), -.02em .02em 0 var(--e2), -.03em .03em 0 var(--e3),
-    -.04em .04em 0 var(--e4), -.05em .05em 0 var(--e5), -.06em .06em 0 var(--e6),
-    -.1em .2em .22em var(--e-amb);
-}
-.bl { display: inline-block; width: 0; height: 0; vertical-align: baseline; }
-@media (max-width: 760px) {
-  .title-face { text-shadow: -.015em .015em 0 var(--e1), -.03em .03em 0 var(--e3), -.045em .045em 0 var(--e5), -.08em .16em .18em var(--e-amb); }
-}
-.floor { width: min(72%, 680px); height: 26px; margin: -.1em auto 0; background: radial-gradient(closest-side, var(--floor), transparent); }
+/* ---------- الواجهة ---------- */
+.hero { padding-block: 24px 56px; }
+.hero-grid { display: grid; gap: 44px; align-items: center; }
+@media (min-width: 960px) { .hero { padding-block: 56px 96px; } .hero-grid { grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr); gap: 56px; } }
+.hero-title { font-size: clamp(2.5rem, 6.6vw, 4.7rem); line-height: 1.22; margin: 0 0 22px; color: var(--ink); }
+/* كل سطر داخل قناع يصعد منه؛ حشوة رأسية حتى لا تُقص النقاط والحركات */
+.hero-title .ln { display: block; overflow: hidden; padding-block: .06em .16em; margin-bottom: -.12em; }
+.hero-title .ln > span { display: block; }
+.hero-sub { font-size: clamp(1.05rem, 1.9vw, 1.22rem); line-height: 1.9; color: var(--ink-2); max-width: 44ch; margin-bottom: 30px; }
+.hero-cta { margin-bottom: 30px; }
+.hero-facts { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px 24px; font-size: var(--fs-sm); font-weight: 600; }
+.hero-facts li { display: flex; align-items: center; gap: 8px; }
+.hero-facts svg { width: 19px; height: 19px; color: var(--gold-deep); flex: none; }
 
-/* مكان استقرار القطرة: مسافة واضحة تحت العنوان، وتحتها موجة صغيرة */
-.landing { display: none; position: relative; height: clamp(84px, 13vh, 128px); }
-.intro.js .landing { display: block; }
-.wave { position: absolute; left: 50%; bottom: 8px; width: 96px; height: 14px; margin-left: -48px; overflow: hidden; opacity: 0; }
-.wave svg { display: block; width: 192px; height: 14px; }
-.wave path { fill: none; stroke: #D9A514; stroke-width: 2; stroke-linecap: round; }
-.intro.resting .wave svg { animation: waveMove 2.6s linear infinite; }
-@keyframes waveMove { to { transform: translateX(-96px); } }
-
-.tagline { font-family: var(--font-display); font-weight: 800; font-size: min(6vw, 2.35rem); line-height: 1.6; margin: .55em auto 0; max-width: none; white-space: nowrap; }
-.intro.js .tagline { margin-top: 0; }
-/* تظليل العبارة: طبقة خلفية تتمدد بـ transform فقط (بلا إعادة رسم) */
-.hl { position: relative; display: inline-block; padding: .02em .42em; color: var(--on-butter); transition: color .25s ease; }
-.hl-bg { position: absolute; inset: 0; border-radius: 12px; background: var(--butter); transform-origin: 50% 50%; }
-.hl-t { position: relative; }
-.intro.js .hl { color: var(--ink); }
-.intro.js .hl.lit { color: var(--on-butter); }
-.intro.js .hl-bg { transform: scaleX(0); will-change: transform; }
-.intro-cta { margin-top: 30px; justify-content: center; }
-.intro.js .tagline, .intro.js .intro-cta { opacity: 0; will-change: transform, opacity; }
-
-/* القطرة: كرة زبدة لامعة تتحول إلى دمعة أثناء السقوط */
-.drop, .dot-home, .trail, .ripple, .grow { position: absolute; left: 0; top: 0; pointer-events: none; display: none; }
-.intro.js .drop, .intro.js .dot-home, .intro.js .trail, .intro.js .ripple, .intro.js .grow { display: block; }
-.drop { transform-origin: 50% 100%; will-change: transform, opacity; }
-.dot-home { transform: scale(0); }
-.sphere {
-  position: absolute; inset: 0; border-radius: 50%;
-  background: radial-gradient(circle at 34% 30%, #FFF3C4 0 10%, #F5C531 46%, #C38C0C 100%);
-  box-shadow: 0 6px 14px -5px rgba(195, 140, 12, .65), 0 0 22px rgba(245, 197, 49, .35);
+/* بطاقة الطلب: مثال لرسالة واتساب، بحافة ورقة مقطوعة */
+.hero-art { display: grid; justify-items: center; padding-top: 18px; }
+.slip {
+  position: relative; width: min(100%, 430px); padding: 22px 22px 24px; margin-bottom: 12px;
+  background: var(--plum); color: var(--on-plum); border-radius: 28px 28px 6px 6px; box-shadow: var(--elev-2);
 }
-.tear { position: absolute; left: 0; bottom: 0; width: 100%; height: 150%; opacity: 0; overflow: visible; }
-.trail { width: 3px; border-radius: 3px; transform-origin: 50% 100%; opacity: 0; background: linear-gradient(to bottom, transparent, rgba(245, 197, 49, .85)); will-change: transform, opacity; }
-.ripple { border: 2px solid var(--butter); border-radius: 50%; opacity: 0; will-change: transform, opacity; }
-/* الدائرة التي تكبر من القطرة حتى تملأ الشاشة */
-.grow { border-radius: 50%; opacity: 0; transform-origin: 50% 50%; will-change: transform; background: var(--butter); overflow: hidden; }
-/* لمعة القطرة: تخفت كلما كبرت حتى يتطابق لونها مع قسم «من نحن» بلا فاصل */
-.grow::after { content: ""; position: absolute; inset: 0; border-radius: 50%; opacity: var(--hi, 1); background: radial-gradient(circle at 36% 32%, #FFF3C4 0, rgba(255, 243, 196, 0) 34%), radial-gradient(circle at 50% 50%, rgba(195, 140, 12, 0) 55%, rgba(195, 140, 12, .55) 100%); }
-.intro.idle .drop .sphere, .intro.resting .drop .sphere { animation: bob 2.6s ease-in-out infinite; }
-@keyframes bob { 50% { transform: translateY(-10%) scale(1.05); } }
-.intro.measuring .scene, .intro.measuring .tagline, .intro.measuring .intro-cta { transform: none !important; }
+.slip::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -10px; height: 10px;
+  background: conic-gradient(from -45deg at 50% 100%, var(--plum) 0 90deg, transparent 0) 0 0 / 20px 10px repeat-x;
+}
+.slip-head { display: flex; align-items: center; gap: 12px; padding-bottom: 16px; margin-bottom: 4px; border-bottom: 1px dashed rgba(255, 255, 255, .2); }
+.slip-logo { width: 30px; height: 38px; flex: none; color: var(--on-plum); }
+.slip-head b { display: block; font-family: var(--font-display); font-size: 1.05rem; line-height: 1.5; }
+.slip-head span { display: block; font-size: var(--fs-xs); color: var(--on-plum-2); }
+.slip-code { margin-inline-start: auto; align-self: flex-start; padding: 4px 10px; border-radius: 999px; background: rgba(255, 255, 255, .09); font-size: var(--fs-xs); font-weight: 700; letter-spacing: .06em; }
+.slip-rows { margin: 0; }
+.sr { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; padding: 11px 0; border-bottom: 1px solid rgba(255, 255, 255, .08); font-size: var(--fs-sm); }
+.sr dt { color: var(--on-plum-2); }
+.sr dd { margin: 0; font-weight: 600; }
+.slip-speed { display: inline-flex; gap: 2px; padding: 3px; border-radius: 999px; background: rgba(255, 255, 255, .08); }
+.slip-speed button {
+  min-height: 34px; padding: 4px 13px; border: 0; border-radius: 999px; background: none; cursor: pointer;
+  color: var(--on-plum-2); font-size: var(--fs-xs); font-weight: 700; transition: background-color .2s, color .2s;
+}
+.slip-speed button:hover { color: var(--on-plum); }
+.slip-speed button[aria-pressed="true"] { background: var(--gold); color: var(--on-gold); }
+.slip-price { position: relative; display: flex; align-items: flex-end; gap: 14px; padding: 22px 2px 20px; }
+.slip-drop { position: relative; z-index: 1; width: 30px; height: 46px; flex: none; transform-origin: 50% 100%; }
+.slip-drop svg { width: 100%; height: 100%; overflow: visible; }
+.slip-ring { position: absolute; inset-inline-start: -23px; bottom: 14px; width: 76px; height: 22px; border-radius: 50%; border: 2px solid var(--gold); opacity: 0; pointer-events: none; }
+.sp-text { display: grid; }
+.sp-label { font-size: var(--fs-sm); color: var(--on-plum-2); }
+.sp-num { display: inline-flex; align-items: baseline; gap: 8px; font-family: var(--font-display); font-weight: 800; font-size: 3.2rem; line-height: 1; }
+.sp-val { display: inline-block; min-width: 1.3em; }
+.sp-cur { font-size: 1.05rem; font-weight: 600; color: var(--on-plum-2); }
+.slip > .btn { width: 100%; }
+.slip-note { font-size: var(--fs-xs); color: var(--ink-2); text-align: center; margin: 14px auto 0; }
+:root[data-theme="dark"] .slip { box-shadow: 0 0 0 1px rgba(255, 255, 255, .06), var(--elev-2); }
 
-/* مؤشر النزول */
-.cue {
-  position: absolute; bottom: calc(18px + env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%);
-  display: none; justify-items: center; gap: 8px; padding: 8px 16px; border: 0; border-radius: 12px;
-  background: none; color: var(--ink-2); font-size: var(--fs-sm); font-weight: 500; cursor: pointer;
+/* الحركة: مشهد واحد عند أول عرض للصفحة (العنوان، ثم البطاقة، ثم القطرة) */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-anim .hero:not(.done) .ln > span { animation: lnUp .85s cubic-bezier(.2, .75, .2, 1) both; }
+  .hero-anim .hero:not(.done) .ln + .ln > span { animation-delay: .1s; }
+  .hero-anim .hero:not(.done) .hero-sub { animation: fadeUp .7s cubic-bezier(.2, .75, .2, 1) .3s both; }
+  .hero-anim .hero:not(.done) .hero-cta { animation: fadeUp .7s cubic-bezier(.2, .75, .2, 1) .4s both; }
+  .hero-anim .hero:not(.done) .hero-facts { animation: fadeUp .7s cubic-bezier(.2, .75, .2, 1) .5s both; }
+  /* البطاقة تبدأ حركتها عند ظهورها على الشاشة (على الجوال تكون تحت العنوان) */
+  .hero-anim .hero-art:not(.play):not(.done) .slip, .hero-anim .hero-art:not(.play):not(.done) .slip-note { opacity: 0; }
+  .hero-anim .hero-art.play:not(.done) .slip { animation: slipIn 1s cubic-bezier(.2, .8, .2, 1) .1s both; }
+  .hero-anim .hero-art.play:not(.done) .slip-head { animation: fadeIn .5s ease-out .45s both; }
+  .hero-anim .hero-art.play:not(.done) .sr { animation: fadeUp .5s ease-out both; }
+  .hero-anim .hero-art.play:not(.done) .sr:nth-child(1) { animation-delay: .55s; }
+  .hero-anim .hero-art.play:not(.done) .sr:nth-child(2) { animation-delay: .65s; }
+  .hero-anim .hero-art.play:not(.done) .sr:nth-child(3) { animation-delay: .75s; }
+  .hero-anim .hero-art.play:not(.done) .sr:nth-child(4) { animation-delay: .85s; }
+  .hero-anim .hero-art.play:not(.done) .slip-drop { animation: dropFall 1.05s 1s both; }
+  .hero-anim .hero-art.play:not(.done) .slip-ring { animation: ring .9s ease-out 1.72s both; }
+  .hero-anim .hero-art.play:not(.done) .sp-text { animation: fadeUp .5s ease-out 1.7s both; }
+  .hero-anim .hero-art.play:not(.done) .slip > .btn, .hero-anim .hero-art.play:not(.done) .slip-note { animation: fadeUp .5s ease-out 1.85s both; }
+  /* عند تغيير السرعة من البطاقة: الرقم يتبدل والقطرة تقفز */
+  .sp-val.roll { animation: roll .35s cubic-bezier(.2, .8, .2, 1); }
+  .slip-drop.hop { animation: hop .5s ease-out; }
 }
-.intro.js .cue { display: grid; }
-.cue:hover { color: var(--ink); }
-.cue-line { width: 2px; height: 36px; border-radius: 2px; background: var(--line); position: relative; overflow: hidden; }
-.cue-line::after { content: ""; position: absolute; left: 0; right: 0; top: -40%; height: 40%; background: var(--ink); animation: cue 1.8s ease-in-out infinite; }
-@keyframes cue { to { top: 100%; } }
+@keyframes lnUp { from { transform: translateY(110%); } }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(14px); } }
+@keyframes fadeIn { from { opacity: 0; } }
+@keyframes slipIn { from { opacity: 0; transform: translateY(-34px); } }
+@keyframes dropFall {
+  0% { opacity: 0; transform: translateY(-300px) scale(.86, 1.18); animation-timing-function: cubic-bezier(.55, 0, 1, .5); }
+  12% { opacity: 1; }
+  66% { transform: translateY(0) scale(.88, 1.16); animation-timing-function: ease-out; }
+  76% { transform: translateY(0) scale(1.3, .7); animation-timing-function: ease-in-out; }
+  88% { transform: translateY(-7px) scale(.96, 1.05); }
+  100% { opacity: 1; transform: none; }
+}
+@keyframes ring { 0% { opacity: 0; transform: scale(.25); } 8% { opacity: .9; } 100% { opacity: 0; transform: scale(1.7); } }
+@keyframes roll { from { opacity: 0; transform: translateY(45%); } }
+@keyframes hop { 40% { transform: translateY(-16px) scale(.94, 1.08); } 72% { transform: scale(1.18, .84); } }
 
-/* ---------- من نحن والخدمات على لون الزبدة ---------- */
-.butter { position: relative; background: var(--butter); color: var(--on-butter); padding-bottom: 88px; }
-.butter-edge-top { display: block; width: 100%; height: 48px; transform: scaleY(-1); }
-.intro.js + .butter .butter-edge-top { display: none; }
-.butter-edge-top path, .butter-edge path { fill: var(--paper); }
-.butter-edge { position: absolute; left: 0; right: 0; bottom: -1px; display: block; width: 100%; height: 56px; }
-.about-lead { text-align: center; padding: 40px var(--gutter) 24px; color: var(--on-butter); }
-.about-lead h2 { font-size: clamp(2.2rem, 7vw, 3.4rem); margin-bottom: .3em; }
-.about-lead p { margin-inline: auto; max-width: 46ch; font-size: clamp(1.02rem, 2.4vw, 1.2rem); line-height: 1.9; color: rgba(20, 37, 56, .86); }
-.about-lead p:last-child { margin-bottom: 0; }
-.about-lead.in-stage {
-  position: absolute; inset: 0; z-index: 2; display: grid; place-content: center;
-  padding: 24px var(--gutter); opacity: 0; visibility: hidden; will-change: transform, opacity;
+/* ---------- أقسام الواجهة ---------- */
+.sec { padding-block: 64px; }
+@media (min-width: 900px) { .sec { padding-block: 88px; } }
+.tray { background: var(--surface-2); border-radius: 36px; margin-inline: clamp(0px, 1.4vw, 20px); }
+:root[data-theme="dark"] .tray { background: #190F2E; }
+.sec-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 10px 40px; margin-bottom: 34px; }
+.sec-head h2 { margin: 0; }
+.sec-head p { margin: 0; max-width: 46ch; color: var(--ink-2); }
+.sec-head.center { justify-content: center; text-align: center; }
+
+/* الخدمات: بطاقتان كبيرتان ثم ثلاث */
+.svc { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+@media (min-width: 700px) { .svc { grid-template-columns: repeat(2, 1fr); } .svc-item.feat { grid-column: 1 / -1; } }
+@media (min-width: 1000px) {
+  .svc { grid-template-columns: repeat(6, 1fr); gap: 18px; }
+  .svc-item { grid-column: span 2; }
+  .svc-item.feat, .svc-item.wide { grid-column: span 3; }
 }
-.svc-head { text-align: center; padding-top: 24px; margin-bottom: 24px; }
-.svc-head h2 { font-size: clamp(1.9rem, 5.5vw, 2.6rem); margin-bottom: 4px; }
-.svc-head p { margin-inline: auto; color: rgba(20, 37, 56, .78); }
-.svc-grid { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
-.svc-tile {
-  display: grid; grid-template-columns: 50px 1fr auto; align-items: center; gap: 12px; padding: 14px 16px; border-radius: 18px;
-  background: rgba(255, 255, 255, .5); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .7), 0 14px 26px -20px rgba(110, 72, 0, .6);
+.svc-item { display: flex; flex-direction: column; gap: 10px; padding: 26px; border-radius: var(--r-card); background: var(--surface); border: 1px solid var(--line); }
+.svc-item h3 { margin: 6px 0 0; font-size: 1.2rem; line-height: 1.5; }
+.svc-item p { margin: 0 0 10px; color: var(--ink-2); font-size: var(--fs-sm); line-height: 1.85; }
+.svc-item .btn { margin-top: auto; align-self: flex-start; }
+.svc-ic { width: 50px; height: 50px; border-radius: 16px; display: grid; place-items: center; background: var(--gold-soft); color: var(--gold-deep); }
+.svc-ic svg { width: 25px; height: 25px; }
+.svc-item.feat { background: var(--plum); color: var(--on-plum); border-color: transparent; }
+.svc-item.feat p { color: var(--on-plum-2); }
+.svc-item.feat .svc-ic { background: rgba(255, 255, 255, .1); color: var(--gold); }
+@media (min-width: 1000px) { .svc-item.feat h3 { font-size: 1.45rem; } .svc-item.feat, .svc-item.wide { padding: 32px; } }
+
+/* خطوات الطلب: تسلسل حقيقي، فالأرقام لها معنى */
+.flow { list-style: none; margin: 0; padding: 0; counter-reset: f; display: grid; }
+.flow li { counter-increment: f; position: relative; min-height: 64px; padding-inline-start: 64px; padding-bottom: 28px; }
+.flow li::before {
+  content: counter(f); position: absolute; top: 0; inset-inline-start: 0; width: 46px; height: 46px; border-radius: 50%;
+  display: grid; place-items: center; font-family: var(--font-display); font-weight: 800;
+  background: var(--surface); border: 1.5px solid var(--line); color: var(--ink);
 }
-.svc-ico { width: 50px; height: 50px; border-radius: 15px; background: rgba(255, 255, 255, .72); display: grid; place-items: center; font-size: 1.45rem; }
-.svc-tile b { display: block; font-weight: 700; line-height: 1.5; }
-.svc-tile .d { display: block; font-size: var(--fs-sm); color: rgba(20, 37, 56, .76); line-height: 1.6; }
-.svc-tile .btn { background: #142538; color: #F5C531; box-shadow: none; }
-.svc-tile .btn:hover { filter: brightness(1.2); }
+.flow li::after { content: ""; position: absolute; inset-inline-start: 22px; top: 52px; bottom: 6px; width: 2px; background: var(--line); }
+.flow li:last-child { padding-bottom: 0; }
+.flow li:last-child::after { display: none; }
+.flow li:last-child::before { background: var(--gold); border-color: var(--gold); color: var(--on-gold); }
+.flow b { display: block; padding-top: 8px; font-family: var(--font-display); font-size: 1.1rem; }
+.flow span { display: block; color: var(--ink-2); font-size: var(--fs-sm); line-height: 1.85; max-width: 34ch; }
 @media (min-width: 900px) {
-  .svc-grid { grid-template-columns: repeat(5, 1fr); gap: 14px; }
-  .svc-tile { grid-template-columns: 1fr; align-content: start; height: 100%; padding: 20px 18px; }
-  .svc-tile .btn { justify-self: start; margin-top: 4px; }
+  .flow { grid-template-columns: repeat(4, 1fr); gap: 28px; }
+  .flow li { padding: 66px 0 0; }
+  .flow li::after { top: 22px; bottom: auto; inset-inline-start: 58px; inset-inline-end: -18px; width: auto; height: 2px; }
+  .flow li:last-child { padding-top: 66px; }
 }
 
-/* ---------- قسم الطلب في الصفحة الرئيسية ---------- */
-.home-order { position: relative; padding-block: 40px 40px; }
-.ho-head { text-align: center; margin-bottom: 30px; }
-.ho-head h2 { font-size: clamp(2.1rem, 6.5vw, 3.2rem); margin-bottom: 4px; }
-.ho-head p { margin-inline: auto; color: var(--ink-2); font-size: var(--fs-lg); }
-.pkg-cards { display: grid; gap: 16px; perspective: 1200px; }
-@media (min-width: 760px) { .pkg-cards { grid-template-columns: repeat(3, 1fr); gap: 20px; } }
-.pkg-card { transform-style: preserve-3d; transition: opacity .7s ease, transform .9s cubic-bezier(.2, .7, .2, 1); transition-delay: var(--d, 0ms); }
-.pkg-cards.reveal .pkg-card:not(.in) { opacity: 0; transform: translate3d(0, 44px, 0) rotateX(16deg); }
-.pkg-inner {
-  height: 100%; display: flex; flex-direction: column; gap: 6px; padding: 26px 22px 22px;
-  background: var(--surface); border: 1px solid var(--line); border-radius: 24px; box-shadow: var(--elev-2);
-  transform-style: preserve-3d; transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
-  transition: transform .3s ease-out;
-}
-.pkg-card.lead .pkg-inner { background: var(--primary); color: var(--on-primary); border-color: transparent; }
-.pkg-card.lead .pc-ex { color: inherit; opacity: .78; }
-.pkg-card.lead .pc-ico { background: rgba(255, 255, 255, .12); }
-.pkg-card.lead .btn { background: var(--butter); color: var(--on-butter); }
-:root[data-theme="dark"] .pkg-card.lead .pc-ico { background: rgba(20, 37, 56, .12); }
-:root[data-theme="dark"] .pkg-card.lead .btn { background: #142538; color: #F5C531; }
-.pc-ico { width: 58px; height: 58px; border-radius: 18px; display: grid; place-items: center; font-size: 1.7rem; background: var(--surface-2); margin-bottom: 8px; transform: translateZ(34px); }
-.pkg-inner h3 { font-size: var(--fs-xl); margin: 0; transform: translateZ(22px); }
-.pc-rule { margin: 0; font-weight: 700; font-size: var(--fs-md); line-height: 1.7; }
-.pc-ex { margin: 0 0 14px; color: var(--ink-2); font-size: var(--fs-sm); }
-.pkg-inner .btn { margin-top: auto; transform: translateZ(18px); }
-.ho-foot { display: flex; justify-content: center; margin-top: 22px; }
-
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  .drawer, .overlay { transition: none; }
-  .badge.bump, dialog[open], .cue-line::after { animation: none !important; }
-  .pkg-card, .pkg-inner { transition: none; }
-}
-
-/* ---------- من نحن ---------- */
-.about-grid { display: grid; gap: 16px; align-items: start; }
-@media (min-width: 900px) { .about-grid { grid-template-columns: 1fr 1fr; } }
-
-/* شريط السعة اليومية */
-.capacity {
-  margin-block: 16px; border-radius: var(--r-panel); background: var(--butter-soft); padding: 22px 20px;
-  display: grid; gap: 14px; border: 1px solid color-mix(in srgb, var(--butter) 55%, transparent);
-}
-@media (min-width: 900px) { .capacity { grid-template-columns: 1.2fr 1fr; align-items: center; padding: 26px 28px; } }
-.capacity-text { font-family: var(--font-display); font-size: clamp(1.35rem, 3.4vw, 1.9rem); font-weight: 600; line-height: 1.5; margin: 0; }
-.meter { display: grid; grid-template-columns: repeat(15, 1fr); gap: 4px; }
-.meter i { height: 22px; border-radius: var(--r-seg); background: var(--surface); border: 1px solid color-mix(in srgb, var(--ink) 18%, transparent); }
-.meter i.used { background: var(--ink); border-color: var(--ink); }
-.capacity-note { font-size: var(--fs-sm); margin: 0; font-weight: 500; max-width: 46ch; }
+/* الأسعار حسب سرعة التسليم */
+.tiers { display: grid; gap: 14px; }
+@media (min-width: 820px) { .tiers { grid-template-columns: repeat(3, 1fr); gap: 18px; } }
+.tier { display: flex; flex-direction: column; padding: 28px 26px 26px; border-radius: var(--r-card); background: var(--surface); border: 1px solid var(--line); }
+.tier h3 { margin: 0; font-size: 1.35rem; }
+.tier-time { margin: 2px 0 0; color: var(--ink-2); font-size: var(--fs-sm); }
+.tier-price { display: flex; align-items: baseline; gap: 8px; margin: 22px 0 4px; font-weight: 600; }
+.tier-price small { color: var(--ink-2); font-size: var(--fs-sm); font-weight: 500; }
+.tier-price b { font-family: var(--font-display); font-size: 3.2rem; line-height: 1; font-weight: 800; }
+.tier-pct { margin: 0 0 22px; font-size: var(--fs-sm); font-weight: 700; color: var(--gold-deep); }
+.tier .btn { margin-top: auto; }
+.tier.feat { background: var(--plum); color: var(--on-plum); border-color: transparent; }
+.tier.feat .tier-time, .tier.feat small { color: var(--on-plum-2); }
+.tier.feat .tier-pct { color: var(--gold); }
+.tier-note { margin: 24px 0 0; color: var(--ink-2); font-size: var(--fs-sm); max-width: 72ch; }
 .cap-mini { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: var(--fs-sm); margin-bottom: 18px; }
-.cap-mini .meter { width: 180px; gap: 2px; }
-.cap-mini .meter i { height: 10px; }
 
-/* جدول الأسعار */
-.price-table { width: 100%; border-collapse: collapse; }
-.price-table td { padding: 12px 0; border-top: 1px solid var(--line); vertical-align: top; }
-.price-table tr:first-child td { border-top: 0; padding-top: 0; }
-.price-table td:last-child { text-align: left; font-weight: 700; white-space: nowrap; padding-inline-start: 12px; }
-.price-table small { display: block; color: var(--ink-2); font-weight: 400; }
+/* لماذا نحن: قائمة بفواصل، لا بطاقات */
+.why-list { list-style: none; margin: 0; padding: 0; display: grid; column-gap: 36px; }
+@media (min-width: 760px) { .why-list { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 1100px) { .why-list { grid-template-columns: repeat(4, 1fr); } }
+.why-list li { display: grid; grid-template-columns: 46px 1fr; align-content: start; gap: 4px 14px; padding: 22px 0; border-top: 1px solid var(--line); }
+.why-ic { grid-row: span 2; width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; background: var(--gold-soft); color: var(--gold-deep); }
+.why-ic svg { width: 22px; height: 22px; }
+.why-list b { font-family: var(--font-display); font-size: 1.05rem; padding-top: 2px; }
+.why-list li > span:last-child { color: var(--ink-2); font-size: var(--fs-sm); line-height: 1.85; }
+
+.narrow { max-width: 820px; }
+.sec-more { display: flex; justify-content: center; margin: 22px 0 0; max-width: none; }
+
+/* دعوة أخيرة */
+.cta-box {
+  position: relative; overflow: hidden; display: grid; gap: 24px; align-items: center;
+  padding: 40px 28px; border-radius: 34px; background: var(--plum); color: var(--on-plum);
+}
+@media (min-width: 900px) { .cta-box { grid-template-columns: 1fr auto; padding: 52px 56px; } }
+.cta-box h2 { margin-bottom: 6px; }
+.cta-box p { margin: 0; color: var(--on-plum-2); }
+.cta-box .btn-row { position: relative; z-index: 1; }
 
 .steps { list-style: none; padding: 0; margin: 0; counter-reset: s; display: grid; gap: 14px; }
-@media (min-width: 560px) { .steps { grid-template-columns: repeat(2, 1fr); gap: 22px 18px; } }
-.steps li { counter-increment: s; position: relative; padding-top: 44px; }
+.steps li { counter-increment: s; position: relative; }
 .steps li::before {
   content: counter(s); position: absolute; top: 0; inset-inline-start: 0; width: 32px; height: 32px; border-radius: 50%;
   background: var(--ink); color: var(--paper); display: grid; place-items: center; font-weight: 700; font-size: var(--fs-sm);
 }
 .steps b { display: block; }
 .steps span { font-size: var(--fs-sm); color: var(--ink-2); }
-/* خطوات التثبيت: الرقم بجانب النص بدل فوقه */
-.install-steps { gap: 12px; grid-template-columns: 1fr !important; }
+/* خطوات التثبيت: الرقم بجانب النص */
+.install-steps { gap: 12px; }
 .install-steps li { padding: 0; padding-inline-start: 44px; min-height: 32px; display: flex; align-items: center; }
-.install-steps li::before { top: 0; inset-inline-start: 0; }
 .install-steps span { font-size: var(--fs-md); color: var(--ink); }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .drawer, .overlay { transition: none; }
+  .badge.bump, dialog[open] { animation: none !important; }
+}
 
 /* ---------- الطلب ---------- */
 .order-layout { display: grid; gap: 16px; align-items: start; }
@@ -527,11 +553,13 @@ main { padding-bottom: 96px; }
 @media (min-width: 640px) { .choices.three { grid-template-columns: repeat(3, 1fr); } }
 .choice {
   position: relative; display: flex; gap: 12px; align-items: center; padding: 12px 14px; cursor: pointer;
-  border: 1px solid var(--line); border-radius: 14px; background: var(--paper); transition: border-color .15s, background-color .15s;
+  border: 1px solid var(--line); border-radius: 16px; background: var(--surface); transition: border-color .15s, background-color .15s;
 }
 @media (min-width: 640px) { .choices.three .choice { flex-direction: column; align-items: flex-start; gap: 6px; } }
 .choice input { position: absolute; opacity: 0; pointer-events: none; }
-.choice .ci { font-size: 1.35rem; line-height: 1; }
+.choice .ci { width: 38px; height: 38px; flex: none; border-radius: 12px; display: grid; place-items: center; background: var(--gold-soft); color: var(--gold-deep); }
+.choice .ci svg { width: 21px; height: 21px; }
+.choice.on .ci { background: var(--surface); }
 .choice b { display: block; font-weight: 600; }
 .choice small { display: block; color: var(--ink-2); font-size: var(--fs-sm); line-height: 1.5; }
 .choice:hover { border-color: color-mix(in srgb, var(--ink) 35%, var(--line)); }
@@ -579,7 +607,7 @@ main { padding-bottom: 96px; }
 .cart-bar {
   position: fixed; z-index: 30; inset-inline: 12px; bottom: calc(12px + env(safe-area-inset-bottom));
   display: flex; align-items: center; gap: 12px; padding: 10px 10px 10px 16px; padding-inline-start: 16px;
-  background: var(--ink); color: var(--paper); border-radius: 16px; box-shadow: var(--shadow-float);
+  background: var(--plum); color: var(--on-plum); border-radius: 999px; box-shadow: var(--shadow-float);
 }
 .cart-bar .info { flex: 1; font-size: var(--fs-sm); line-height: 1.4; }
 .cart-bar .info b { display: block; font-size: var(--fs-md); }
@@ -637,21 +665,21 @@ main { padding-bottom: 96px; }
 
 /* ---------- FAQ ---------- */
 .faq-search { margin-bottom: 16px; position: relative; }
-.faq-search svg { position: absolute; top: 50%; inset-inline-start: 14px; transform: translateY(-50%); width: 18px; height: 18px; color: var(--ink-2); }
-.faq-search input { padding-inline-start: 42px !important; }
-.faq-group h2 { font-size: var(--fs-lg); margin: 22px 0 10px; }
-.faq details { border-top: 1px solid var(--line); }
-.faq details:last-child { border-bottom: 1px solid var(--line); }
+.faq-search svg { position: absolute; top: 50%; inset-inline-start: 16px; transform: translateY(-50%); width: 18px; height: 18px; color: var(--ink-2); }
+.faq-search input { padding-inline-start: 44px !important; border-radius: 999px !important; }
+.faq-group h2 { font-size: var(--fs-lg); margin: 26px 0 12px; }
+.faq details { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 0 20px; }
+.faq details + details { margin-top: 10px; }
 .faq summary {
-  list-style: none; cursor: pointer; padding: 16px 0; font-weight: 600; display: flex; gap: 12px; align-items: center;
+  list-style: none; cursor: pointer; padding: 17px 0; font-weight: 600; display: flex; gap: 12px; align-items: center;
 }
 .faq summary::-webkit-details-marker { display: none; }
 .faq summary::after {
-  content: ""; margin-inline-start: auto; flex: none; width: 10px; height: 10px; border-inline-end: 2px solid var(--ink-2); border-bottom: 2px solid var(--ink-2);
+  content: ""; margin-inline-start: auto; flex: none; width: 9px; height: 9px; border-inline-end: 2px solid var(--gold-deep); border-bottom: 2px solid var(--gold-deep);
   transform: rotate(45deg); transition: transform .2s; margin-top: -4px;
 }
 .faq details[open] summary::after { transform: rotate(225deg); margin-top: 4px; }
-.faq details p { color: var(--ink-2); margin: 0 0 16px; }
+.faq details p { color: var(--ink-2); margin: 0 0 18px; }
 
 /* ---------- لوحة المالك ---------- */
 .inline-gen { display: flex; gap: 8px; }
@@ -666,7 +694,7 @@ dialog {
 }
 dialog[open] { display: flex; flex-direction: column; animation: pop .22s cubic-bezier(.3, .7, .2, 1); }
 @keyframes pop { from { opacity: 0; transform: translateY(10px) scale(.98); } }
-dialog::backdrop { background: rgba(8, 15, 25, .55); }
+dialog::backdrop { background: rgba(22, 12, 44, .55); }
 .dlg-head { display: flex; align-items: center; gap: 10px; padding: 16px 20px; border-bottom: 1px solid var(--line); }
 .dlg-head h2 { font-size: var(--fs-lg); margin: 0; }
 .dlg-head .icon-btn { margin-inline-start: auto; }
@@ -699,8 +727,16 @@ dialog::backdrop { background: rgba(8, 15, 25, .55); }
 @keyframes toastIn { from { opacity: 0; transform: translateY(-8px); } }
 
 .lazy-section { content-visibility: auto; contain-intrinsic-size: auto 640px; }
-.footer { border-top: 1px solid var(--line); padding: 24px 0 32px; margin-top: 48px; font-size: var(--fs-sm); color: var(--ink-2); }
-.footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 20px; justify-content: space-between; }
+.footer { margin-top: 64px; padding: 40px 0 calc(28px + env(safe-area-inset-bottom)); border-radius: 34px 34px 0 0; background: var(--plum); color: var(--on-plum); font-size: var(--fs-sm); }
+.footer .wrap { display: grid; gap: 22px; }
+@media (min-width: 900px) { .footer .wrap { grid-template-columns: 1.2fr 2fr auto; align-items: start; } }
+.footer .logo { color: var(--on-plum); }
+.f-brand p { margin: 6px 0 0; color: var(--on-plum-2); }
+.f-links { display: flex; flex-wrap: wrap; gap: 8px 22px; padding-top: 6px; }
+.f-links a, .f-contact a { color: var(--on-plum-2); text-decoration: none; }
+.f-links a:hover, .f-contact a:hover { color: var(--on-plum); }
+.f-contact { margin: 0; padding-top: 6px; }
+.f-copy { grid-column: 1 / -1; margin: 0; padding-top: 18px; border-top: 1px solid rgba(255, 255, 255, .1); color: var(--on-plum-2); max-width: none; }
 </style>
 </head>
 <body>
@@ -731,6 +767,17 @@ dialog::backdrop { background: rgba(8, 15, 25, .55); }
     <symbol id="i-user" viewBox="0 0 24 24"><g stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></g></symbol>
     <symbol id="i-download" viewBox="0 0 24 24"><g stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></g></symbol>
     <symbol id="i-search" viewBox="0 0 24 24"><g stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></g></symbol>
+    <symbol id="i-sum" viewBox="0 0 24 24"><g stroke="currentColor" stroke-width="1.9" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M9 8h6M9 12h6M9 16h3"/></g></symbol>
+    <symbol id="i-cap" viewBox="0 0 24 24"><g stroke="currentColor" stroke-width="1.9" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 9.5L12 5l9.5 4.5L12 14z"/><path d="M6.5 11.8V16c0 1.4 2.5 3 5.5 3s5.5-1.6 5.5-3v-4.2M21.5 9.5V15"/></g></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><g stroke="currentColor" stroke-width="1.9" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="15" rx="2.5"/><circle cx="9" cy="10" r="1.8"/><path d="M21 16l-5-5-8.5 8.5"/></g></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><g stroke="currentColor" stroke-width="1.9" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5M8.5 7.5h7"/></g></symbol>
+    <symbol id="i-bulb" viewBox="0 0 24 24"><g stroke="currentColor" stroke-width="1.9" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21.5h4"/><path d="M12 2.5a6.5 6.5 0 0 0-3.9 11.7c.6.5.9 1.1.9 1.9V16h6v-.1c0-.8.3-1.4.9-1.9A6.5 6.5 0 0 0 12 2.5z"/></g></symbol>
+    <symbol id="i-tag" viewBox="0 0 24 24"><g stroke="currentColor" stroke-width="1.9" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12.2V4a1 1 0 0 1 1-1h8.2a1 1 0 0 1 .7.3l8 8a1 1 0 0 1 0 1.4l-8.2 8.2a1 1 0 0 1-1.4 0l-8-8a1 1 0 0 1-.3-.7z"/><circle cx="8" cy="8" r="1.6"/></g></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><g stroke="currentColor" stroke-width="1.9" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></g></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><g stroke="currentColor" stroke-width="1.9" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.6-3.4 8.3-8 9-4.6-.7-8-4.4-8-9V6z"/><path d="M8.8 12.2l2.2 2.2 4.2-4.4"/></g></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2.5L4.5 13.5H11l-1 8 8.5-11H12z" stroke="currentColor" stroke-width="1.9" fill="none" stroke-linejoin="round"/></symbol>
+    <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 21.5c-4 0-7-2.8-7-6.6 0-3.4 2.4-5.4 3.8-7.6.4 1.8 1.3 3 2.6 3.6C11.6 7.6 12.6 5 15 2.5c.3 3.3 4 6 4 11.4 0 4.3-3 7.6-7 7.6z" stroke="currentColor" stroke-width="1.9" fill="none" stroke-linejoin="round"/></symbol>
+    <symbol id="drop-mark" viewBox="736 314 86 130"><path d="M779 316C774 322 738 365 738 401a41 41 0 0 0 82 0C820 365 784 322 779 316Z" fill="#F2AC17"/><path d="M766 360c-6 10-10 22-9 32" fill="none" stroke="#FFF1C2" stroke-width="7" stroke-linecap="round" opacity=".8"/></symbol>
     <!-- شعار خلاصة الفكرة: رمز «خ» بخط واحد مستدير تعلوه قطرة ذهبية (مطابق لملف الشعار الأصلي) -->
     <symbol id="logo-mark" viewBox="630 306 340 424">
       <path d="M779 316C774 322 738 365 738 401a41 41 0 0 0 82 0C820 365 784 322 779 316Z" fill="#EF9F00"/>
@@ -742,22 +789,32 @@ dialog::backdrop { background: rgba(8, 15, 25, .55); }
 <!-- ===================== الشريط العلوي ===================== -->
 <header class="topbar">
   <div class="wrap">
-    <a class="brand" href="#about" aria-label="خلاصة الفكرة، الصفحة الرئيسية">
-      <svg class="logo" viewBox="0 0 340 424" aria-hidden="true"><use href="#logo-mark"/></svg>
-      <span>خلاصة الفكرة</span>
-    </a>
-    <div class="topbar-actions">
-      <button class="icon-btn" type="button" data-action="go-cart" aria-label="السلة">
-        <svg><use href="#i-cart"/></svg>
-        <span class="badge" id="cartBadge" hidden>0</span>
-      </button>
-      <button class="icon-btn" id="themeBtn" type="button" aria-label="تبديل الوضع الليلي">
-        <svg class="theme-light-ico"><use href="#i-moon"/></svg>
-        <svg class="theme-dark-ico"><use href="#i-sun"/></svg>
-      </button>
-      <button class="icon-btn" id="menuBtn" type="button" aria-label="فتح القائمة" aria-controls="drawer" aria-expanded="false">
-        <svg><use href="#i-menu"/></svg>
-      </button>
+    <div class="bar">
+      <a class="brand" href="#about" aria-label="خلاصة الفكرة، الصفحة الرئيسية">
+        <svg class="logo" viewBox="0 0 340 424" aria-hidden="true"><use href="#logo-mark"/></svg>
+        <span>خلاصة الفكرة</span>
+      </a>
+      <nav class="topnav" aria-label="الأقسام">
+        <a href="#about" data-route="about">الرئيسية</a>
+        <a href="#order" data-route="order">الطلب</a>
+        <a href="#orders" data-route="orders">طلباتي</a>
+        <a href="#points" data-route="points">نقاطي</a>
+        <a href="#faq" data-route="faq">الأسئلة الشائعة</a>
+      </nav>
+      <div class="topbar-actions">
+        <button class="icon-btn" type="button" data-action="go-cart" aria-label="السلة">
+          <svg><use href="#i-cart"/></svg>
+          <span class="badge" id="cartBadge" hidden>0</span>
+        </button>
+        <button class="icon-btn" id="themeBtn" type="button" aria-label="تبديل الوضع الليلي">
+          <svg class="theme-light-ico"><use href="#i-moon"/></svg>
+          <svg class="theme-dark-ico"><use href="#i-sun"/></svg>
+        </button>
+        <button class="icon-btn" id="menuBtn" type="button" aria-label="فتح القائمة" aria-controls="drawer" aria-expanded="false">
+          <svg><use href="#i-menu"/></svg>
+        </button>
+      </div>
+      <a class="btn btn-primary btn-sm bar-cta" href="#order">اطلب الآن</a>
     </div>
   </div>
 </header>
@@ -790,115 +847,185 @@ dialog::backdrop { background: rgba(8, 15, 25, .55); }
 
   <!-- ===================== من نحن (الرئيسية) ===================== -->
   <section class="view" id="view-about" data-view="about" tabindex="-1" aria-labelledby="heroTitle">
-    <div class="intro" id="intro">
-      <div class="intro-stage">
-        <div class="intro-glow" aria-hidden="true"></div>
-        <div class="scene">
-          <h1 class="title" id="heroTitle" aria-label="خلاصة الفكرة"><span class="title-face" aria-hidden="true"><i class="bl"></i><span class="title-text">خلاصة الفكرة</span></span></h1>
-          <div class="floor" aria-hidden="true"></div>
-          <div class="landing" aria-hidden="true"><div class="wave"><svg viewBox="0 0 192 14" preserveAspectRatio="none"><path d="M0 7Q6 1 12 7T24 7T36 7T48 7T60 7T72 7T84 7T96 7T108 7T120 7T132 7T144 7T156 7T168 7T180 7T192 7"/></svg></div></div>
-          <p class="tagline"><span class="hl"><span class="hl-bg" aria-hidden="true"></span><span class="hl-t">زبدة الأفكار التي تغير حياتك</span></span></p>
-          <div class="btn-row intro-cta">
-            <a class="btn btn-primary" href="#order">ابدأ طلبك</a>
-            <button class="btn btn-ghost" type="button" data-action="scroll" data-target="pricing">كيف نحسب السعر</button>
+    <div class="hero" id="hero">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <h1 class="hero-title" id="heroTitle"><span class="ln"><span>مشروعك علينا،</span></span><span class="ln"><span>والخلاصة لك.</span></span></h1>
+          <p class="hero-sub">ملخصات كتب، بحوث ومشاريع، عروض وتصاميم. تكتب طلبك، يصلك السعر في واتساب، ونسلّمك في الموعد.</p>
+          <div class="btn-row hero-cta">
+            <a class="btn btn-primary btn-lg" href="#order">اكتب طلبك</a>
+            <button class="btn btn-ghost btn-lg" type="button" data-action="scroll" data-target="pricing">شوف الأسعار</button>
           </div>
-          <span class="trail" aria-hidden="true"></span>
-          <span class="ripple" aria-hidden="true"></span>
-          <span class="ripple" aria-hidden="true"></span>
-          <span class="dot-home" aria-hidden="true"><span class="sphere"></span></span>
-          <span class="drop" aria-hidden="true">
-            <span class="sphere"></span>
-            <svg class="tear" viewBox="0 0 20 30" preserveAspectRatio="none" aria-hidden="true">
-              <defs><radialGradient id="tearG" cx="36%" cy="64%" r="68%"><stop offset="0" stop-color="#FFF3C4"/><stop offset=".45" stop-color="#F5C531"/><stop offset="1" stop-color="#C38C0C"/></radialGradient></defs>
-              <path d="M10 0C11 6 20 13 20 20A10 10 0 0 1 0 20C0 13 9 6 10 0Z" fill="url(#tearG)"/>
-            </svg>
-          </span>
-          <span class="grow" aria-hidden="true"></span>
+          <ul class="hero-facts">
+            <li><svg aria-hidden="true"><use href="#i-tag"/></svg>يبدأ من 20 ريال</li>
+            <li><svg aria-hidden="true"><use href="#i-clock"/></svg>تسليم في نفس اليوم عند الحاجة</li>
+            <li><svg aria-hidden="true"><use href="#i-chat"/></svg>السعر قبل أن نبدأ</li>
+          </ul>
         </div>
-        <button class="cue" type="button" data-action="scroll" data-target="homeOrder"><span>مرّر للأسفل</span><span class="cue-line" aria-hidden="true"></span></button>
+
+        <div class="hero-art">
+          <div class="slip" id="slip">
+            <div class="slip-head">
+              <svg class="slip-logo" viewBox="0 0 340 424" aria-hidden="true"><use href="#logo-mark"/></svg>
+              <div><b>طلبك في رسالة واحدة</b><span>مثال لطلب يصلنا في واتساب</span></div>
+              <span class="slip-code ltr">KF-7Q2MX</span>
+            </div>
+            <dl class="slip-rows">
+              <div class="sr"><dt>الخدمة</dt><dd>تلخيص كتاب</dd></div>
+              <div class="sr"><dt>الحجم</dt><dd>20 صفحة</dd></div>
+              <div class="sr"><dt>سرعة التسليم</dt><dd>
+                <div class="slip-speed" role="group" aria-label="جرّب سرعة التسليم">
+                  <button type="button" data-action="slip-speed" data-speed="normal" aria-pressed="false">عادي</button>
+                  <button type="button" data-action="slip-speed" data-speed="fast" aria-pressed="true">مستعجل</button>
+                  <button type="button" data-action="slip-speed" data-speed="now" aria-pressed="false">ضروري</button>
+                </div>
+              </dd></div>
+              <div class="sr"><dt>التسليم</dt><dd id="slipTime">خلال يوم إلى يوم ونص</dd></div>
+            </dl>
+            <div class="slip-price">
+              <span class="slip-ring" aria-hidden="true"></span>
+              <span class="slip-drop" aria-hidden="true"><svg viewBox="0 0 86 130"><use href="#drop-mark" width="86" height="130"/></svg></span>
+              <span class="sp-text" aria-live="polite"><span class="sp-label">يبدأ من</span><span class="sp-num"><span class="sp-val" id="slipPrice">22</span><span class="sp-cur">ريال</span></span></span>
+            </div>
+            <button class="btn btn-gold" type="button" data-action="slip-order">اطلب بهذه السرعة</button>
+          </div>
+          <p class="slip-note">جرّب: غيّر سرعة التسليم وشوف السعر</p>
+        </div>
       </div>
     </div>
 
-    <section class="butter" id="aboutUs" aria-labelledby="aboutTitle">
-      <svg class="butter-edge-top" viewBox="0 0 1440 56" preserveAspectRatio="none" aria-hidden="true"><path d="M0 56V30C120 10 240 10 360 30S600 50 720 30 960 10 1080 30 1320 50 1440 30V56Z"/></svg>
-      <div class="about-lead" id="aboutLead">
-        <h2 id="aboutTitle">من نحن</h2>
-        <p>خلاصة الفكرة خدمة طلابية ومعرفية تساعدك توفّر وقتك وتفهم أكثر. نلخّص الكتب والمقاطع المفيدة، ونجهّز البحوث والمشاريع والواجبات، ونصمم الصور والفيديو، بوضوح وأمانة.</p>
-        <p>رسالتنا بسيطة: أن تصلك الفكرة الأهم من كل صفحة، مرتبة وجاهزة للاستخدام، وبسعر نتفق عليه معك قبل أن نبدأ.</p>
-      </div>
+    <section class="sec tray" id="services" aria-labelledby="svcTitle">
       <div class="wrap">
-        <div class="svc-head">
-          <h2>خدماتنا</h2>
-          <p>خمس خدمات، وكل واحدة تصلك بخلاصتها.</p>
+        <div class="sec-head">
+          <h2 id="svcTitle">خدماتنا</h2>
+          <p>خمس خدمات للطالب والقارئ. كل طلب يبدأ من 20 ريال، والسعر النهائي حسب حجم العمل.</p>
         </div>
-        <ul class="svc-grid">
-          <li class="svc-tile"><span class="svc-ico" aria-hidden="true">🗒</span><div><b>ملخصات كتب ومقاطع مفيدة</b><span class="d">أهم الأفكار في صفحات قليلة تقرؤها بدقائق.</span></div><button class="btn btn-sm" type="button" data-action="pick" data-service="summaries">اطلب</button></li>
-          <li class="svc-tile"><span class="svc-ico" aria-hidden="true">🎒</span><div><b>بحوث ومشاريع وواجبات</b><span class="d">بحوث بتنسيق مرتب ومراجع، ومشاريع وواجبات.</span></div><button class="btn btn-sm" type="button" data-action="pick" data-service="projects">اطلب</button></li>
-          <li class="svc-tile"><span class="svc-ico" aria-hidden="true">📷</span><div><b>تصاميم فيديو أو صورة</b><span class="d">تصاميم لعروضك ومشاريعك وحساباتك.</span></div><button class="btn btn-sm" type="button" data-action="pick" data-service="design">اطلب</button></li>
-          <li class="svc-tile"><span class="svc-ico" aria-hidden="true">📚</span><div><b>تلخيص كتب حسب الطلب</b><span class="d">اختر الكتاب وطريقة التلخيص التي تناسبك.</span></div><button class="btn btn-sm" type="button" data-action="pick" data-service="book">اطلب</button></li>
-          <li class="svc-tile"><span class="svc-ico" aria-hidden="true">💡</span><div><b>زبدة الأفكار التي تغير حياتك</b><span class="d">خلاصات مختارة تختصر عليك سنوات من القراءة.</span></div><button class="btn btn-sm" type="button" data-action="pick" data-service="ideas">اطلب</button></li>
+        <ul class="svc">
+          <li class="svc-item feat">
+            <span class="svc-ic" aria-hidden="true"><svg><use href="#i-cap"/></svg></span>
+            <h3>بحوث ومشاريع وواجبات</h3>
+            <p>بحث بتنسيق مرتب ومراجع موثقة، ومشاريع وواجبات تصلك جاهزة للتسليم.</p>
+            <button class="btn btn-gold btn-sm" type="button" data-action="pick" data-service="projects">اطلب هذه الخدمة</button>
+          </li>
+          <li class="svc-item wide">
+            <span class="svc-ic" aria-hidden="true"><svg><use href="#i-sum"/></svg></span>
+            <h3>ملخصات كتب ومقاطع مفيدة</h3>
+            <p>أهم الأفكار في صفحات قليلة تقرؤها في دقائق، من كتاب أو محاضرة أو مقطع.</p>
+            <button class="btn btn-soft btn-sm" type="button" data-action="pick" data-service="summaries">اطلب هذه الخدمة</button>
+          </li>
+          <li class="svc-item">
+            <span class="svc-ic" aria-hidden="true"><svg><use href="#i-image"/></svg></span>
+            <h3>تصاميم فيديو أو صورة</h3>
+            <p>عروض تقديمية، وتصاميم لمشاريعك وحساباتك.</p>
+            <button class="btn btn-soft btn-sm" type="button" data-action="pick" data-service="design">اطلب هذه الخدمة</button>
+          </li>
+          <li class="svc-item">
+            <span class="svc-ic" aria-hidden="true"><svg><use href="#i-book"/></svg></span>
+            <h3>تلخيص كتب حسب الطلب</h3>
+            <p>اختر الكتاب وطريقة التلخيص التي تناسبك.</p>
+            <button class="btn btn-soft btn-sm" type="button" data-action="pick" data-service="book">اطلب هذه الخدمة</button>
+          </li>
+          <li class="svc-item">
+            <span class="svc-ic" aria-hidden="true"><svg><use href="#i-bulb"/></svg></span>
+            <h3>زبدة الأفكار التي تغير حياتك</h3>
+            <p>خلاصات مختارة تختصر عليك سنوات من القراءة.</p>
+            <button class="btn btn-soft btn-sm" type="button" data-action="pick" data-service="ideas">اطلب هذه الخدمة</button>
+          </li>
         </ul>
       </div>
-      <svg class="butter-edge" viewBox="0 0 1440 56" preserveAspectRatio="none" aria-hidden="true"><path d="M0 56V30C120 10 240 10 360 30S600 50 720 30 960 10 1080 30 1320 50 1440 30V56Z"/></svg>
     </section>
 
-    <div class="wrap">
-      <section class="home-order" id="homeOrder" aria-labelledby="homeOrderTitle">
-        <div class="ho-head">
-          <h2 id="homeOrderTitle">الطلب</h2>
-          <p>اكتب ما تحتاجه، ونرسل لك السعر قبل أن نبدأ.</p>
+    <section class="sec" aria-labelledby="flowTitle">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2 id="flowTitle">كيف يمشي طلبك</h2>
+          <p>من أول رسالة حتى التسليم، وتعرف السعر قبل أن نبدأ.</p>
         </div>
-        <div class="pkg-cards">
-          <article class="pkg-card lead" style="--d:0ms"><div class="pkg-inner">
-            <span class="pc-ico" aria-hidden="true">💡</span>
-            <h3>طلب مخصص</h3>
-            <p class="pc-rule">يبدأ من 20 ريال</p>
-            <p class="pc-ex">ملخصات، بحوث ومشاريع، تصاميم، أو زبدة أفكار</p>
-            <button class="btn btn-primary" type="button" data-action="pick">اكتب طلبك</button>
-          </div></article>
-          <article class="pkg-card" style="--d:110ms"><div class="pkg-inner">
-            <span class="pc-ico" aria-hidden="true">📝</span>
-            <h3>اكتب التفاصيل</h3>
-            <p class="pc-rule">الفكرة، عدد الصفحات، وسرعة التسليم</p>
-            <p class="pc-ex">كلما وضّحت أكثر، وصلك سعر أدق وأسرع</p>
-          </div></article>
-          <article class="pkg-card" style="--d:220ms"><div class="pkg-inner">
-            <span class="pc-ico" aria-hidden="true">💬</span>
-            <h3>نرسل لك السعر</h3>
-            <p class="pc-rule">في واتساب، قبل أن نبدأ</p>
-            <p class="pc-ex">توافق، ثم ننفّذ ونسلّمك في الموعد</p>
-          </div></article>
-        </div>
-        <div class="ho-foot"><a class="btn btn-ghost" href="#order">افتح صفحة الطلب والسلة</a></div>
-      </section>
-
-      <div class="capacity lazy-section">
-        <p class="capacity-text">نستقبل 15 طلب كحد أقصى يومياً لضمان الجودة</p>
-        <p class="capacity-note">إذا اكتمل العدد نخبرك في واتساب بأقرب موعد متاح، وتبقى سلتك محفوظة.</p>
+        <ol class="flow">
+          <li><b>اكتب طلبك</b><span>اختر الخدمة، واكتب التفاصيل، وحدد سرعة التسليم.</span></li>
+          <li><b>أرسله في واتساب</b><span>نجهز لك رسالة فيها كود الطلب وكل التفاصيل، وترسلها بضغطة.</span></li>
+          <li><b>يصلك السعر</b><span>نراجع طلبك ونرسل السعر النهائي، ولا نبدأ قبل موافقتك.</span></li>
+          <li><b>استلم واكسب نقاطاً</b><span>بعد التسليم يصلك رابط يضيف نقاطك بضغطة.</span></li>
+        </ol>
       </div>
+    </section>
 
-      <div class="about-grid lazy-section">
-        <div class="panel" id="pricing">
-          <h2>الأسعار</h2>
-          <table class="price-table">
-            <tr><td>جميع الطلبات<small>ملخص، بحث، مشروع، تصميم، أو زبدة أفكار. السعر النهائي حسب حجم العمل</small></td><td>يبدأ من 20 ريال</td></tr>
-            <tr><td>🕒 عادي<small>التسليم حسب حجم الطلب</small></td><td>بدون زيادة</td></tr>
-            <tr><td>⚡ مستعجل<small>التسليم خلال يوم إلى يوم ونص</small></td><td><span class="ltr">+10%</span></td></tr>
-            <tr><td>🔥 ضروري<small>التسليم في نفس اليوم</small></td><td><span class="ltr">+30%</span></td></tr>
-          </table>
-          <p class="hint" style="margin-top:12px">تختار سرعة التسليم مع طلبك، ونرسل لك السعر النهائي في واتساب، ولا نبدأ قبل موافقتك.</p>
+    <section class="sec tray" id="pricing" aria-labelledby="priceTitle">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2 id="priceTitle">الأسعار حسب سرعة التسليم</h2>
+          <p>كل الطلبات تبدأ من 20 ريال. اختر السرعة التي تناسب موعدك.</p>
         </div>
-        <div class="panel">
-          <h2>كيف يعمل الطلب</h2>
-          <ol class="steps">
-            <li><b>اكتب طلبك</b><span>اختر الخدمة واكتب التفاصيل، ثم أضفها إلى السلة.</span></li>
-            <li><b>عاين وأرسل</b><span>يصلنا طلبك عبر واتساب مع كود فريد.</span></li>
-            <li><b>نرسل لك السعر</b><span>نراجع طلبك ونخبرك بالسعر قبل أن نبدأ.</span></li>
-            <li><b>استلم واكسب نقاطاً</b><span>بعد التسليم يصلك رابط يضيف نقاطك بضغطة.</span></li>
-          </ol>
+        <div class="tiers">
+          <article class="tier">
+            <h3>عادي</h3>
+            <p class="tier-time">التسليم حسب حجم الطلب</p>
+            <p class="tier-price"><small>يبدأ من</small><b data-price-of="normal">20</b>ريال</p>
+            <p class="tier-pct">بدون زيادة</p>
+            <button class="btn btn-ghost btn-block" type="button" data-action="pick-speed" data-speed="normal">اطلب بالسرعة العادية</button>
+          </article>
+          <article class="tier feat">
+            <h3>مستعجل</h3>
+            <p class="tier-time">التسليم خلال يوم إلى يوم ونص</p>
+            <p class="tier-price"><small>يبدأ من</small><b data-price-of="fast">22</b>ريال</p>
+            <p class="tier-pct"><span class="ltr">+10%</span> على السعر</p>
+            <button class="btn btn-gold btn-block" type="button" data-action="pick-speed" data-speed="fast">اطلب مستعجل</button>
+          </article>
+          <article class="tier">
+            <h3>ضروري</h3>
+            <p class="tier-time">التسليم في نفس اليوم</p>
+            <p class="tier-price"><small>يبدأ من</small><b data-price-of="now">26</b>ريال</p>
+            <p class="tier-pct"><span class="ltr">+30%</span> على السعر</p>
+            <button class="btn btn-ghost btn-block" type="button" data-action="pick-speed" data-speed="now">اطلب ضروري</button>
+          </article>
+        </div>
+        <p class="tier-note">السعر النهائي حسب حجم العمل، ونرسله لك في واتساب قبل أن نبدأ. نستقبل 15 طلباً في اليوم كحد أقصى، وإذا اكتمل العدد نخبرك بأقرب موعد متاح.</p>
+      </div>
+    </section>
+
+    <section class="sec" aria-labelledby="whyTitle">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2 id="whyTitle">لماذا خلاصة الفكرة؟</h2>
+        </div>
+        <ul class="why-list">
+          <li><span class="why-ic" aria-hidden="true"><svg><use href="#i-tag"/></svg></span><b>السعر قبل البدء</b><span>نرسل لك السعر النهائي في واتساب، ولا نبدأ قبل موافقتك.</span></li>
+          <li><span class="why-ic" aria-hidden="true"><svg><use href="#i-clock"/></svg></span><b>15 طلباً في اليوم</b><span>نحدّ عدد الطلبات لنعطي كل طلب وقته وجودته.</span></li>
+          <li><span class="why-ic" aria-hidden="true"><svg><use href="#i-star"/></svg></span><b>10 نقاط عن كل ريال</b><span>تُضاف بعد التسليم، وتستبدلها بخصم على طلبك القادم.</span></li>
+          <li><span class="why-ic" aria-hidden="true"><svg><use href="#i-shield"/></svg></span><b>بياناتك على جهازك</b><span>لا نحفظ بياناتك على أي خادم، وتصلنا فقط برسالة واتساب منك.</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="sec tray" aria-labelledby="qTitle">
+      <div class="wrap narrow">
+        <div class="sec-head center">
+          <h2 id="qTitle">أسئلة تتكرر</h2>
+        </div>
+        <div class="faq">
+          <details><summary>كيف أعرف سعر طلبي؟</summary><p>الأسعار تبدأ من 20 ريال لجميع الطلبات. نراجع وصفك ونرسل لك السعر النهائي عبر واتساب، ولا نبدأ التنفيذ قبل موافقتك.</p></details>
+          <details><summary>هل يمكنني استعجال طلبي؟</summary><p>نعم، اختر سرعة التسليم في صفحة الطلب: عادي بدون زيادة، مستعجل بزيادة 10% ويُسلَّم خلال يوم إلى يوم ونص، وضروري بزيادة 30% ويُسلَّم في نفس اليوم.</p></details>
+          <details><summary>كيف أرسل ملف PDF؟</summary><p>اختر الملف في نموذج الطلب ليظهر اسمه وحجمه في الرسالة، ثم أرفق الملف نفسه في محادثة واتساب بعد فتحها.</p></details>
+          <details><summary>متى تُضاف نقاط طلبي؟</summary><p>بعد تسليم الطلب والدفع نرسل لك رابط تأكيد في واتساب. اضغطه وأنت مسجّل برقمك فتُضاف النقاط فوراً.</p></details>
+        </div>
+        <p class="sec-more"><a class="btn btn-ghost" href="#faq">كل الأسئلة</a></p>
+      </div>
+    </section>
+
+    <section class="sec" aria-labelledby="ctaTitle">
+      <div class="wrap">
+        <div class="cta-box">
+          <div>
+            <h2 id="ctaTitle">جاهز تبدأ؟</h2>
+            <p>اكتب طلبك الآن، ويصلك السعر في واتساب قبل أن نبدأ.</p>
+          </div>
+          <div class="btn-row">
+            <a class="btn btn-gold btn-lg" href="#order">اكتب طلبك</a>
+            <a class="btn btn-on-plum btn-lg" href="https://wa.me/966553143099" target="_blank" rel="noopener">راسلنا في واتساب</a>
+          </div>
         </div>
       </div>
-    </div>
+    </section>
   </section>
 
   <!-- ===================== الطلب ===================== -->
@@ -1049,8 +1176,18 @@ dialog::backdrop { background: rgba(8, 15, 25, .55); }
 
 <footer class="footer">
   <div class="wrap">
-    <span>© <span id="year"></span> خلاصة الفكرة. زبدة الأفكار التي تغير حياتك.</span>
-    <span>واتساب: <span class="ltr">+966 55 314 3099</span></span>
+    <div class="f-brand">
+      <a class="brand" href="#about"><svg class="logo" viewBox="0 0 340 424" aria-hidden="true"><use href="#logo-mark"/></svg><span>خلاصة الفكرة</span></a>
+      <p>زبدة الأفكار التي تغير حياتك.</p>
+    </div>
+    <nav class="f-links" aria-label="روابط الموقع">
+      <a href="#order">الطلب</a>
+      <a href="#orders">طلباتي</a>
+      <a href="#points">نقاطي</a>
+      <a href="#faq">الأسئلة الشائعة</a>
+    </nav>
+    <p class="f-contact">واتساب: <a class="ltr" href="https://wa.me/966553143099" target="_blank" rel="noopener">+966 55 314 3099</a></p>
+    <p class="f-copy">© <span id="year"></span> خلاصة الفكرة</p>
   </div>
 </footer>
 
@@ -1129,20 +1266,20 @@ const CONFIG = {
 
 /* خدمات الطلب المخصص */
 const SERVICES = [
-  { id: 'summaries', ico: '🗒', label: 'ملخصات كتب ومقاطع مفيدة' },
-  { id: 'projects',  ico: '🎒', label: 'بحوث ومشاريع وواجبات' },
-  { id: 'design',    ico: '📷', label: 'تصاميم فيديو أو صورة' },
-  { id: 'book',      ico: '📚', label: 'تلخيص كتب حسب الطلب' },
-  { id: 'ideas',     ico: '💡', label: 'زبدة الأفكار التي تغير حياتك' }
+  { id: 'summaries', ico: '🗒', svg: 'i-sum', label: 'ملخصات كتب ومقاطع مفيدة' },
+  { id: 'projects',  ico: '🎒', svg: 'i-cap', label: 'بحوث ومشاريع وواجبات' },
+  { id: 'design',    ico: '📷', svg: 'i-image', label: 'تصاميم فيديو أو صورة' },
+  { id: 'book',      ico: '📚', svg: 'i-book', label: 'تلخيص كتب حسب الطلب' },
+  { id: 'ideas',     ico: '💡', svg: 'i-bulb', label: 'زبدة الأفكار التي تغير حياتك' }
 ];
 
 const STAGES = ['استلام', 'مراجعة', 'تنفيذ', 'تسليم'];
 
 /* سرعة التسليم: نسبة الزيادة على سعر الطلب */
 const URGENCY = [
-  { id: 'normal', ico: '🕒', label: 'عادي',   time: 'التسليم حسب حجم الطلب',        pct: 0 },
-  { id: 'fast',   ico: '⚡', label: 'مستعجل', time: 'التسليم خلال يوم إلى يوم ونص', pct: 10 },
-  { id: 'now',    ico: '🔥', label: 'ضروري',  time: 'التسليم في نفس اليوم',          pct: 30 }
+  { id: 'normal', ico: '🕒', svg: 'i-clock', label: 'عادي',   time: 'التسليم حسب حجم الطلب',        pct: 0 },
+  { id: 'fast',   ico: '⚡', svg: 'i-bolt', label: 'مستعجل', time: 'التسليم خلال يوم إلى يوم ونص', pct: 10 },
+  { id: 'now',    ico: '🔥', svg: 'i-flame', label: 'ضروري',  time: 'التسليم في نفس اليوم',          pct: 30 }
 ];
 const urgencyOf = id => URGENCY.find(x => x.id === id) || URGENCY[0];
 // \u200E يبقي "+10%" بترتيبه الصحيح داخل النص العربي
@@ -1446,7 +1583,7 @@ function renderCapacity() {
 function setTheme(t, persist = true) {
   document.documentElement.setAttribute('data-theme', t);
   if (persist) store.set(K.theme, t);
-  $('meta[name="theme-color"]').setAttribute('content', t === 'dark' ? '#0D1722' : '#FFFFFF');
+  $('meta[name="theme-color"]').setAttribute('content', t === 'dark' ? '#130C24' : '#F7F4EE');
   $('#themeBtn').setAttribute('aria-label', t === 'dark' ? 'التبديل إلى الوضع النهاري' : 'التبديل إلى الوضع الليلي');
 }
 
@@ -1501,7 +1638,7 @@ function route() {
   const first = currentRoute === null;
   currentRoute = r;
   $$('.view').forEach(v => { v.hidden = v.dataset.view !== r; });
-  $$('.nav a[data-route]').forEach(a => a.dataset.route === r ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+  $$('.nav a[data-route], .topnav a[data-route]').forEach(a => a.dataset.route === r ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
   document.title = r === 'about' ? 'خلاصة الفكرة' : TITLES[r] + ' | خلاصة الفكرة';
   renderView(r);
   closeDrawer(false);
@@ -1520,7 +1657,7 @@ function handleRouteQuery(r, query) {
   if (m) applyVoucher(m[1]);
 }
 function renderView(r) {
-  if (r === 'about') { renderCapacity(); intro.refresh(); }
+  if (r === 'about') { renderCapacity(); hero.show(); }
   if (r === 'order') { renderCapacity(); renderCart(); renderLoginNudge(); }
   if (r === 'orders') renderOrders();
   if (r === 'points') renderPoints();
@@ -2034,11 +2171,11 @@ function filterFaq(q) {
    ========================================================= */
 function renderServices() {
   $('#svcChoices').innerHTML = SERVICES.map(s => `
-    <label class="choice ${s.id === state.service ? 'on' : ''}"><input type="radio" name="svc" value="${s.id}" ${s.id === state.service ? 'checked' : ''}><span class="ci" aria-hidden="true">${s.ico}</span><span><b>${s.label}</b></span></label>`).join('');
+    <label class="choice ${s.id === state.service ? 'on' : ''}"><input type="radio" name="svc" value="${s.id}" ${s.id === state.service ? 'checked' : ''}><span class="ci" aria-hidden="true">${icon(s.svg)}</span><span><b>${s.label}</b></span></label>`).join('');
 }
 function renderUrgency() {
   $('#urgChoices').innerHTML = URGENCY.map(x => `
-    <label class="choice urg-${x.id} ${x.id === state.urgency ? 'on' : ''}"><input type="radio" name="urg" value="${x.id}" ${x.id === state.urgency ? 'checked' : ''}><span class="ci" aria-hidden="true">${x.ico}</span><span><b>${x.label}</b><small>${x.time}</small><span class="pct">${pctTxt(x)}</span></span></label>`).join('');
+    <label class="choice urg-${x.id} ${x.id === state.urgency ? 'on' : ''}"><input type="radio" name="urg" value="${x.id}" ${x.id === state.urgency ? 'checked' : ''}><span class="ci" aria-hidden="true">${icon(x.svg)}</span><span><b>${x.label}</b><small>${x.time}</small><span class="pct">${pctTxt(x)}</span></span></label>`).join('');
 }
 function addFromUI() {
   const ta = $('#cDesc'), err = $('#cDescErr');
@@ -2085,6 +2222,15 @@ function bindEvents() {
       case 'auth': currentUser() ? logout() : openLogin(); break;
       case 'go-cart': goToCart(); break;
       case 'install': installApp(); break;
+      case 'slip-speed': hero.setSpeed(el.dataset.speed); break;
+      case 'slip-order':
+      case 'pick-speed': {
+        const sp = a === 'slip-order' ? hero.speed() : el.dataset.speed;
+        if (URGENCY.some(x => x.id === sp)) { state.urgency = sp; renderUrgency(); saveDraft(); renderCart(); }
+        location.hash = '#order';
+        toast('اخترت سرعة التسليم: ' + urgencyOf(state.urgency).label, 'ok');
+        break;
+      }
       case 'scroll': { const t = $('#' + el.dataset.target); t && t.scrollIntoView({ behavior: prefersReduced() ? 'auto' : 'smooth', block: 'start' }); break; }
       case 'copy': copyText(el.dataset.text, el.dataset.label); break;
       case 'add': addFromUI(); break;
@@ -2176,274 +2322,52 @@ function bindEvents() {
 }
 
 /* =========================================================
-   18.5) مشهد الافتتاح: قطرة زبدة تصعد ثم تستقر تحت العنوان، ثم تكبر لتقدّم «من نحن»
-   - نقيس موضع نقطة «خ» بدقة: نرسم «خـ» و«حـ» على canvas بنفس الخط
-     ونأخذ الفرق بين الرسمين، فيعمل مع أي خط حتى الاحتياطي.
-   - الحركة مرتبطة بالتمرير وتستخدم transform و opacity فقط.
+   18.5) الواجهة: مشهد افتتاح واحد، وبطاقة طلب تجريبية
+   - أول عرض للرئيسية: العنوان يصعد، وبطاقة الطلب تُطبع، ثم تسقط قطرة الشعار على السعر.
+   - الحركة كلها CSS (transform و opacity) وتُجهَّز من سكربت الرأس بالصنف hero-anim،
+     وتُلغى مع تقليل الحركة. بعد انتهائها نضيف done فلا تتكرر عند الرجوع للرئيسية.
    ========================================================= */
 const prefersReduced = () => !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
-const finePointer = () => !!(window.matchMedia && matchMedia('(hover: hover) and (pointer: fine)').matches);
 
-const intro = (() => {
-  const root = $('#intro');
-  if (!root) return { refresh() {} };
-  const stage = $('.intro-stage', root), scene = $('.scene', root), face = $('.title-face', root);
-  const marker = $('.bl', root), txt = $('.title-text', root), landing = $('.landing', root), wave = $('.wave', root);
-  const drop = $('.drop', root), sphere = $('.drop .sphere', root), tear = $('.drop .tear', root), grow = $('.grow', root);
-  const home = $('.dot-home', root), trail = $('.trail', root), ripples = $$('.ripple', root);
-  const tagline = $('.tagline', root), hl = $('.hl', root), hlBg = $('.hl-bg', root), cta = $('.intro-cta', root), cue = $('.cue', root);
-  const lead = $('#aboutLead'), butter = $('#aboutUs');
-  const FULL = 'خلاصة الفكرة', DOTLESS = 'حلاصة الفكرة';
-  const animated = [scene, tagline, cta, cue, hl, hlBg, drop, sphere, tear, home, trail, wave, grow, ...ripples];
-  const tilt = { x: 0, y: 0, tx: 0, ty: 0 };
-  let geo = null, raf = 0, enabled = false, stickyTop = 0, dist = 1, rootTop = 0, lastP = -1;
-  const useTilt = finePointer();
-
-  const clamp01 = v => v < 0 ? 0 : v > 1 ? 1 : v;
-  const seg = (p, a, b) => clamp01((p - a) / (b - a));
-  const easeInOut = t => t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
-  const easeOut = t => 1 - Math.pow(1 - t, 3);
-
-  /* موضع نقطة الخاء وحجمها نسبةً إلى بداية الحرف وخط القاعدة */
-  function measureDot() {
-    try {
-      const cs = getComputedStyle(face);
-      const size = parseFloat(cs.fontSize);
-      if (!(size > 4)) return null;
-      const pad = Math.ceil(size * .5), W = Math.ceil(size * 2.2), H = Math.ceil(size * 2);
-      const c = document.createElement('canvas');
-      c.width = W; c.height = H;
-      const x = c.getContext('2d', { willReadFrequently: true });
-      if (!x) return null;
-      const draw = t => {
-        x.clearRect(0, 0, W, H);
-        x.font = `${cs.fontWeight} ${size}px ${cs.fontFamily}`;
-        x.direction = 'rtl'; x.textAlign = 'right'; x.textBaseline = 'alphabetic'; x.fillStyle = '#000';
-        x.fillText(t, W - pad, pad + size);
-        return x.getImageData(0, 0, W, H).data;
-      };
-      const a = draw('خـ'), b = draw('حـ');
-      let x0 = W, y0 = H, x1 = -1, y1 = -1;
-      for (let yy = 0; yy < H; yy++) {
-        for (let xx = 0; xx < W; xx++) {
-          const k = (yy * W + xx) * 4 + 3;
-          if (a[k] > 60 && b[k] < 20) {
-            if (xx < x0) x0 = xx; if (xx > x1) x1 = xx;
-            if (yy < y0) y0 = yy; if (yy > y1) y1 = yy;
-          }
-        }
-      }
-      if (x1 < 0) return null;
-      return { dx: (x0 + x1 + 1) / 2 - (W - pad), dy: (y0 + y1 + 1) / 2 - (pad + size), w: x1 - x0 + 1, h: y1 - y0 + 1 };
-    } catch (e) { return null; }
+const hero = (() => {
+  const root = $('#hero');
+  let played = false, slipSpeed = 'fast';
+  // إعادة تشغيل حركة قصيرة على عنصر
+  function replay(el, cls) {
+    if (!el || prefersReduced()) return;
+    el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls);
   }
-
-  /* فقرة «من نحن» تُعرض داخل القطرة المتوسعة، وتعود لمكانها الطبيعي عند تعطيل الحركة */
-  function placeLead(inStage) {
-    if (!lead || !butter) return;
-    if (inStage && lead.parentNode !== stage) { stage.appendChild(lead); lead.classList.add('in-stage'); }
-    if (!inStage && lead.parentNode !== butter) {
-      butter.insertBefore(lead, $('.wrap', butter));
-      lead.classList.remove('in-stage'); lead.removeAttribute('style');
-    }
+  function renderSlip(animate) {
+    const u = urgencyOf(slipSpeed);
+    $('#slipPrice').textContent = nf.format(startPrice(slipSpeed));
+    $('#slipTime').textContent = u.time;
+    $$('#slip [data-action="slip-speed"]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.speed === slipSpeed)));
+    if (animate) { replay($('#slipPrice'), 'roll'); replay($('.slip-drop'), 'hop'); }
   }
-
-  function clearStyles() { animated.forEach(el => el && el.removeAttribute('style')); }
-
-  function disable() {
-    enabled = false; geo = null;
-    root.classList.remove('js', 'idle', 'resting');
-    txt.textContent = FULL;
-    clearStyles();
-    placeLead(false);
-  }
-
-  /* الهندسة: موضع النقطة، ومكان الاستقرار، ونصف قطر الدائرة التي تغطي المشهد */
-  function layout() {
-    if (!enabled || root.offsetParent === null) return;
-    // الصفحة ما زالت مخفية أو بلا مقاس (نافذة معاينة تُفتح، أو تبويب في الخلفية):
-    // ننتظر أول مقاس حقيقي بدل تعطيل الحركة
-    if (stage.clientWidth < 40 || stage.clientHeight < 40) { geo = null; return; }
-    root.classList.add('measuring');
-    const d = measureDot();
-    if (!d) { root.classList.remove('measuring'); disable(); return; }
-    txt.textContent = DOTLESS;
-    const sc = scene.getBoundingClientRect(), st = stage.getBoundingClientRect();
-    const m = marker.getBoundingClientRect(), L = landing.getBoundingClientRect();
-    const size = Math.max(14, Math.max(d.w, d.h) * 1.12);
-    const x = m.left - sc.left + d.dx, y = m.top - sc.top + d.dy;
-    const lx = L.left + L.width / 2, ly = L.top + L.height * .4;
-    const tx = lx - sc.left, ty = ly - sc.top;
-    const px = lx - st.left, py = ly - st.top;
-    const R = Math.max(Math.hypot(px, py), Math.hypot(st.width - px, py), Math.hypot(px, st.height - py), Math.hypot(st.width - px, st.height - py)) * 1.04;
-    geo = { x, y, size, tx, ty, s0: size / (2 * R) };
-    [drop, home].forEach(el => {
-      el.style.width = el.style.height = size + 'px';
-      el.style.left = (x - size / 2) + 'px';
-      el.style.top = (y - size / 2) + 'px';
-    });
-    trail.style.left = (x - 1.5) + 'px';
-    trail.style.top = (y - size * 4.5) + 'px';
-    trail.style.height = (size * 4.5) + 'px';
-    ripples.forEach(r => {
-      const rs = size * 3.4;
-      r.style.width = r.style.height = rs + 'px';
-      r.style.left = (tx - rs / 2) + 'px';
-      r.style.top = (ty + size * .55 - rs / 2) + 'px';
-    });
-    grow.style.width = grow.style.height = (2 * R) + 'px';
-    grow.style.left = (tx - R) + 'px';
-    grow.style.top = (ty - R) + 'px';
-    root.classList.remove('measuring');
-    stickyTop = parseFloat(getComputedStyle(stage).top) || 0;
-    dist = Math.max(1, root.offsetHeight - stage.offsetHeight);
-    rootTop = root.getBoundingClientRect().top + window.scrollY;
-    lastP = -1;
-    render();
-  }
-
-  /* من scrollY مباشرة دون قراءة التخطيط في كل إطار */
-  function progress() { return clamp01((window.scrollY + stickyTop - rootTop) / dist); }
-
-  function render() {
-    raf = 0;
-    if (!enabled || !geo || root.offsetParent === null) return;
-    const p = progress();
-    const tiltMoving = useTilt && (Math.abs(tilt.tx - tilt.x) > .02 || Math.abs(tilt.ty - tilt.y) > .02);
-    if (p === lastP && !tiltMoving) return;
-    lastP = p;
-    root.classList.toggle('idle', p < .02);
-    root.classList.toggle('resting', p > .42 && p < .62);
-
-    const lift = seg(p, .02, .12), fall = seg(p, .12, .34), land = seg(p, .34, .44);
-    const regrow = easeOut(seg(p, .36, .46)), text = easeOut(seg(p, .38, .5));
-    const spread = easeInOut(seg(p, .42, .56)), ctaIn = easeOut(seg(p, .46, .56));
-    const growT = seg(p, .6, .86), leadIn = easeOut(seg(p, .82, .95));
-    const { x, y, size, tx, ty, s0 } = geo;
-
-    // 1) تصعد القطرة قليلاً ثم تسقط بالجاذبية نحو مكان الاستقرار تحت العنوان
-    const rise = -size * 1.2 * Math.sin(lift * Math.PI / 2);
-    const dy = rise * (1 - fall) + (ty - y) * fall * fall;
-    const dx = (tx - x) * easeInOut(fall);
-    const falling = fall > 0 && fall < 1;
-    const stretch = 1 + .15 * Math.sin(lift * Math.PI) * (1 - fall) + .6 * Math.sin(fall * Math.PI / 2) * (1 - land);
-    const squash = Math.sin(land * Math.PI);
-    const sx = (1 / Math.sqrt(stretch)) * (1 + .5 * squash), sy = stretch * (1 - .4 * squash);
-    const tearOn = fall < 1 ? clamp01(fall * 6) : clamp01(1 - land * 3);
-    drop.style.transform = `translate3d(${dx.toFixed(2)}px, ${dy.toFixed(2)}px, 0) scale(${sx.toFixed(3)}, ${sy.toFixed(3)})`;
-    drop.style.opacity = growT > 0 ? '0' : '1';
-    sphere.style.opacity = (1 - tearOn).toFixed(3);
-    tear.style.opacity = tearOn.toFixed(3);
-
-    const len = falling ? Math.min(1, fall * 2.2) : 0;
-    trail.style.transform = `translate3d(${dx.toFixed(2)}px, ${dy.toFixed(2)}px, 0) scaleY(${len.toFixed(3)})`;
-    trail.style.opacity = (len * .9).toFixed(3);
-
-    // 2) عند الاستقرار: تموجات مسطحة وموجة صغيرة تحت القطرة
-    [seg(p, .34, .5), seg(p, .38, .56)].forEach((r, i) => {
-      const s = .2 + 1.9 * easeOut(r);
-      ripples[i].style.transform = `scale(${s.toFixed(3)}, ${(s * .3).toFixed(3)})`;
-      ripples[i].style.opacity = (r > 0 && r < 1 ? (1 - r) * .9 : 0).toFixed(3);
-    });
-    wave.style.opacity = (clamp01(land * 2) * (1 - seg(p, .58, .64))).toFixed(3);
-
-    // نقطة جديدة تنمو مكان القديمة فتكتمل «خ»، ثم تظهر العبارة وتُظلَّل
-    home.style.transform = `scale(${regrow.toFixed(3)})`;
-    hlBg.style.transform = `scaleX(${spread.toFixed(3)})`;
-    hl.classList.toggle('lit', spread > .45);
-    tagline.style.opacity = text.toFixed(3);
-    tagline.style.transform = `translate3d(0, ${((1 - text) * 16).toFixed(2)}px, 0)`;
-    cta.style.opacity = ctaIn.toFixed(3);
-    cta.style.transform = `translate3d(0, ${((1 - ctaIn) * 18).toFixed(2)}px, 0)`;
-    cta.style.visibility = ctaIn > .05 && growT < .3 ? 'visible' : 'hidden';
-
-    // 3) القطرة تكبر وتنفتح حتى تملأ المشهد، ثم تظهر «من نحن» داخلها
-    if (growT > 0) {
-      const sc = s0 * Math.pow(1 / s0, easeInOut(growT));
-      grow.style.transform = `scale(${sc.toFixed(5)})`;
-      grow.style.opacity = '1';
-      grow.style.setProperty('--hi', (1 - seg(growT, .35, .9)).toFixed(3));
-    } else {
-      grow.style.transform = `scale(${s0.toFixed(5)})`;
-      grow.style.opacity = '0';
-    }
-    if (lead && lead.classList.contains('in-stage')) {
-      lead.style.opacity = leadIn.toFixed(3);
-      lead.style.transform = `translate3d(0, ${((1 - leadIn) * 24).toFixed(2)}px, 0)`;
-      lead.style.visibility = leadIn > .02 ? 'visible' : 'hidden';
-    }
-
-    const cueOut = seg(p, 0, .06);
-    cue.style.opacity = (1 - cueOut).toFixed(3);
-    cue.style.visibility = cueOut < 1 ? 'visible' : 'hidden';
-
-    // ميل ثلاثي الأبعاد خفيف يتبع المؤشر ويهدأ أثناء التوسع
-    if (useTilt) {
-      tilt.x += (tilt.tx - tilt.x) * .12;
-      tilt.y += (tilt.ty - tilt.y) * .12;
-      const k = 1 - growT;
-      scene.style.transform = `rotateX(${(tilt.x * k).toFixed(2)}deg) rotateY(${(tilt.y * k).toFixed(2)}deg)`;
-      if (Math.abs(tilt.tx - tilt.x) > .02 || Math.abs(tilt.ty - tilt.y) > .02) { lastP = -1; tick(); }
-    }
-  }
-
-  function tick() { if (!raf && enabled) raf = requestAnimationFrame(render); }
-
-  function enable() {
-    if (prefersReduced()) { disable(); return; }
-    enabled = true;
-    root.classList.add('js');
-    placeLead(true);
-    layout();
-  }
-
-  window.addEventListener('scroll', tick, { passive: true });
-  const relayout = debounce(() => layout(), 120);
-  window.addEventListener('resize', relayout);
-  window.addEventListener('load', relayout);
-  window.addEventListener('pageshow', relayout);
-  document.addEventListener('visibilitychange', () => { if (!document.hidden) relayout(); });
-  if ('ResizeObserver' in window) new ResizeObserver(relayout).observe(stage);
-  stage.addEventListener('pointermove', e => {
-    if (!useTilt) return;
-    const r = stage.getBoundingClientRect();
-    tilt.ty = ((e.clientX - r.left) / r.width - .5) * 10;
-    tilt.tx = -((e.clientY - r.top) / r.height - .5) * 8;
-    tick();
-  });
-  stage.addEventListener('pointerleave', () => { tilt.tx = tilt.ty = 0; tick(); });
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(layout).catch(() => {});
-  if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', () => layout());
-  const mq = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)');
-  if (mq && mq.addEventListener) mq.addEventListener('change', enable);
-  enable();
-
-  return { refresh: () => { if (enabled) layout(); else enable(); } };
+  return {
+    init() {
+      $$('[data-price-of]').forEach(el => { el.textContent = nf.format(startPrice(el.dataset.priceOf)); });
+      renderSlip(false);
+    },
+    show() {
+      if (!root || played) return;
+      played = true;
+      setTimeout(() => root.classList.add('done'), 1600);
+      // البطاقة: حركتها تبدأ حين يظهر ثلثها على الشاشة
+      const art = $('.hero-art', root);
+      const go = () => { art.classList.add('play'); setTimeout(() => art.classList.add('done'), 3000); };
+      if (prefersReduced() || !('IntersectionObserver' in window)) { go(); return; }
+      const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); go(); } }, { threshold: .3 });
+      io.observe(art);
+    },
+    setSpeed(s) {
+      if (!URGENCY.some(x => x.id === s) || s === slipSpeed) return;
+      slipSpeed = s;
+      renderSlip(true);
+    },
+    speed: () => slipSpeed
+  };
 })();
-
-/* بطاقات قسم الطلب: ظهور متدرج بعمق، وميل خفيف مع المؤشر */
-function setupPkgCards() {
-  const box = $('.pkg-cards');
-  if (!box) return;
-  const cards = $$('.pkg-card', box);
-  if (!prefersReduced() && 'IntersectionObserver' in window) {
-    box.classList.add('reveal');
-    const io = new IntersectionObserver(entries => entries.forEach(en => {
-      if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
-    }), { threshold: .2 });
-    cards.forEach(c => io.observe(c));
-  }
-  cards.forEach(c => {
-    const inner = $('.pkg-inner', c);
-    inner.addEventListener('pointermove', e => {
-      if (!finePointer() || prefersReduced()) return;
-      const r = inner.getBoundingClientRect();
-      inner.style.setProperty('--ry', (((e.clientX - r.left) / r.width - .5) * 10).toFixed(2) + 'deg');
-      inner.style.setProperty('--rx', (-((e.clientY - r.top) / r.height - .5) * 8).toFixed(2) + 'deg');
-    });
-    inner.addEventListener('pointerleave', () => { inner.style.removeProperty('--rx'); inner.style.removeProperty('--ry'); });
-  });
-}
 
 /* =========================================================
    19) التشغيل
@@ -2456,7 +2380,7 @@ function init() {
   renderServices();
   renderUrgency();
   bindEvents();
-  setupPkgCards();
+  hero.init();
   refreshAuthUI();
   renderCart();
   route();

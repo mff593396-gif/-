@@ -17,11 +17,12 @@
 ## النشر
 
 - **Netlify** (الرابط الرسمي): مربوط بفرع `main`، وإعداداته في `netlify.toml`. أي دمج في `main` يُنشر خلال ثوانٍ.
-- **Cloudflare Pages** (الرابط الرسمي الجديد، قيد النقل). إعداد المشروع مرة واحدة:
-  1. ادخل dash.cloudflare.com ← **Workers & Pages** ← **Create application** ← تبويب **Pages** ← **Connect to Git**.
-  2. اربط حساب GitHub واختر المستودع `-`، والفرع `main`.
-  3. Framework preset: **None**. Build command: `sh tools/build-pages.sh`. Build output directory: `dist`.
-  4. اسم المشروع: `zubdat-alafkar` ← **Save and Deploy**. بعد دقيقة يصير الموقع على رابط ينتهي بـ `pages.dev`.
+- **Cloudflare** (الرابط الرسمي الجديد، قيد النقل). إعداد المشروع مرة واحدة:
+  1. ادخل dash.cloudflare.com ← **Workers & Pages** ← **Create application** ← **Import a repository** (أو Connect to Git).
+  2. اربط حساب GitHub واختر المستودع `-`.
+  3. اسم المشروع: `zubdat-alafkar` (لازم بالضبط، لأنه مكتوب في ملف `wrangler.jsonc`).
+  4. Build command: `sh tools/build-pages.sh`. Deploy command: `npx wrangler deploy` (يكون مكتوب جاهز).
+  5. **Deploy**. بعد دقيقة يصير الموقع على رابط ينتهي بـ `workers.dev`.
   
   بعدها نخلي رابط Cloudflare هو الرسمي، وزوار Netlify ينتقلون له مع بياناتهم (الدخول والطلبات والنقاط).
 - **GitHub Pages** يبقى مفعّلاً من `main` لسببين: يستضيف أداة النقاط، ويحوّل زوار الرابط القديم إلى Netlify مع الإبقاء على روابط النقاط.

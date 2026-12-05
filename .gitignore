@@ -1,2 +1,4 @@
 graphify-out/
 dist/
+.wrangler/
+.dev.vars

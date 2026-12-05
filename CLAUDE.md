@@ -55,6 +55,4 @@ Project skill in `.claude/skills/graphify/` (from Graphify-Labs/graphify v0.9.12
 
 ## Status (2026-12-05)
 
-Live on Cloudflare: redesign, scroll motion, prices by delivery speed, Netlify/GitHub redirect with data move (PR #11).
-
-On branch: server accounts, orders and points with the Telegram owner bot (replaces signed links; points start from zero). After merge the owner must create the bot and add `TELEGRAM_TOKEN` (README has the steps).
+Live on Cloudflare and confirmed by the owner: redesign, scroll motion, prices by delivery speed, Netlify/GitHub redirect with data move (PR #11), server accounts, orders and points with the Telegram owner bot (PR #12). The owner created the bot, added `TELEGRAM_TOKEN` and linked it; the first production deploy created the Durable Object (preview builds of a branch that adds a Durable Object migration fail by design, see skill `static-hosting-moves`). No open tasks.

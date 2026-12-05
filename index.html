@@ -7,7 +7,7 @@
   ولا تُحمَّل خطوط أو أنماط إلا من Google Fonts. بعد أي تعديل على السكربتات شغّل:
   python3 tools/update-csp.py
 -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-KLPiExP2belTDQyh1mr9wJq0tNvMyhVTyPGlfqqbHeo=' 'sha256-0Cx3BJXSGiIfLJAYjXzjlVUhwzAg9WAspSF/XiydOQg='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; manifest-src 'self'; connect-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-KLPiExP2belTDQyh1mr9wJq0tNvMyhVTyPGlfqqbHeo=' 'sha256-fnLyVl7+0fjjELXy95SHBDKc7e1JD7dQ7njzi3Hiifs='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; manifest-src 'self'; connect-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="no-referrer">
 <!-- مفتاح تأكيد النقاط العام: الصق هنا السطر الذي تعطيك إياه أداة tools/points-signer.html (ليس سراً) -->
 <meta name="kf-points-key" content="P1_4OJz7ZqASYbdhogoQhjXE7dhkNMnQHq4vxdfKp6I.pe02cS6Dnx6bJ2eMv0rK0q2xr0voXsK53V7WPz3bTSg">
@@ -433,6 +433,25 @@ main { padding-bottom: 24px; }
 @keyframes roll { from { opacity: 0; transform: translateY(45%); } }
 @keyframes hop { 40% { transform: translateY(-16px) scale(.94, 1.08); } 72% { transform: scale(1.18, .84); } }
 
+/* ---------- الظهور عند النزول ----------
+   كل عنصر يصعد ويظهر مرة واحدة حين يدخل الشاشة، والعناصر التي تدخل معاً تتدرج.
+   نستخدم خاصيتي translate و opacity المستقلتين، فلا تتعارضان مع scale و rotate في الباقات. */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-anim [data-reveal] { transition: opacity .7s ease-out var(--rd, 0ms), translate .85s cubic-bezier(.2, .75, .2, 1) var(--rd, 0ms); }
+  .hero-anim .tier[data-reveal] {
+    transition: opacity .7s ease-out var(--rd, 0ms), translate .85s cubic-bezier(.2, .75, .2, 1) var(--rd, 0ms),
+      scale .55s cubic-bezier(.34, 1.56, .64, 1), rotate .55s cubic-bezier(.34, 1.56, .64, 1), box-shadow .4s ease;
+  }
+  .hero-anim [data-reveal]:not(.in) { opacity: 0; translate: 0 34px; }
+  /* خط الخطوات يُرسم بعد ظهور الخطوة */
+  .hero-anim .flow li[data-reveal]::after { transform-origin: top; transition: scale .9s cubic-bezier(.2, .75, .2, 1) calc(var(--rd, 0ms) + .25s); }
+  .hero-anim .flow li[data-reveal]:not(.in)::after { scale: 1 0; }
+}
+@media (prefers-reduced-motion: no-preference) and (min-width: 900px) {
+  .hero-anim .flow li[data-reveal]::after { transform-origin: right; }
+  .hero-anim .flow li[data-reveal]:not(.in)::after { scale: 0 1; }
+}
+
 /* ---------- أقسام الواجهة ---------- */
 .sec { padding-block: 64px; }
 @media (min-width: 900px) { .sec { padding-block: 88px; } }
@@ -486,7 +505,18 @@ main { padding-bottom: 24px; }
 /* الأسعار حسب سرعة التسليم */
 .tiers { display: grid; gap: 14px; }
 @media (min-width: 820px) { .tiers { grid-template-columns: repeat(3, 1fr); gap: 18px; } }
-.tier { display: flex; flex-direction: column; padding: 28px 26px 26px; border-radius: var(--r-card); background: var(--surface); border: 1px solid var(--line); }
+.tier {
+  position: relative; display: flex; flex-direction: column; padding: 28px 26px 26px;
+  border-radius: var(--r-card); background: var(--surface); border: 1px solid var(--line);
+  transition: scale .55s cubic-bezier(.34, 1.56, .64, 1), rotate .55s cubic-bezier(.34, 1.56, .64, 1), box-shadow .4s ease;
+}
+/* الباقة ترتفع وتميل لليمين قليلاً: بالمؤشر على الكمبيوتر، وعند وصولها لمنتصف الشاشة على الجوال */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .tier:hover { z-index: 2; scale: 1.05; rotate: 2deg; box-shadow: var(--elev-2); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .tier.lift { z-index: 2; scale: 1.03; rotate: 1.5deg; box-shadow: var(--elev-2); }
+}
 .tier h3 { margin: 0; font-size: 1.35rem; }
 .tier-time { margin: 2px 0 0; color: var(--ink-2); font-size: var(--fs-sm); }
 .tier-price { display: flex; align-items: baseline; gap: 8px; margin: 22px 0 4px; font-weight: 600; }
@@ -2369,6 +2399,32 @@ const hero = (() => {
   };
 })();
 
+/* ظهور أقسام الرئيسية عند النزول: مرة واحدة لكل عنصر */
+function setupReveal() {
+  if (!document.documentElement.classList.contains('hero-anim')) return;
+  const els = $$('#view-about .sec-head, .svc-item, .flow li, .tier, .tier-note, .why-list li, #view-about .faq details, .sec-more, .cta-box');
+  els.forEach(el => { el.dataset.reveal = ''; });
+  if (!('IntersectionObserver' in window)) { els.forEach(el => el.classList.add('in')); return; }
+  const io = new IntersectionObserver(entries => {
+    // ما يدخل الشاشة في اللحظة نفسها (بطاقات صف واحد) يظهر بالتتابع
+    entries.filter(e => e.isIntersecting).forEach((e, k) => {
+      e.target.style.setProperty('--rd', Math.min(k, 5) * 90 + 'ms');
+      e.target.classList.add('in');
+      io.unobserve(e.target);
+    });
+  }, { threshold: .12, rootMargin: '0px 0px -6% 0px' });
+  els.forEach(el => io.observe(el));
+}
+
+/* على الجوال (بلا مؤشر): الباقة التي تمر بمنتصف الشاشة ترتفع وتميل مثل تأثير المؤشر */
+function setupTierLift() {
+  if (prefersReduced() || !('IntersectionObserver' in window)) return;
+  if (!(window.matchMedia && matchMedia('(hover: none)').matches)) return;
+  const io = new IntersectionObserver(entries => entries.forEach(e => e.target.classList.toggle('lift', e.isIntersecting)),
+    { rootMargin: '-42% 0px -42% 0px' });
+  $$('.tier').forEach(t => io.observe(t));
+}
+
 /* =========================================================
    19) التشغيل
    ========================================================= */
@@ -2381,6 +2437,8 @@ function init() {
   renderUrgency();
   bindEvents();
   hero.init();
+  setupReveal();
+  setupTierLift();
   refreshAuthUI();
   renderCart();
   route();

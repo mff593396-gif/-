@@ -49,7 +49,31 @@
   force = true
 
 [[redirects]]
+  from = "/CLAUDE.md"
+  to = "/404"
+  status = 404
+  force = true
+
+[[redirects]]
   from = "/tools/update-csp.py"
+  to = "/404"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/.graphifyignore"
+  to = "/404"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/tools/build-pages.sh"
+  to = "/404"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/_headers"
   to = "/404"
   status = 404
   force = true

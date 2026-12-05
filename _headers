@@ -1,0 +1,13 @@
+# إعدادات Cloudflare Pages: طبقات حماية تُرسل مع كل صفحة
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: no-referrer
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+  Strict-Transport-Security: max-age=31536000
+
+# ملف التشغيل دون إنترنت: يُفحص في كل زيارة لتصل التحديثات فوراً
+/sw.js
+  Cache-Control: no-cache
+
+/manifest.webmanifest
+  Content-Type: application/manifest+json

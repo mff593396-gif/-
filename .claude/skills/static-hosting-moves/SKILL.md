@@ -26,3 +26,15 @@ description: Publish and move static sites between GitHub Pages and Netlify with
 ## Verify
 
 Playwright can serve both hosts locally with `context.route('https://old.host/**', ...)` and `context.route('https://new.host/**', ...)` fulfilling the local file, then assert the redirect lands on the new host with the hash intact.
+
+## Cloudflare Pages
+
+- Owner creates it once: Workers & Pages → Create application → Pages → Connect to Git, branch `main`, preset None.
+- Pages has no forced-404 redirects like Netlify, so hide dev files with a build step instead: a tiny `sh` script copies only the public files (and `_headers`) into `dist/`; build command `sh tools/build-pages.sh`, output `dist`. Gitignore `dist/`.
+- `_headers` (in the output dir) replaces `netlify.toml` `[[headers]]`: a path line, then indented `Name: value` lines. Rules that match stack.
+- Rerun the CSP hash script before building, or the copy in `dist/` carries stale hashes and the page script is blocked.
+- Deploy the new host first and learn its real URL (a taken `*.pages.dev` name gets a suffix) before turning on any redirect to it.
+
+## Carrying visitor data to the new origin
+
+When the old host redirects, it can pack the visitor's own `localStorage` keys (a fixed prefix such as `kf.`) into the URL hash, which never reaches a server: `#move=<encodeURIComponent(JSON)>&then=<old hash>`. The new host's first `<head>` script imports it only when it has no data of its own and only whitelisted keys, then `history.replaceState` to the original hash before the app routes. Keep the old host serving that redirect for a few weeks.

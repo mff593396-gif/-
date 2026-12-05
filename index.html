@@ -7,7 +7,7 @@
   ولا تُحمَّل خطوط أو أنماط إلا من Google Fonts. بعد أي تعديل على السكربتات شغّل:
   python3 tools/update-csp.py
 -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-C5kU/0RNlujr9xipnG1X4lTNdQmNWB/avm5ihxOmdyA=' 'sha256-WJAouEzEGkV0LY2X5evu2vzBuBtBOCmJdyN0RYyynf8='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; manifest-src 'self'; connect-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-C5kU/0RNlujr9xipnG1X4lTNdQmNWB/avm5ihxOmdyA=' 'sha256-bs10KswI5bRXzDQEy7uQTGplAHPxo/rlrcb3zxSD/ko='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; manifest-src 'self'; connect-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="no-referrer">
 <!-- مفتاح تأكيد النقاط العام: الصق هنا السطر الذي تعطيك إياه أداة tools/points-signer.html (ليس سراً) -->
 <meta name="kf-points-key" content="P1_4OJz7ZqASYbdhogoQhjXE7dhkNMnQHq4vxdfKp6I.pe02cS6Dnx6bJ2eMv0rK0q2xr0voXsK53V7WPz3bTSg">
@@ -537,6 +537,11 @@ main { padding-bottom: 96px; }
 .choice:hover { border-color: color-mix(in srgb, var(--ink) 35%, var(--line)); }
 .choice.on { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); background: var(--butter-soft); }
 .choice:has(input:focus-visible) { outline: 3px solid var(--focus); outline-offset: 2px; }
+.urg-field { margin-bottom: 6px; }
+.urg-field .choices { margin: 8px 0 0; }
+.choice .pct { display: inline-block; margin-top: 2px; padding: 1px 8px; border-radius: 999px; font-size: var(--fs-sm); font-weight: 700; background: var(--surface-2); color: var(--ink); }
+.choice.on .pct { background: var(--paper); }
+.choice.urg-now .pct { background: var(--butter); }
 
 
 .price-box { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; padding: 14px 16px; border-radius: 14px; background: var(--surface-2); margin-bottom: 16px; }
@@ -847,14 +852,14 @@ dialog::backdrop { background: rgba(8, 15, 25, .55); }
           <article class="pkg-card lead" style="--d:0ms"><div class="pkg-inner">
             <span class="pc-ico" aria-hidden="true">💡</span>
             <h3>طلب مخصص</h3>
-            <p class="pc-rule">السعر حسب الطلب</p>
+            <p class="pc-rule">يبدأ من 20 ريال</p>
             <p class="pc-ex">ملخصات، بحوث ومشاريع، تصاميم، أو زبدة أفكار</p>
             <button class="btn btn-primary" type="button" data-action="pick">اكتب طلبك</button>
           </div></article>
           <article class="pkg-card" style="--d:110ms"><div class="pkg-inner">
             <span class="pc-ico" aria-hidden="true">📝</span>
             <h3>اكتب التفاصيل</h3>
-            <p class="pc-rule">الفكرة، عدد الصفحات، وموعد التسليم</p>
+            <p class="pc-rule">الفكرة، عدد الصفحات، وسرعة التسليم</p>
             <p class="pc-ex">كلما وضّحت أكثر، وصلك سعر أدق وأسرع</p>
           </div></article>
           <article class="pkg-card" style="--d:220ms"><div class="pkg-inner">
@@ -874,13 +879,14 @@ dialog::backdrop { background: rgba(8, 15, 25, .55); }
 
       <div class="about-grid lazy-section">
         <div class="panel" id="pricing">
-          <h2>كيف نحدد السعر</h2>
+          <h2>الأسعار</h2>
           <table class="price-table">
-            <tr><td>نوع الخدمة<small>ملخص، بحث، مشروع، تصميم، أو زبدة أفكار</small></td><td>حسب الطلب</td></tr>
-            <tr><td>حجم العمل<small>عدد الصفحات أو الشرائح أو مدة المقطع</small></td><td>حسب الطلب</td></tr>
-            <tr><td>موعد التسليم<small>الطلبات المستعجلة تحتاج وقتاً أكبر منا</small></td><td>حسب الطلب</td></tr>
+            <tr><td>جميع الطلبات<small>ملخص، بحث، مشروع، تصميم، أو زبدة أفكار. السعر النهائي حسب حجم العمل</small></td><td>يبدأ من 20 ريال</td></tr>
+            <tr><td>🕒 عادي<small>التسليم حسب حجم الطلب</small></td><td>بدون زيادة</td></tr>
+            <tr><td>⚡ مستعجل<small>التسليم خلال يوم إلى يوم ونص</small></td><td><span class="ltr">+10%</span></td></tr>
+            <tr><td>🔥 ضروري<small>التسليم في نفس اليوم</small></td><td><span class="ltr">+30%</span></td></tr>
           </table>
-          <p class="hint" style="margin-top:12px">نرسل لك السعر النهائي في واتساب، ولا نبدأ قبل موافقتك.</p>
+          <p class="hint" style="margin-top:12px">تختار سرعة التسليم مع طلبك، ونرسل لك السعر النهائي في واتساب، ولا نبدأ قبل موافقتك.</p>
         </div>
         <div class="panel">
           <h2>كيف يعمل الطلب</h2>
@@ -911,10 +917,10 @@ dialog::backdrop { background: rgba(8, 15, 25, .55); }
             <div class="choices" role="radiogroup" aria-label="نوع الخدمة" id="svcChoices"></div>
             <div class="field">
               <label for="cDesc">تفاصيل الطلب</label>
-              <textarea id="cDesc" maxlength="800" placeholder="اكتب المطلوب بالتفصيل: الفكرة، عدد الصفحات، المقاسات، موعد التسليم المناسب لك"></textarea>
+              <textarea id="cDesc" maxlength="800" placeholder="اكتب المطلوب بالتفصيل: الفكرة، عدد الصفحات، المقاسات"></textarea>
               <p class="err" id="cDescErr" hidden></p>
             </div>
-            <div class="price-box"><strong>السعر حسب الطلب</strong><span>نراجع طلبك ونرسل لك السعر عبر واتساب قبل أن نبدأ.</span></div>
+            <div class="price-box"><strong>يبدأ من 20 ريال</strong><span>لجميع الطلبات. نراجع طلبك ونرسل لك السعر النهائي عبر واتساب قبل أن نبدأ.</span></div>
             <button class="btn btn-primary btn-block" type="button" data-action="add">أضف إلى السلة</button>
           </div>
 
@@ -922,6 +928,10 @@ dialog::backdrop { background: rgba(8, 15, 25, .55); }
           <form class="panel" id="orderForm" novalidate>
             <div class="panel-title"><h3>بيانات الطلب</h3></div>
             <div class="note-box info" id="loginNudge" hidden></div>
+            <div class="field urg-field">
+              <span class="label" id="urgLbl">سرعة التسليم</span>
+              <div class="choices three" role="radiogroup" aria-labelledby="urgLbl" id="urgChoices"></div>
+            </div>
             <div class="row2" style="margin-top:12px">
               <div class="field">
                 <label for="fName">الاسم</label>
@@ -936,7 +946,7 @@ dialog::backdrop { background: rgba(8, 15, 25, .55); }
             </div>
             <div class="field">
               <label for="fNotes">إضافات أو توصيات أخرى <span class="opt">(اختياري)</span></label>
-              <textarea id="fNotes" maxlength="1000" placeholder="أسلوب التلخيص، الخط المفضل، موعد التسليم، أي تفاصيل تساعدنا"></textarea>
+              <textarea id="fNotes" maxlength="1000" placeholder="أسلوب التلخيص، الخط المفضل، أي تفاصيل تساعدنا"></textarea>
             </div>
             <div class="field">
               <span class="label">ملف PDF <span class="opt">(اختياري)</span></span>
@@ -1004,8 +1014,9 @@ dialog::backdrop { background: rgba(8, 15, 25, .55); }
       <div class="faq" id="faqList">
         <div class="faq-group">
           <h2>الطلب والأسعار</h2>
-          <details><summary>كيف أعرف سعر طلبي؟</summary><p>السعر حسب الطلب. نراجع وصفك ونرسل لك السعر عبر واتساب، ولا نبدأ التنفيذ قبل موافقتك.</p></details>
-          <details><summary>ما الذي يحدد السعر؟</summary><p>نوع الخدمة، وحجم العمل مثل عدد الصفحات أو الشرائح، وموعد التسليم. كلما كتبت تفاصيل أوضح وصلك السعر أسرع.</p></details>
+          <details><summary>كيف أعرف سعر طلبي؟</summary><p>الأسعار تبدأ من 20 ريال لجميع الطلبات. نراجع وصفك ونرسل لك السعر النهائي عبر واتساب، ولا نبدأ التنفيذ قبل موافقتك.</p></details>
+          <details><summary>ما الذي يحدد السعر؟</summary><p>نوع الخدمة، وحجم العمل مثل عدد الصفحات أو الشرائح، وسرعة التسليم التي تختارها. كلما كتبت تفاصيل أوضح وصلك السعر أسرع.</p></details>
+          <details><summary>هل يمكنني استعجال طلبي؟</summary><p>نعم، اختر سرعة التسليم في صفحة الطلب: عادي بدون زيادة ويُسلَّم حسب حجم الطلب، مستعجل بزيادة 10% ويُسلَّم خلال يوم إلى يوم ونص، وضروري بزيادة 30% ويُسلَّم في نفس اليوم.</p></details>
           <details><summary>هل يمكنني طلب أكثر من خدمة في طلب واحد؟</summary><p>نعم، أضف كل خدمة إلى السلة بتفاصيلها، واحذف ما لا تريده قبل المعاينة. نرسل لك سعر الطلب كاملاً.</p></details>
           <details><summary>لماذا تستقبلون 15 طلباً فقط في اليوم؟</summary><p>لنعطي كل طلب وقته ونضمن جودته. إذا اكتمل العدد نخبرك في واتساب بأقرب موعد متاح، وتبقى سلتك محفوظة.</p></details>
         </div>
@@ -1032,7 +1043,7 @@ dialog::backdrop { background: rgba(8, 15, 25, .55); }
 </main>
 
 <div class="cart-bar" id="cartBar" hidden>
-  <div class="info"><b id="cartBarTotal">السعر حسب الطلب</b><span id="cartBarCount">0 صنف</span></div>
+  <div class="info"><b id="cartBarTotal">يبدأ من 20 ريال</b><span id="cartBarCount">0 صنف</span></div>
   <button class="btn btn-sm" type="button" data-action="go-cart">عرض السلة</button>
 </div>
 
@@ -1104,6 +1115,7 @@ const CONFIG = {
   DAILY_LIMIT: 15,
   WELCOME_POINTS: 50,
   POINTS_PER_RIYAL: 10,
+  MIN_PRICE: 20,                                      // أقل سعر لأي طلب (يظهر أيضاً في نصوص الصفحة)
   /* المفتاح العام لروابط تأكيد النقاط (ECDSA P-256) يُقرأ من وسم kf-points-key أعلى الصفحة.
      المفتاح الخاص يبقى عند صاحب المشروع فقط. القيمة الفارغة تعني أن التأكيد غير مفعّل بعد. */
   POINTS_PUBLIC_KEY: readPointsKey(),
@@ -1125,6 +1137,18 @@ const SERVICES = [
 ];
 
 const STAGES = ['استلام', 'مراجعة', 'تنفيذ', 'تسليم'];
+
+/* سرعة التسليم: نسبة الزيادة على سعر الطلب */
+const URGENCY = [
+  { id: 'normal', ico: '🕒', label: 'عادي',   time: 'التسليم حسب حجم الطلب',        pct: 0 },
+  { id: 'fast',   ico: '⚡', label: 'مستعجل', time: 'التسليم خلال يوم إلى يوم ونص', pct: 10 },
+  { id: 'now',    ico: '🔥', label: 'ضروري',  time: 'التسليم في نفس اليوم',          pct: 30 }
+];
+const urgencyOf = id => URGENCY.find(x => x.id === id) || URGENCY[0];
+// \u200E يبقي "+10%" بترتيبه الصحيح داخل النص العربي
+const pctTxt = x => x.pct ? '\u200E+' + x.pct + '%' : 'بدون زيادة';
+// السعر الابتدائي بعد زيادة الاستعجال: 20، 22، 26
+const startPrice = id => Math.round(CONFIG.MIN_PRICE * (100 + urgencyOf(id).pct)) / 100;
 
 const K = {
   theme: 'kf.theme', users: 'kf.users', session: 'kf.session', orders: 'kf.orders',
@@ -1302,6 +1326,7 @@ const state = {
   pdf: null,                 // { name, size }
   coupon: null,              // كود الكوبون المطبق
   service: 'summaries',
+  urgency: 'normal',
   pendingCode: null,         // كود الطلب أثناء المعاينة
   afterLogin: null
 };
@@ -1355,7 +1380,7 @@ function renderCart(flashId) {
   badge.hidden = n === 0;
   badge.textContent = n;
   $('#navCart').textContent = n ? n : '';
-  $('#cartBarTotal').textContent = 'السعر حسب الطلب';
+  $('#cartBarTotal').textContent = 'يبدأ من ' + money(startPrice(state.urgency));
   $('#cartBarCount').textContent = n + ' ' + (n === 1 ? 'صنف في السلة' : 'أصناف في السلة');
   updateCartBar();
 
@@ -1368,7 +1393,7 @@ function renderCart(flashId) {
   }
   const rows = state.cart.map(it => `<li class="cart-item${it.id === flashId ? ' cart-new' : ''}" data-id="${it.id}">
       <span class="t">${esc(itemTitle(it))}</span>
-      <span class="lp"><span class="chip warn">حسب الطلب</span></span>
+      <span class="lp"><span class="chip warn">من ${money(CONFIG.MIN_PRICE)}</span></span>
       ${itemDetail(it) ? `<span class="d">${esc(itemDetail(it))}</span>` : ''}
       <div class="ctl">
         <button class="btn btn-danger btn-sm del" type="button" data-action="del" aria-label="حذف ${esc(itemTitle(it))}">${icon('i-trash')}<span>حذف</span></button>
@@ -1385,8 +1410,9 @@ function renderCart(flashId) {
   body.innerHTML = `<ul class="cart-list">${rows}</ul>
     <div class="totals">
       ${t.discount ? `<div class="r disc"><span>خصم الكوبون</span><span>− ${money(t.discount)}</span></div>` : ''}
-      <div class="r big"><span>السعر</span><span>حسب الطلب</span></div>
-      <div class="r muted"><span>نرسله لك في واتساب</span><span>قبل أن نبدأ</span></div>
+      <div class="r"><span>سرعة التسليم</span><span>${esc(urgencyOf(state.urgency).label)} (${pctTxt(urgencyOf(state.urgency))})</span></div>
+      <div class="r big"><span>السعر</span><span>يبدأ من ${money(startPrice(state.urgency))}</span></div>
+      <div class="r muted"><span>السعر النهائي حسب حجم الطلب</span><span>نرسله لك في واتساب</span></div>
       <div class="r muted"><span>النقاط</span><span>${CONFIG.POINTS_PER_RIYAL} عن كل ريال بعد التسليم</span></div>
     </div>
     ${couponUI}`;
@@ -1604,7 +1630,7 @@ function renderLoginNudge() {
    ========================================================= */
 const DRAFT_FIELDS = ['fName', 'fPhone', 'fNotes', 'cDesc'];
 function saveDraft() {
-  const d = { at: Date.now(), pdf: state.pdf, coupon: state.coupon, service: state.service };
+  const d = { at: Date.now(), pdf: state.pdf, coupon: state.coupon, service: state.service, urgency: state.urgency };
   DRAFT_FIELDS.forEach(id => { d[id] = $('#' + id).value; });
   if (store.set(K.draft, d)) {
     $('#draftState').textContent = 'حُفظت المسودة تلقائياً على جهازك';
@@ -1618,6 +1644,7 @@ function loadDraft() {
   if (d.pdf && d.pdf.name) { state.pdf = d.pdf; renderFile(true); }
   if (d.coupon) state.coupon = d.coupon;
   if (d.service && SERVICES.some(s => s.id === d.service)) state.service = d.service;
+  if (d.urgency && URGENCY.some(x => x.id === d.urgency)) state.urgency = d.urgency;
   $('#draftState').textContent = 'استعدنا مسودتك المحفوظة';
 }
 
@@ -1654,6 +1681,7 @@ function collectOrder() {
     name: id.name, phone: id.phone,
     notes: $('#fNotes').value.trim(),
     pdf: state.pdf,
+    urgency: state.urgency,
     items: state.cart.map(it => ({ ...it })),
     // الكوبون يخص الحساب المسجّل حالياً، فلا يُرسل مع طلب برقم آخر
     ...(t.coupon && currentUser() && currentUser().phone === id.phone
@@ -1680,7 +1708,9 @@ function buildMessage(o) {
     L.push(`${i + 1}) ${itemTitle(it)}${d ? ' (' + d + ')' : ''}`);
   });
   L.push('');
-  L.push('💰 السعر: حسب الطلب، أرجو إرساله لي قبل البدء');
+  const ur = urgencyOf(o.urgency);
+  L.push(`${ur.ico} سرعة التسليم: ${ur.label}، ${ur.time}${ur.pct ? ` (\u200E+${ur.pct}% على السعر)` : ''}`);
+  L.push(`💰 السعر: يبدأ من ${money(startPrice(o.urgency))} حسب حجم الطلب، أرجو إرساله لي قبل البدء`);
   if (o.coupon) L.push(`🎟 كوبون نقاط ${o.coupon}: خصم ${money(o.discount)} من السعر النهائي مقابل ${o.couponPoints} نقطة (يُعتمد بعد التحقق من الرصيد)`);
   L.push('');
   L.push('👤 الاسم: ' + o.name);
@@ -1700,11 +1730,13 @@ function openPreview() {
   $('#pvBody').innerHTML = `
     <div class="pv-code"><div><b>كود التأكيد</b><div class="small muted">يُرسل في رسالة واتساب، احتفظ به</div></div>${copyPill(o.code, 'كود الطلب')}</div>
     <div class="pv-section"><h3>الأصناف</h3><ul class="pv-items">
-      ${o.items.map(it => `<li><span>${esc(itemTitle(it))}<br><span class="muted">${esc(itemDetail(it))}</span></span><span>حسب الطلب</span></li>`).join('')}
+      ${o.items.map(it => `<li><span>${esc(itemTitle(it))}<br><span class="muted">${esc(itemDetail(it))}</span></span><span>من ${money(CONFIG.MIN_PRICE)}</span></li>`).join('')}
     </ul>
     <div class="totals">
       ${o.discount ? `<div class="r disc"><span>خصم الكوبون ${esc(o.coupon)}</span><span>− ${money(o.discount)}</span></div>` : ''}
-      <div class="r big"><span>السعر</span><span>نرسله لك في واتساب</span></div>
+      <div class="r"><span>سرعة التسليم</span><span>${esc(urgencyOf(o.urgency).label)}: ${esc(urgencyOf(o.urgency).time)} (${pctTxt(urgencyOf(o.urgency))})</span></div>
+      <div class="r big"><span>السعر</span><span>يبدأ من ${money(startPrice(o.urgency))}</span></div>
+      <div class="r muted"><span>السعر النهائي حسب حجم الطلب</span><span>نرسله لك في واتساب</span></div>
     </div></div>
     <div class="pv-section"><h3>بياناتك</h3><dl class="kv">
       <dt>الاسم</dt><dd>${esc(o.name)}</dd>
@@ -1734,7 +1766,7 @@ function sendOrder() {
   if (!u || u.phone !== o.phone) login(o.name, o.phone);
 
   const order = {
-    code: o.code, name: o.name, phone: o.phone, notes: o.notes, pdf: o.pdf, items: o.items,
+    code: o.code, name: o.name, phone: o.phone, notes: o.notes, pdf: o.pdf, items: o.items, urgency: o.urgency,
     discount: o.discount, coupon: o.coupon, pointsStatus: 'expected', status: 0,
     createdAt: Date.now(), history: [{ status: 0, at: Date.now() }]
   };
@@ -1753,6 +1785,7 @@ function sendOrder() {
   // تفريغ السلة والإبقاء على بيانات العميل
   state.cart = []; saveCart();
   state.coupon = null; state.pendingCode = null;
+  state.urgency = 'normal'; renderUrgency();
   state.pdf = null; $('#fFile').value = ''; renderFile();
   ['fNotes', 'cDesc'].forEach(id => { $('#' + id).value = ''; });
   saveDraft();
@@ -1801,7 +1834,7 @@ function renderOrders() {
   }
   box.innerHTML = mine.map(o => `
     <article class="order-card">
-      <div class="oc-head">${copyPill(o.code, 'كود الطلب')}<span class="date">${fmtDate(o.createdAt)}</span><span class="tot">حسب الطلب</span></div>
+      <div class="oc-head">${copyPill(o.code, 'كود الطلب')}<span class="date">${fmtDate(o.createdAt)}</span><span class="tot">${o.urgency ? `${esc(urgencyOf(o.urgency).label)} · من ${money(startPrice(o.urgency))}` : 'حسب الطلب'}</span></div>
       ${trackerHTML(o.status)}
       <ul class="oc-items">${o.items.map(it => `<li>${esc(itemTitle(it))}${itemDetail(it) ? `: ${esc(itemDetail(it))}` : ''}</li>`).join('')}</ul>
       <div class="oc-foot">${pointsChip(o)}<button class="btn btn-sm btn-soft" type="button" data-action="reorder" data-code="${esc(o.code)}" style="margin-inline-start:auto">اطلب مرة أخرى</button></div>
@@ -2003,6 +2036,10 @@ function renderServices() {
   $('#svcChoices').innerHTML = SERVICES.map(s => `
     <label class="choice ${s.id === state.service ? 'on' : ''}"><input type="radio" name="svc" value="${s.id}" ${s.id === state.service ? 'checked' : ''}><span class="ci" aria-hidden="true">${s.ico}</span><span><b>${s.label}</b></span></label>`).join('');
 }
+function renderUrgency() {
+  $('#urgChoices').innerHTML = URGENCY.map(x => `
+    <label class="choice urg-${x.id} ${x.id === state.urgency ? 'on' : ''}"><input type="radio" name="urg" value="${x.id}" ${x.id === state.urgency ? 'checked' : ''}><span class="ci" aria-hidden="true">${x.ico}</span><span><b>${x.label}</b><small>${x.time}</small><span class="pct">${pctTxt(x)}</span></span></label>`).join('');
+}
 function addFromUI() {
   const ta = $('#cDesc'), err = $('#cDescErr');
   const desc = ta.value.trim();
@@ -2080,6 +2117,7 @@ function bindEvents() {
   document.addEventListener('change', e => {
     const t = e.target;
     if (t.name === 'svc') { state.service = t.value; renderServices(); $(`input[name="svc"][value="${t.value}"]`).focus(); saveDraft(); }
+    if (t.name === 'urg' && URGENCY.some(x => x.id === t.value)) { state.urgency = t.value; renderUrgency(); $(`input[name="urg"][value="${t.value}"]`).focus(); saveDraft(); renderCart(); }
   });
 
   document.addEventListener('input', e => {
@@ -2416,6 +2454,7 @@ function init() {
   setTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light', false);
   loadDraft();
   renderServices();
+  renderUrgency();
   bindEvents();
   setupPkgCards();
   refreshAuthUI();

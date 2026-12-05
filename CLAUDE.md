@@ -18,18 +18,20 @@ Arabic RTL static site for student/knowledge services. Customers build a custom 
 | `tools/update-csp.py` | Recomputes CSP script hashes for both HTML files. |
 | `manifest.webmanifest`, `sw.js`, `icons/` | PWA (installable app, offline). |
 | `netlify.toml` | Netlify headers, and 404s for dev files. |
+| `_headers`, `tools/build-pages.sh` | Cloudflare Pages: security headers, and a build that copies only site files to `dist/` (gitignored). |
 
 ## Links and hosting
 
 - Official site: https://zubdat-alafkar.netlify.app/ — Netlify deploys `main` automatically on every merge.
 - GitHub Pages still publishes `main` at https://mff593396-gif.github.io/-/ . It hosts the points tool at `/tools/points-signer.html`, and the site redirects its visitors to Netlify with `location.hash` kept. The tool stays on the GitHub origin because the owner's key and ledger are stored there.
+- **Moving to Cloudflare Pages (in progress).** Step 1 (this branch): `_headers` and `tools/build-pages.sh`; the owner creates the Pages project (build command `sh tools/build-pages.sh`, output `dist`). Step 2, once the owner sends the real `*.pages.dev` URL: make it the official URL (canonical, og tags, `SITE` in the points tool), redirect github.io there, and redirect the Netlify host there while carrying the visitor's `kf.*` localStorage in the hash so logins, orders and points survive (see skill `static-hosting-moves`). Keep the Netlify site alive for a few weeks after.
 - Workflow: commit on the session branch, open a PR to `main`, and merge only after the owner asks to publish.
 
 ## Invariants
 
 - **CSP:** both pages allow only hashed inline scripts. After editing any `<script>`, run `python3 tools/update-csp.py` (check with `--check`). Editing the `kf-points-key` meta needs no rehash.
 - **Points key:** `<meta name="kf-points-key">` in `index.html` holds the owner's real public key (ECDSA P-256). Keep it as is. Points are granted only by signed links verified against it (see skill `signed-links`). Private keys and backup files stay out of the repo.
-- **Orders:** custom orders only, price "حسب الطلب". Default theme is light (white); dark only when chosen.
+- **Orders and prices:** custom orders only. Prices start from 20 SAR (`CONFIG.MIN_PRICE`, also written in page text: search `20 ريال`). The order form has a delivery-speed choice (`URGENCY`): عادي +0% (by size), مستعجل +10% (within 1 to 1.5 days), ضروري +30% (same day). It is stored per order and shown in cart, preview, WhatsApp message and order cards; it resets to عادي after sending. The owner still sends the final price on WhatsApp. Default theme is light (white); dark only when chosen.
 - **Logo:** inline SVG `<symbol id="logo-mark">` (purple single-stroke «خ» via `currentColor`, gold drop). Icons in `icons/` are rendered from it (skill `logo-to-svg`). When cached files change, bump `VERSION` in `sw.js`.
 - **Preview-safe:** storage falls back to memory, forms work by button click, intro re-measures on resize (skill `preview-safe-pages`).
 
@@ -48,4 +50,6 @@ Project skill in `.claude/skills/graphify/` (from Graphify-Labs/graphify v0.9.12
 
 ## Status (2026-12-05)
 
-Live and working on Netlify: custom orders, login, signed points links (owner tested successfully), new logo, installable PWA. Last merged PR: #6. No open tasks.
+Live and working on Netlify: custom orders, login, signed points links (owner tested successfully), new logo, installable PWA. Last merged PR: #6.
+
+Open: prices from 20 SAR and the delivery-speed bar (done on branch, awaiting publish); Cloudflare Pages move (step 1 done, step 2 waits for the owner's URL); a redesign from reference sites the owner will send.

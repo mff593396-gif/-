@@ -65,3 +65,15 @@
   to = "/404"
   status = 404
   force = true
+
+[[redirects]]
+  from = "/tools/build-pages.sh"
+  to = "/404"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/_headers"
+  to = "/404"
+  status = 404
+  force = true

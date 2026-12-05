@@ -37,6 +37,15 @@ Arabic RTL static site for student/knowledge services. Customers build a custom 
 
 Serve locally with `python3 -m http.server 8765 --bind 127.0.0.1` (background) and drive it with Node Playwright (`NODE_PATH="$(npm root -g)"`, Chromium is preinstalled). Contexts that use `page.route` need `serviceWorkers: 'block'`. Before a PR: `update-csp.py --check` passes, no console errors, order → WhatsApp preview, login persists, a signed points link is accepted once and a forged one is rejected, PWA installable (`Page.getInstallabilityErrors` empty).
 
+## graphify (code knowledge graph)
+
+Project skill in `.claude/skills/graphify/` (from Graphify-Labs/graphify v0.9.127, Apache-2.0). CLI install: `uv tool install graphifyy==0.9.127` (puts `graphify` in `~/.local/bin`).
+
+- Build or refresh the AST graph: `graphify update .` (about 1 s, no LLM). Output goes to `graphify-out/`, which is gitignored; `.graphifyignore` skips `.claude/`, `icons/` and `skills-lock.json`.
+- Lookups: `graphify outline FILE`, `graphify def NAME`, `graphify callers NAME`, `graphify query "<question>"`.
+- Limit: the AST pass does not parse the inline `<script>` in `index.html` or `tools/points-signer.html`, so for the site's JS read the file directly. A full `/graphify` run (semantic, uses the model) covers them.
+- `graphify-out/` must never be committed: Netlify publishes the repo root.
+
 ## Status (2026-12-05)
 
 Live and working on Netlify: custom orders, login, signed points links (owner tested successfully), new logo, installable PWA. Last merged PR: #6. No open tasks.

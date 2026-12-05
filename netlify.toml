@@ -49,6 +49,12 @@
   force = true
 
 [[redirects]]
+  from = "/CLAUDE.md"
+  to = "/404"
+  status = 404
+  force = true
+
+[[redirects]]
   from = "/tools/update-csp.py"
   to = "/404"
   status = 404

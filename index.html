@@ -7,10 +7,8 @@
   ولا تُحمَّل خطوط أو أنماط إلا من Google Fonts. بعد أي تعديل على السكربتات شغّل:
   python3 tools/update-csp.py
 -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-mo5R9h8+Med9bjV9BO6EW5WQ2q2DaYW/uQrGtqpCO1U=' 'sha256-fnLyVl7+0fjjELXy95SHBDKc7e1JD7dQ7njzi3Hiifs='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; manifest-src 'self'; connect-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-mo5R9h8+Med9bjV9BO6EW5WQ2q2DaYW/uQrGtqpCO1U=' 'sha256-wQ95l1CYlEyKDbAoYidWYZnd3mJed09sT/3miHZnUT8='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; manifest-src 'self'; connect-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="no-referrer">
-<!-- مفتاح تأكيد النقاط العام: الصق هنا السطر الذي تعطيك إياه أداة tools/points-signer.html (ليس سراً) -->
-<meta name="kf-points-key" content="P1_4OJz7ZqASYbdhogoQhjXE7dhkNMnQHq4vxdfKp6I.pe02cS6Dnx6bJ2eMv0rK0q2xr0voXsK53V7WPz3bTSg">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>خلاصة الفكرة</title>
 <meta name="description" content="خلاصة الفكرة: ملخصات كتب، بحوث ومشاريع، تصاميم، وزبدة الأفكار التي تغير حياتك.">
@@ -334,6 +332,8 @@ button, input, select, textarea { font: inherit; color: inherit; }
   outline: none; border-color: var(--focus); box-shadow: 0 0 0 3px color-mix(in srgb, var(--focus) 25%, transparent);
 }
 input[type="tel"], input.code-input { direction: ltr; text-align: right; }
+input.pin-input { direction: ltr; text-align: center; letter-spacing: .5em; font-weight: 700; font-size: 1.2rem; }
+input[readonly] { background: var(--surface-2); color: var(--ink-2); }
 input.code-input { letter-spacing: .12em; font-weight: 600; text-transform: uppercase; }
 .hint { font-size: var(--fs-sm); color: var(--ink-2); margin: 0; }
 .err { font-size: var(--fs-sm); color: var(--danger); margin: 0; font-weight: 500; }
@@ -1007,7 +1007,7 @@ dialog::backdrop { background: rgba(22, 12, 44, .55); }
           <li><b>اكتب طلبك</b><span>اختر الخدمة، واكتب التفاصيل، وحدد سرعة التسليم.</span></li>
           <li><b>أرسله في واتساب</b><span>نجهز لك رسالة فيها كود الطلب وكل التفاصيل، وترسلها بضغطة.</span></li>
           <li><b>يصلك السعر</b><span>نراجع طلبك ونرسل السعر النهائي، ولا نبدأ قبل موافقتك.</span></li>
-          <li><b>استلم واكسب نقاطاً</b><span>بعد التسليم يصلك رابط يضيف نقاطك بضغطة.</span></li>
+          <li><b>استلم واكسب نقاطاً</b><span>بعد التسليم تُضاف نقاطك إلى حسابك تلقائياً.</span></li>
         </ol>
       </div>
     </section>
@@ -1054,7 +1054,7 @@ dialog::backdrop { background: rgba(22, 12, 44, .55); }
           <li><span class="why-ic" aria-hidden="true"><svg><use href="#i-tag"/></svg></span><b>السعر قبل البدء</b><span>نرسل لك السعر النهائي في واتساب، ولا نبدأ قبل موافقتك.</span></li>
           <li><span class="why-ic" aria-hidden="true"><svg><use href="#i-clock"/></svg></span><b>15 طلباً في اليوم</b><span>نحدّ عدد الطلبات لنعطي كل طلب وقته وجودته.</span></li>
           <li><span class="why-ic" aria-hidden="true"><svg><use href="#i-star"/></svg></span><b>10 نقاط عن كل ريال</b><span>تُضاف بعد التسليم، وتستبدلها بخصم على طلبك القادم.</span></li>
-          <li><span class="why-ic" aria-hidden="true"><svg><use href="#i-shield"/></svg></span><b>بياناتك على جهازك</b><span>لا نحفظ بياناتك على أي خادم، وتصلنا فقط برسالة واتساب منك.</span></li>
+          <li><span class="why-ic" aria-hidden="true"><svg><use href="#i-shield"/></svg></span><b>حسابك برمز سري</b><span>طلباتك ونقاطك محفوظة لرقمك، وتفتحها من أي جهاز برمزك السري.</span></li>
         </ul>
       </div>
     </section>
@@ -1068,7 +1068,7 @@ dialog::backdrop { background: rgba(22, 12, 44, .55); }
           <details><summary>كيف أعرف سعر طلبي؟</summary><p>الأسعار تبدأ من 20 ريال لجميع الطلبات. نراجع وصفك ونرسل لك السعر النهائي عبر واتساب، ولا نبدأ التنفيذ قبل موافقتك.</p></details>
           <details><summary>هل يمكنني استعجال طلبي؟</summary><p>نعم، اختر سرعة التسليم في صفحة الطلب: عادي بدون زيادة، مستعجل بزيادة 10% ويُسلَّم خلال يوم إلى يوم ونص، وضروري بزيادة 30% ويُسلَّم في نفس اليوم.</p></details>
           <details><summary>كيف أرسل ملف PDF؟</summary><p>اختر الملف في نموذج الطلب ليظهر اسمه وحجمه في الرسالة، ثم أرفق الملف نفسه في محادثة واتساب بعد فتحها.</p></details>
-          <details><summary>متى تُضاف نقاط طلبي؟</summary><p>بعد تسليم الطلب والدفع نرسل لك رابط تأكيد في واتساب. اضغطه وأنت مسجّل برقمك فتُضاف النقاط فوراً.</p></details>
+          <details><summary>متى تُضاف نقاط طلبي؟</summary><p>بعد تسليم الطلب والدفع تُضاف إلى حسابك تلقائياً: 10 نقاط عن كل ريال. تشوفها في صفحة نقاطي من أي جهاز.</p></details>
         </div>
         <p class="sec-more"><a class="btn btn-ghost" href="#faq">كل الأسئلة</a></p>
       </div>
@@ -1182,7 +1182,7 @@ dialog::backdrop { background: rgba(22, 12, 44, .55); }
     <div class="wrap">
       <div class="view-head">
         <h1 id="pointsTitle">نقاطي</h1>
-        <p>10 نقاط عن كل ريال تدفعه. تُضاف بعد تسليم الطلب عبر رابط تأكيد يصلك في واتساب، ثم تستبدلها بخصم.</p>
+        <p>10 نقاط عن كل ريال تدفعه. تُضاف إلى حسابك تلقائياً بعد تسليم الطلب، ثم تستبدلها بخصم.</p>
       </div>
       <div id="pointsBody"></div>
     </div>
@@ -1214,15 +1214,15 @@ dialog::backdrop { background: rgba(22, 12, 44, .55); }
           <details><summary>كيف يصلكم طلبي؟</summary><p>بعد المعاينة نفتح لك واتساب برسالة جاهزة فيها كود الطلب والأصناف والسعر وبياناتك. أرسل الرسالة كما هي.</p></details>
           <details><summary>كيف أرسل ملف PDF؟</summary><p>اختر الملف في نموذج الطلب ليظهر اسمه وحجمه في الرسالة، ثم أرفق الملف نفسه يدوياً في محادثة واتساب بعد فتحها.</p></details>
           <details><summary>هل تضيع بياناتي إذا أغلقت الصفحة؟</summary><p>لا. نحفظ السلة ومسودة النموذج تلقائياً على جهازك، وتجدها كما تركتها عند عودتك.</p></details>
-          <details><summary>أين تُحفظ بياناتي؟</summary><p>على جهازك فقط. لا نرسل بياناتك إلى أي خادم، وتصلنا فقط عبر رسالة واتساب التي ترسلها بنفسك.</p></details>
-          <details><summary>كيف أتابع حالة طلبي؟</summary><p>من صفحة طلباتي، حيث يمر كل طلب بأربع مراحل: استلام، مراجعة، تنفيذ، تسليم. نرسل لك رابطاً في واتساب عند كل مرحلة، فتتحدث الحالة بضغطة.</p></details>
+          <details><summary>أين تُحفظ بياناتي؟</summary><p>اسمك ورقمك وطلباتك ونقاطك محفوظة في حسابك على خادم الموقع، ولا يفتحها إلا رمزك السري. السلة ومسودة الطلب تبقى على جهازك حتى ترسلها.</p></details>
+          <details><summary>كيف أتابع حالة طلبي؟</summary><p>من صفحة طلباتي، حيث يمر كل طلب بأربع مراحل: استلام، مراجعة، تنفيذ، تسليم. الحالة تتحدث تلقائياً كلما تقدّم طلبك.</p></details>
         </div>
         <div class="faq-group">
           <h2>النقاط والكوبونات</h2>
           <details><summary>كيف أكسب النقاط؟</summary><p>10 نقاط عن كل ريال تدفعه بعد أن نتفق على السعر، و50 نقطة ترحيبية تُضاف مع أول طلب مكتمل.</p></details>
-          <details><summary>متى تُضاف نقاط طلبي؟</summary><p>بعد تسليم الطلب والدفع نرسل لك رابط تأكيد في واتساب. اضغطه وأنت مسجّل برقمك فتُضاف النقاط فوراً. إرسال الطلب وحده لا يضيف نقاطاً، والرابط موقّع رقمياً فلا يمكن تزويره.</p></details>
-          <details><summary>كيف أستبدل نقاطي؟</summary><p>من صفحة نقاطي اختر قيمة الخصم، فيظهر لك كوبون تطبقه على طلبك القادم ويُخصم من سعره النهائي. نتحقق من رصيدك قبل اعتماد الخصم، وكل كوبون يُستخدم مرة واحدة.</p></details>
-          <details><summary>هل أحتاج كلمة مرور؟</summary><p>لا. يكفي الاسم ورقم الجوال، ويبقى دخولك محفوظاً على هذا الجهاز حتى تسجّل الخروج.</p></details>
+          <details><summary>متى تُضاف نقاط طلبي؟</summary><p>بعد تسليم الطلب والدفع تُضاف إلى حسابك تلقائياً. إرسال الطلب وحده لا يضيف نقاطاً.</p></details>
+          <details><summary>كيف أستبدل نقاطي؟</summary><p>من صفحة نقاطي اختر قيمة الخصم، فيظهر لك كوبون تطبقه على طلبك القادم ويُخصم من سعره النهائي. كل كوبون يُستخدم مرة واحدة.</p></details>
+          <details><summary>هل أحتاج كلمة مرور؟</summary><p>تحتاج رمزاً سرياً من 4 أرقام تختاره أول مرة. ويبقى دخولك محفوظاً على جهازك حتى تسجّل الخروج. نسيت الرمز؟ راسلنا في واتساب ونعيد تعيينه.</p></details>
         </div>
         <div class="empty" id="faqEmpty" hidden><h3>لا توجد نتائج</h3><p>جرّب كلمة أخرى مثل: سعر، نقاط، ملف.</p></div>
       </div>
@@ -1258,12 +1258,16 @@ dialog::backdrop { background: rgba(22, 12, 44, .55); }
   <form method="dialog" id="loginForm" novalidate style="display:contents">
     <div class="dlg-head"><h2 id="loginTitle">تسجيل الدخول</h2><button class="icon-btn" type="button" data-close aria-label="إغلاق"><svg><use href="#i-x"/></svg></button></div>
     <div class="dlg-body">
-      <p class="muted small" id="loginIntro">بدون كلمة مرور. اسمك ورقم جوالك يكفيان، ونحفظ دخولك على هذا الجهاز.</p>
-      <div class="field"><label for="lName">الاسم</label><input id="lName" type="text" autocomplete="name" maxlength="60" required><p class="err" hidden></p></div>
+      <p class="muted small" id="loginIntro">ادخل برقم جوالك ورمزك السري. أول مرة؟ اكتب رقمك واختر رمزاً من 4 أرقام.</p>
       <div class="field"><label for="lPhone">رقم الجوال</label><input id="lPhone" type="tel" inputmode="tel" autocomplete="tel" maxlength="16" placeholder="05XXXXXXXX" required><p class="err" hidden></p></div>
-      <div class="note-box ok">أول تسجيل يمنحك 50 نقطة ترحيبية تُضاف مع أول طلب مكتمل.</div>
+      <div class="field" id="lNameField" hidden><label for="lName">الاسم</label><input id="lName" type="text" autocomplete="name" maxlength="60"><p class="err" hidden></p></div>
+      <div class="row2">
+        <div class="field"><label for="lPin" id="lPinLbl">الرمز السري</label><input id="lPin" class="pin-input" type="password" inputmode="numeric" autocomplete="current-password" maxlength="4" pattern="[0-9]*" placeholder="••••" required><p class="err" hidden></p></div>
+        <div class="field" id="lPin2Field" hidden><label for="lPin2">أعد كتابة الرمز</label><input id="lPin2" class="pin-input" type="password" inputmode="numeric" autocomplete="new-password" maxlength="4" pattern="[0-9]*" placeholder="••••"><p class="err" hidden></p></div>
+      </div>
+      <p class="hint">نسيت رمزك؟ راسلنا في واتساب ونعيد تعيينه لك.</p>
     </div>
-    <div class="dlg-foot"><button class="btn btn-primary" type="submit">تسجيل الدخول</button><button class="btn btn-ghost" type="button" data-close>إلغاء</button></div>
+    <div class="dlg-foot"><button class="btn btn-primary" type="submit" id="loginSubmit">دخول</button><button class="btn btn-ghost" type="button" data-close>إلغاء</button></div>
   </form>
 </dialog>
 
@@ -1304,20 +1308,12 @@ dialog::backdrop { background: rgba(22, 12, 44, .55); }
 /* =========================================================
    1) الإعدادات
    ========================================================= */
-function readPointsKey() {
-  const m = document.querySelector('meta[name="kf-points-key"]');
-  const parts = ((m && m.content) || '').trim().split('.');
-  return parts.length === 2 && parts.every(v => /^[A-Za-z0-9_-]{43}$/.test(v)) ? { x: parts[0], y: parts[1] } : null;
-}
 const CONFIG = {
   WHATSAPP: '966553143099',
   DAILY_LIMIT: 15,
   WELCOME_POINTS: 50,
   POINTS_PER_RIYAL: 10,
   MIN_PRICE: 20,                                      // أقل سعر لأي طلب (يظهر أيضاً في نصوص الصفحة)
-  /* المفتاح العام لروابط تأكيد النقاط (ECDSA P-256) يُقرأ من وسم kf-points-key أعلى الصفحة.
-     المفتاح الخاص يبقى عند صاحب المشروع فقط. القيمة الفارغة تعني أن التأكيد غير مفعّل بعد. */
-  POINTS_PUBLIC_KEY: readPointsKey(),
   SW_FILE: 'sw.js',                                   // يعمل على HTTPS فقط، ويُتجاهل في المعاينات
   REWARDS: [
     { points: 100, value: 2 },
@@ -1349,10 +1345,9 @@ const pctTxt = x => x.pct ? '\u200E+' + x.pct + '%' : 'بدون زيادة';
 // السعر الابتدائي بعد زيادة الاستعجال: 20، 22، 26
 const startPrice = id => Math.round(CONFIG.MIN_PRICE * (100 + urgencyOf(id).pct)) / 100;
 
-const K = {
-  theme: 'kf.theme', users: 'kf.users', session: 'kf.session', orders: 'kf.orders',
-  cart: 'kf.cart', draft: 'kf.draft'
-};
+/* على الجهاز: الثيم والسلة والمسودة فقط. الحساب والطلبات والنقاط في الخادم (worker/index.js) */
+const K = { theme: 'kf.theme', cart: 'kf.cart', draft: 'kf.draft' };
+const OLD_KEYS = ['kf.users', 'kf.session', 'kf.orders'];
 
 /* =========================================================
    2) أدوات مساعدة
@@ -1475,52 +1470,46 @@ function closeDialog(d) { if (typeof d.close === 'function') d.close(); else d.r
 /* =========================================================
    3) البيانات: المستخدمون، الطلبات، السلة
    ========================================================= */
-const getUsers = () => store.get(K.users, {});
-const saveUsers = u => store.set(K.users, u);
-const getOrders = () => store.get(K.orders, []);
-const saveOrders = o => store.set(K.orders, o);
-function currentUser() {
-  const p = store.get(K.session, null);
-  if (!p) return null;
-  return getUsers()[p] || null;
+/* الاتصال بالخادم: يرجع دائماً كائناً فيه ok و status، ورسالة error عند الفشل */
+async function api(path, body) {
+  const opts = { credentials: 'same-origin', headers: { 'x-kf': '1' } };
+  if (body !== undefined) { opts.method = 'POST'; opts.headers['content-type'] = 'application/json'; opts.body = JSON.stringify(body); }
+  let res;
+  try { res = await fetch('/api/' + path, opts); }
+  catch (e) { return { ok: false, status: 0, error: 'تعذّر الاتصال. تأكد من الإنترنت وحاول مرة أخرى.' }; }
+  let data = {};
+  try { data = await res.json(); } catch (e) { data = {}; }
+  if (!res.ok && !data.error) data.error = 'تعذّر الاتصال بالخادم. حاول بعد قليل.';
+  return { ...data, ok: res.ok, status: res.status };
 }
-function updateUser(phone, fn) {
-  const users = getUsers();
-  if (!users[phone]) return null;
-  fn(users[phone]);
-  saveUsers(users);
-  return users[phone];
+const currentUser = () => state.me;
+const getOrders = () => (state.me && state.me.orders) || [];
+const balances = u => u ? { confirmed: u.balance, pending: u.pending } : { confirmed: 0, pending: 0 };
+function setMe(me) { state.me = me || null; state.loading = false; refreshAuthUI(); }
+async function loadMe() {
+  const r = await api('me');
+  if (r.ok) setMe(r.me);
+  else { state.loading = false; if (currentRoute) renderView(currentRoute); }
+  return r;
 }
-function balances(u) {
-  let confirmed = 0, pending = 0;
-  if (!u) return { confirmed, pending };
-  (u.ledger || []).forEach(e => {
-    if (e.status === 'confirmed') confirmed += e.points;
-    else if (e.status === 'pending') pending += e.points;
-  });
-  return { confirmed, pending };
+/* تحديث الحساب عند فتح طلباتي أو نقاطي أو الرجوع للصفحة، مرة كل 5 ثوانٍ على الأكثر */
+let lastMeLoad = 0;
+function refreshMe() {
+  if (!state.me || Date.now() - lastMeLoad < 5000) return;
+  lastMeLoad = Date.now();
+  loadMe();
 }
-/* ترحيل بيانات الإصدارات السابقة: النقاط المعلّقة القديمة لم تعد صالحة،
-   والترحيبية تُعلَّق حتى أول طلب مكتمل */
-function migrateData() {
-  const users = getUsers();
-  let changed = false;
-  Object.values(users).forEach(u => {
-    if (!u || !Array.isArray(u.ledger)) return;
-    const before = u.ledger.length;
-    u.ledger = u.ledger.filter(e => !(e.type === 'order'));
-    const hasVoucher = u.ledger.some(e => e.type === 'voucher');
-    u.ledger.forEach(e => {
-      if (e.type === 'welcome' && !hasVoucher && e.status !== 'pending') { e.status = 'pending'; e.label = 'نقاط ترحيبية (تُضاف مع أول طلب مكتمل)'; changed = true; }
-    });
-    if (u.ledger.length !== before) changed = true;
-  });
-  if (changed) saveUsers(users);
+async function loadStatus() {
+  const r = await api('status');
+  if (r.ok) { state.today = r.today; renderCapacity(); }
 }
-const todayCount = () => getOrders().filter(o => isToday(o.createdAt)).length;
+const todayCount = () => state.today || 0;
 
 /* الحالة المؤقتة للصفحة */
 const state = {
+  me: null,                  // حساب العميل من الخادم
+  loading: true,             // قبل أول رد من الخادم
+  today: 0,                  // طلبات اليوم في المتجر كله
   cart: store.get(K.cart, []),
   pdf: null,                 // { name, size }
   coupon: null,              // كود الكوبون المطبق
@@ -1711,12 +1700,12 @@ function route() {
   }
   updateCartBar();
   if (query) handleRouteQuery(r, query);
+  if (r === 'orders' || r === 'points') refreshMe();
 }
-/* روابط التأكيد تصل بصيغة ‎#points?c=...‎ ثم نزيل الرمز من شريط العنوان فوراً */
+/* روابط التأكيد القديمة (‎#points?c=...‎) لم تعد مستخدمة: النقاط تُضاف من الخادم مباشرة */
 function handleRouteQuery(r, query) {
-  const m = /(?:^|&)c=([A-Za-z0-9_\-]+\.[A-Za-z0-9_\-]+)/.exec(query);
   try { history.replaceState(null, '', location.pathname + location.search + '#' + r); } catch (e) { /* تجاهل */ }
-  if (m) applyVoucher(m[1]);
+  if (/(?:^|&)c=/.test(query)) toast('روابط تأكيد النقاط لم تعد مستخدمة. نقاطك تُضاف إلى حسابك تلقائياً بعد التسليم.');
 }
 function renderView(r) {
   if (r === 'about') { renderCapacity(); hero.show(); }
@@ -1764,42 +1753,83 @@ function validateIdentity(nameEl, phoneEl) {
   if (!phone) { setFieldError(phoneEl, 'اكتب رقم جوال صحيح، مثل 05XXXXXXXX.'); ok = false; } else setFieldError(phoneEl, '');
   return ok ? { name, phone } : null;
 }
-function login(name, phone) {
-  const users = getUsers();
-  let isNew = false;
-  if (!users[phone]) {
-    isNew = true;
-    users[phone] = {
-      name, phone, createdAt: Date.now(), coupons: [],
-      ledger: [{ id: uid(), type: 'welcome', label: 'نقاط ترحيبية (تُضاف مع أول طلب مكتمل)', points: CONFIG.WELCOME_POINTS, status: 'pending', date: Date.now() }]
-    };
-  } else users[phone].name = name;
-  saveUsers(users);
-  store.set(K.session, phone);
-  refreshAuthUI();
-  // تعبئة النموذج بالبيانات إذا كان فارغاً
-  if (!$('#fName').value.trim()) $('#fName').value = name;
-  if (!$('#fPhone').value.trim()) $('#fPhone').value = showPhone(phone);
-  saveDraft();
-  toast(isNew ? `أهلاً ${name}! لك ${CONFIG.WELCOME_POINTS} نقطة ترحيبية تُضاف مع أول طلب مكتمل.` : `أهلاً بعودتك يا ${name}.`, 'ok');
-  if (!storageOK) toast(NO_STORAGE_MSG, 'err');
-  return isNew;
+/* تسجيل الدخول: رقم الجوال + رمز سري من 4 أرقام.
+   رقم جديد: الخادم يطلب الاسم وتأكيد الرمز. رمز أعاده صاحب المتجر: يطلب رمزاً جديداً. */
+let loginMode = 'login';
+function setLoginMode(mode, name) {
+  loginMode = mode;
+  $('#lNameField').hidden = mode !== 'register';
+  $('#lPin2Field').hidden = mode === 'login';
+  $('#lPhone').readOnly = mode !== 'login';
+  $('#loginTitle').textContent = mode === 'register' ? 'حساب جديد' : mode === 'newpin' ? 'اختر رمزاً سرياً جديداً' : 'تسجيل الدخول';
+  $('#lPinLbl').textContent = mode === 'login' ? 'الرمز السري' : 'اختر رمزاً سرياً (4 أرقام)';
+  $('#loginSubmit').textContent = mode === 'register' ? 'إنشاء الحساب' : mode === 'newpin' ? 'حفظ الرمز والدخول' : 'دخول';
+  $('#loginIntro').textContent = mode === 'register'
+    ? `رقمك جديد عندنا. اكتب اسمك وأكّد رمزك السري، ولك ${CONFIG.WELCOME_POINTS} نقطة ترحيبية تُضاف مع أول طلب مكتمل.`
+    : mode === 'newpin' ? `أهلاً ${name || ''}، أُعيد رمزك السري. اختر رمزاً جديداً تتذكره.`
+    : (state.loginIntro || 'ادخل برقم جوالك ورمزك السري. أول مرة؟ اكتب رقمك واختر رمزاً من 4 أرقام.');
+}
+async function submitLogin() {
+  const phoneEl = $('#lPhone'), pinEl = $('#lPin'), pin2El = $('#lPin2'), nameEl = $('#lName');
+  [phoneEl, pinEl, pin2El, nameEl].forEach(i => setFieldError(i, ''));
+  const phone = normPhone(phoneEl.value);
+  if (!phone) { setFieldError(phoneEl, 'اكتب رقم جوال صحيح، مثل 05XXXXXXXX.'); phoneEl.focus(); return; }
+  const pin = toLatinDigits(pinEl.value).trim();
+  if (!/^\d{4}$/.test(pin)) { setFieldError(pinEl, 'الرمز السري 4 أرقام.'); pinEl.focus(); return; }
+  const body = { phone, pin };
+  if (loginMode === 'register') {
+    body.name = nameEl.value.trim();
+    if (body.name.length < 2) { setFieldError(nameEl, 'اكتب اسمك (حرفان على الأقل).'); nameEl.focus(); return; }
+  }
+  if (loginMode !== 'login') {
+    body.pin2 = toLatinDigits(pin2El.value).trim();
+    if (body.pin2 !== pin) { setFieldError(pin2El, 'الرمزان غير متطابقين.'); pin2El.focus(); return; }
+  }
+  const btn = $('#loginSubmit');
+  btn.disabled = true;
+  const r = await api('login', body);
+  btn.disabled = false;
+  if (r.need === 'register') { setLoginMode('register'); nameEl.value = nameEl.value || $('#fName').value.trim(); (nameEl.value ? pin2El : nameEl).focus(); return; }
+  if (r.need === 'newpin') { setLoginMode('newpin', r.name); pinEl.value = ''; pin2El.value = ''; pinEl.focus(); return; }
+  if (!r.ok) {
+    const f = { phone: phoneEl, pin: pinEl, pin2: pin2El }[r.field];
+    if (f) { setFieldError(f, r.error); f.focus(); } else toast(r.error, 'err');
+    return;
+  }
+  closeDialog($('#dlgLogin'));
+  setMe(r.me);
+  fillOrderIdentity();
+  toast(r.created ? `أهلاً ${r.me.name}! لك ${CONFIG.WELCOME_POINTS} نقطة ترحيبية تُضاف مع أول طلب مكتمل.` : `أهلاً بك يا ${r.me.name}.`, 'ok');
+  const after = state.afterLogin; state.afterLogin = null;
+  if (after) after();
 }
 async function logout() {
-  if (!(await confirmBox('تسجيل الخروج من هذا الجهاز؟ تبقى طلباتك ونقاطك محفوظة لرقمك.', 'تسجيل الخروج'))) return;
-  store.del(K.session);
+  if (!(await confirmBox('تسجيل الخروج من هذا الجهاز؟ تبقى طلباتك ونقاطك محفوظة في حسابك.', 'تسجيل الخروج'))) return;
+  await api('logout', {});
   state.coupon = null;
-  refreshAuthUI();
+  setMe(null);
+  fillOrderIdentity();
   toast('سُجّل خروجك.');
 }
 function openLogin(after, intro) {
   state.afterLogin = after || null;
-  $('#loginIntro').textContent = intro || 'بدون كلمة مرور. اسمك ورقم جوالك يكفيان، ونحفظ دخولك على هذا الجهاز.';
-  $('#lName').value = $('#fName').value.trim();
-  $('#lPhone').value = $('#fPhone').value.trim();
-  [$('#lName'), $('#lPhone')].forEach(i => setFieldError(i, ''));
+  state.loginIntro = intro || '';
+  ['lPin', 'lPin2'].forEach(id => { $('#' + id).value = ''; });
+  if (!$('#lPhone').value.trim()) $('#lPhone').value = $('#fPhone').value.trim();
+  [$('#lName'), $('#lPhone'), $('#lPin'), $('#lPin2')].forEach(i => setFieldError(i, ''));
+  setLoginMode('login');
   openDialog($('#dlgLogin'));
-  setTimeout(() => ($('#lName').value ? $('#lPhone') : $('#lName')).focus(), 50);
+  setTimeout(() => ($('#lPhone').value ? $('#lPin') : $('#lPhone')).focus(), 50);
+}
+/* نموذج الطلب: بعد الدخول يُعبّأ الاسم، ويُثبَّت الرقم على رقم الحساب */
+function fillOrderIdentity() {
+  const u = currentUser(), ph = $('#fPhone');
+  if (u) {
+    if (!$('#fName').value.trim()) $('#fName').value = u.name;
+    ph.value = showPhone(u.phone);
+  }
+  ph.readOnly = !!u;
+  ph.title = u ? 'رقم حسابك. لطلب برقم آخر سجّل الخروج أولاً.' : '';
 }
 function refreshAuthUI() {
   const u = currentUser();
@@ -1821,7 +1851,7 @@ function renderLoginNudge() {
   if (!el) return;
   const u = currentUser();
   el.hidden = !!u;
-  if (!u) el.innerHTML = `سجّل دخولك لتكسب نقاط هذا الطلب وتتابع حالته. <button class="btn btn-sm btn-ghost" type="button" data-action="auth" style="min-height:30px;margin-inline-start:6px">تسجيل الدخول</button>`;
+  if (!u) el.innerHTML = `ادخل برقمك ورمزك السري لنحفظ الطلب في حسابك وتكسب نقاطه. <button class="btn btn-sm btn-ghost" type="button" data-action="auth" style="min-height:30px;margin-inline-start:6px">تسجيل الدخول</button>`;
 }
 
 /* =========================================================
@@ -1872,6 +1902,8 @@ function collectOrder() {
   err.hidden = true;
   if (!state.cart.length) { err.textContent = 'السلة فارغة. أضف صنفاً واحداً على الأقل قبل المعاينة.'; err.hidden = false; return null; }
   if (!id) { err.textContent = 'أكمل الاسم ورقم الجوال لنتواصل معك.'; err.hidden = false; (id ? null : $('#orderForm .invalid input'))?.focus(); return null; }
+  const me = currentUser();
+  if (me) id.phone = me.phone;
   if (todayCount() >= CONFIG.DAILY_LIMIT) { err.textContent = `اكتمل عدد طلبات اليوم (${CONFIG.DAILY_LIMIT}). سلتك محفوظة، أرسلها غداً.`; err.hidden = false; return null; }
   const t = cartTotals();
   if (!state.pendingCode) state.pendingCode = newOrderCode();
@@ -1882,8 +1914,7 @@ function collectOrder() {
     pdf: state.pdf,
     urgency: state.urgency,
     items: state.cart.map(it => ({ ...it })),
-    // الكوبون يخص الحساب المسجّل حالياً، فلا يُرسل مع طلب برقم آخر
-    ...(t.coupon && currentUser() && currentUser().phone === id.phone
+    ...(t.coupon
       ? { discount: t.discount, coupon: t.coupon.code, couponPoints: t.coupon.points }
       : { discount: 0, coupon: null, couponPoints: 0 })
   };
@@ -1910,22 +1941,27 @@ function buildMessage(o) {
   const ur = urgencyOf(o.urgency);
   L.push(`${ur.ico} سرعة التسليم: ${ur.label}، ${ur.time}${ur.pct ? ` (\u200E+${ur.pct}% على السعر)` : ''}`);
   L.push(`💰 السعر: يبدأ من ${money(startPrice(o.urgency))} حسب حجم الطلب، أرجو إرساله لي قبل البدء`);
-  if (o.coupon) L.push(`🎟 كوبون نقاط ${o.coupon}: خصم ${money(o.discount)} من السعر النهائي مقابل ${o.couponPoints} نقطة (يُعتمد بعد التحقق من الرصيد)`);
+  if (o.coupon) L.push(`🎟 كوبون نقاط ${o.coupon}: خصم ${money(o.discount)} من السعر النهائي (مخصوم من رصيدي)`);
   L.push('');
   L.push('👤 الاسم: ' + o.name);
   L.push('📱 الجوال: ' + showPhone(o.phone));
   L.push('📝 الملاحظات: ' + (o.notes || 'لا يوجد'));
   L.push('📎 ملف PDF: ' + (o.pdf ? `${o.pdf.name} (${fmtSize(o.pdf.size)})، سأرفقه في المحادثة` : 'لا يوجد'));
-  L.push(`⭐ النقاط: ${CONFIG.POINTS_PER_RIYAL} عن كل ريال، تُضاف برابط تأكيد بعد التسليم والدفع`);
+  L.push(`⭐ النقاط: ${CONFIG.POINTS_PER_RIYAL} عن كل ريال، تُضاف إلى حسابي بعد التسليم والدفع`);
   return L.join('\n');
 }
 const waLink = (phone, text) => `https://wa.me/${phone}?text=${encodeURIComponent(text)}`;
 
 function openPreview() {
+  // الطلب يُحفظ في حساب العميل، فنطلب الدخول أولاً ثم نكمل المعاينة
+  if (!currentUser()) {
+    const p = normPhone($('#fPhone').value);
+    if (p) $('#lPhone').value = showPhone(p);
+    openLogin(openPreview, 'ادخل برقمك ورمزك السري لنحفظ طلبك ونقاطه في حسابك. أول مرة؟ اختر رمزاً من 4 أرقام.');
+    return;
+  }
   const o = collectOrder();
   if (!o) return;
-  const u = currentUser();
-  const sameUser = u && u.phone === o.phone;
   $('#pvBody').innerHTML = `
     <div class="pv-code"><div><b>كود التأكيد</b><div class="small muted">يُرسل في رسالة واتساب، احتفظ به</div></div>${copyPill(o.code, 'كود الطلب')}</div>
     <div class="pv-section"><h3>الأصناف</h3><ul class="pv-items">
@@ -1944,42 +1980,42 @@ function openPreview() {
       <dt>ملف PDF</dt><dd>${o.pdf ? esc(o.pdf.name) + ' (' + fmtSize(o.pdf.size) + ')' : '<span class="muted">لا يوجد</span>'}</dd>
     </dl></div>
     ${o.pdf ? '<div class="note-box">بعد فتح واتساب، أرفق ملف PDF يدوياً في المحادثة.</div>' : ''}
-    ${sameUser
-      ? `<div class="note-box ok">تحصل على ${CONFIG.POINTS_PER_RIYAL} نقاط عن كل ريال بعد التسليم والدفع، عبر رابط تأكيد يصلك في واتساب.</div>`
-      : `<div class="note-box info">${u ? 'رقم الجوال يختلف عن حسابك الحالي، لذلك سنسجّلك بالرقم الجديد' : 'سنسجّل دخولك بالاسم والرقم أعلاه'} لتُحفظ طلباتك، وتحصل على نقاطك بعد التسليم والدفع.</div>`}`;
-  $('#sendBtn span').textContent = sameUser ? 'إرسال الطلب عبر واتساب' : 'سجّل وأرسل عبر واتساب';
+    <div class="note-box ok">تحصل على ${CONFIG.POINTS_PER_RIYAL} نقاط عن كل ريال، تُضاف إلى حسابك تلقائياً بعد التسليم والدفع.</div>`;
+  $('#sendBtn span').textContent = 'إرسال الطلب عبر واتساب';
   openDialog($('#dlgPreview'));
 }
 
-function sendOrder() {
+async function sendOrder() {
+  const btn = $('#sendBtn');
+  if (btn.disabled) return;
   const o = collectOrder();
   if (!o) { closeDialog($('#dlgPreview')); return; }
-  // فتح واتساب مباشرة داخل حدث النقر لتجنب حظر النوافذ المنبثقة
   const msg = buildMessage(o);
   const link = waLink(CONFIG.WHATSAPP, msg);
-  const win = window.open(link, '_blank');
-  if (win) { try { win.opener = null; } catch (e) { /* تجاهل */ } }
-
-  // تسهيل الدخول: تسجيل تلقائي بالبيانات المدخلة إن لزم
-  const u = currentUser();
-  if (!u || u.phone !== o.phone) login(o.name, o.phone);
-
-  const order = {
-    code: o.code, name: o.name, phone: o.phone, notes: o.notes, pdf: o.pdf, items: o.items, urgency: o.urgency,
-    discount: o.discount, coupon: o.coupon, pointsStatus: 'expected', status: 0,
-    createdAt: Date.now(), history: [{ status: 0, at: Date.now() }]
-  };
-  const orders = getOrders();
-  orders.unshift(order);
-  saveOrders(orders);
-
-  // لا نضيف نقاطاً عند الإرسال: تُضاف فقط برابط تأكيد موقّع بعد التسليم والدفع
-  updateUser(o.phone, usr => {
-    if (o.coupon) {
-      const c = usr.coupons.find(x => x.code === o.coupon);
-      if (c) { c.usedAt = Date.now(); c.orderCode = o.code; }
-    }
+  // نفتح نافذة واتساب داخل حدث النقر (لتجنب حظر النوافذ)، ونوجّهها للرابط بعد حفظ الطلب في الخادم
+  let win = null;
+  try { win = window.open('', '_blank'); } catch (e) { win = null; }
+  btn.disabled = true;
+  const r = await api('orders', {
+    code: o.code, name: o.name, urgency: o.urgency, notes: o.notes, pdf: o.pdf, coupon: o.coupon,
+    items: o.items.map(it => ({ service: it.service, desc: itemDetail(it) }))
   });
+  btn.disabled = false;
+  if (!r.ok) {
+    if (win) { try { win.close(); } catch (e) { /* تجاهل */ } }
+    if (r.status === 401) {
+      setMe(null); fillOrderIdentity(); closeDialog($('#dlgPreview'));
+      openLogin(openPreview, 'انتهت جلستك. ادخل برقمك ورمزك السري مرة أخرى.');
+      return;
+    }
+    if (r.field === 'coupon') { state.coupon = null; saveDraft(); renderCart(); }
+    if (r.full) { state.today = CONFIG.DAILY_LIMIT; renderCapacity(); }
+    toast(r.error, 'err');
+    return;
+  }
+  if (win) { try { win.opener = null; win.location.href = link; } catch (e) { win = null; } }
+  setMe(r.me);
+  loadStatus();
 
   // تفريغ السلة والإبقاء على بيانات العميل
   state.cart = []; saveCart();
@@ -1993,14 +2029,14 @@ function sendOrder() {
   $('#doneBody').innerHTML = `
     <div style="text-align:center">
       <div class="done-mark">${icon('i-check')}</div>
-      <p style="margin-inline:auto">سجّلنا طلبك وفتحنا واتساب برسالة جاهزة. أرسلها ليصلنا الطلب.</p>
+      <p style="margin-inline:auto">حفظنا طلبك في حسابك${win ? ' وفتحنا واتساب برسالة جاهزة' : ''}. أرسل الرسالة ليصلنا الطلب.</p>
       <div style="margin:12px 0 16px">${copyPill(o.code, 'كود الطلب')}</div>
     </div>
     ${o.pdf ? '<div class="note-box">تذكير: أرفق ملف PDF يدوياً في محادثة واتساب.</div>' : ''}
-    <div class="note-box ok">نرسل لك السعر في واتساب قبل أن نبدأ. نقاطك تُضاف برابط تأكيد بعد التسليم والدفع.</div>
-    <p class="small muted" style="margin:14px 0 0">${win ? 'لم تفتح المحادثة؟' : 'منع المتصفح فتح واتساب تلقائياً.'} <a href="${esc(link)}" target="_blank" rel="noopener">افتح واتساب يدوياً</a></p>`;
+    <div class="note-box ok">نرسل لك السعر في واتساب قبل أن نبدأ. تتابع حالة طلبك من صفحة طلباتي، ونقاطك تُضاف تلقائياً بعد التسليم والدفع.</div>
+    <p class="small muted" style="margin:14px 0 0">${win ? 'لم تفتح المحادثة؟' : 'منع المتصفح فتح واتساب تلقائياً.'} <a class="btn btn-sm btn-ok" href="${esc(link)}" target="_blank" rel="noopener" style="margin-inline-start:6px">افتح واتساب</a></p>`;
   openDialog($('#dlgDone'));
-  renderCart(); renderCapacity(); refreshAuthUI();
+  renderCart(); renderCapacity();
 }
 
 /* =========================================================
@@ -2012,28 +2048,30 @@ function trackerHTML(status) {
 }
 function pointsChip(o) {
   return o.pointsStatus === 'confirmed'
-    ? '<span class="chip ok">النقاط مضافة</span>'
+    ? `<span class="chip ok">أُضيفت ${o.points} نقطة</span>`
     : '<span class="chip warn">النقاط بعد التسليم</span>';
 }
 function emptyHTML(title, text, actionHTML, art) {
   return `<div class="panel empty">${art || `<svg class="empty-art" viewBox="0 0 96 96" fill="none" aria-hidden="true"><rect x="18" y="20" width="60" height="56" rx="10" stroke="currentColor" stroke-width="2.5"/><path d="M30 38h36M30 48h24" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" opacity=".35"/><circle cx="66" cy="64" r="12" fill="var(--butter)"/><path d="M61 64h10M66 59v10" stroke="#142538" stroke-width="2.5" stroke-linecap="round"/></svg>`}
     <h3>${title}</h3><p>${text}</p>${actionHTML || ''}</div>`;
 }
+const loadingHTML = () => '<div class="panel empty"><p class="muted" style="margin:0 auto">جاري تحميل حسابك…</p></div>';
 function renderOrders() {
   const box = $('#ordersBody');
   const u = currentUser();
+  if (state.loading) { box.innerHTML = loadingHTML(); return; }
   if (!u) {
-    box.innerHTML = emptyHTML('سجّل دخولك لعرض طلباتك', 'نعرض هنا طلبات رقم جوالك ومراحل تنفيذها.', '<button class="btn btn-primary" type="button" data-action="auth">تسجيل الدخول</button>');
+    box.innerHTML = emptyHTML('سجّل دخولك لعرض طلباتك', 'ادخل برقمك ورمزك السري لتشوف طلباتك ومراحل تنفيذها من أي جهاز.', '<button class="btn btn-primary" type="button" data-action="auth">تسجيل الدخول</button>');
     return;
   }
-  const mine = getOrders().filter(o => o.phone === u.phone);
+  const mine = getOrders();
   if (!mine.length) {
     box.innerHTML = emptyHTML('لا توجد طلبات بعد', 'أول طلب يبدأ بخطوة: اكتب ما تحتاجه وأضفه إلى السلة.', '<a class="btn btn-primary" href="#order">ابدأ طلبك</a>');
     return;
   }
   box.innerHTML = mine.map(o => `
     <article class="order-card">
-      <div class="oc-head">${copyPill(o.code, 'كود الطلب')}<span class="date">${fmtDate(o.createdAt)}</span><span class="tot">${o.urgency ? `${esc(urgencyOf(o.urgency).label)} · من ${money(startPrice(o.urgency))}` : 'حسب الطلب'}</span></div>
+      <div class="oc-head">${copyPill(o.code, 'كود الطلب')}<span class="date">${fmtDate(o.createdAt)}</span><span class="tot">${o.paid != null ? `دفعت ${money(o.paid)}` : `${esc(urgencyOf(o.urgency).label)} · من ${money(startPrice(o.urgency))}`}</span></div>
       ${trackerHTML(o.status)}
       <ul class="oc-items">${o.items.map(it => `<li>${esc(itemTitle(it))}${itemDetail(it) ? `: ${esc(itemDetail(it))}` : ''}</li>`).join('')}</ul>
       <div class="oc-foot">${pointsChip(o)}<button class="btn btn-sm btn-soft" type="button" data-action="reorder" data-code="${esc(o.code)}" style="margin-inline-start:auto">اطلب مرة أخرى</button></div>
@@ -2046,28 +2084,22 @@ function renderOrders() {
 function renderPoints() {
   const box = $('#pointsBody');
   const u = currentUser();
+  if (state.loading) { box.innerHTML = loadingHTML(); return; }
   if (!u) {
-    box.innerHTML = emptyHTML(`ابدأ بـ ${CONFIG.WELCOME_POINTS} نقطة ترحيبية`, 'سجّل بالاسم ورقم الجوال لتجمع النقاط وتستبدلها بكوبونات خصم.', '<button class="btn btn-primary" type="button" data-action="auth">تسجيل الدخول</button>');
+    box.innerHTML = emptyHTML(`ابدأ بـ ${CONFIG.WELCOME_POINTS} نقطة ترحيبية`, 'ادخل برقم جوالك واختر رمزاً سرياً، لتجمع النقاط وتستبدلها بكوبونات خصم.', '<button class="btn btn-primary" type="button" data-action="auth">تسجيل الدخول</button>');
     return;
   }
   const b = balances(u);
   const ledger = (u.ledger || []).slice().sort((a, b2) => b2.date - a.date);
   const coupons = (u.coupons || []).slice().sort((a, b2) => (a.usedAt ? 1 : 0) - (b2.usedAt ? 1 : 0) || b2.createdAt - a.createdAt);
-  box.innerHTML = `${storageOK ? '' : `<div class="note-box" style="margin-bottom:16px">${NO_STORAGE_MSG}</div>`}
+  box.innerHTML = `
     <div class="points-top">
       <div class="panel">
         <div class="balance">
           <div><strong>${b.confirmed}</strong><span>رصيد مؤكد</span></div>
           <div><strong>${b.pending}</strong><span>متوقعة بعد التسليم</span></div>
         </div>
-        <form id="activateForm" novalidate style="margin-top:18px">
-          <div class="field" style="margin-bottom:10px">
-            <label for="actCode">رابط التأكيد</label>
-            <div class="inline-gen"><input id="actCode" class="input" dir="ltr" maxlength="1200" placeholder="الصق الرابط هنا" autocomplete="off" spellcheck="false"><button class="btn btn-primary" type="submit">إضافة النقاط</button></div>
-            <p class="err" hidden></p>
-          </div>
-          <p class="hint">بعد تسليم طلبك والدفع يصلك رابط تأكيد في واتساب. اضغطه مباشرة، أو انسخه والصقه هنا إذا فُتح في متصفح آخر.</p>
-        </form>
+        <p class="hint" style="margin-top:16px">بعد تسليم طلبك والدفع تُضاف نقاطك هنا تلقائياً: ${CONFIG.POINTS_PER_RIYAL} نقاط عن كل ريال.</p>
       </div>
       <div class="panel">
         <div class="panel-title"><h3>استبدل نقاطك</h3></div>
@@ -2098,103 +2130,15 @@ function renderPoints() {
       </table></div>
     </div>`;
 }
-/* =========================================================
-   14.5) روابط التأكيد الموقّعة (ECDSA P-256)
-   - صاحب المشروع يوقّع الرابط بمفتاحه الخاص في أداة tools/points-signer.html.
-   - الموقع يتحقق بالمفتاح العام فقط، فلا يستطيع أحد توليد رابط صالح.
-   - الرابط مربوط برقم الجوال وكود الطلب، ولا يُحتسب الطلب الواحد مرتين.
-   ========================================================= */
-function b64uToBytes(str) {
-  let b = String(str).replace(/-/g, '+').replace(/_/g, '/');
-  while (b.length % 4) b += '=';
-  const bin = atob(b);
-  const out = new Uint8Array(bin.length);
-  for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
-  return out;
-}
-async function readVoucher(raw) {
-  let token = String(raw || '').trim();
-  const m = token.match(/[?&#]c=([A-Za-z0-9_\-]+\.[A-Za-z0-9_\-]+)/);
-  if (m) token = m[1];
-  if (!/^[A-Za-z0-9_-]{16,400}\.[A-Za-z0-9_-]{60,120}$/.test(token)) return { error: 'الرابط غير مكتمل. انسخه كما وصلك في واتساب.' };
-  const key = CONFIG.POINTS_PUBLIC_KEY;
-  if (!key || !key.x || !key.y) return { error: 'تأكيد النقاط غير مفعّل بعد في الموقع.' };
-  if (!(window.crypto && crypto.subtle)) return { error: 'متصفحك لا يدعم التحقق من الرابط. افتحه في متصفح حديث.' };
-  const [body, sig] = token.split('.');
-  let data = null;
-  try {
-    const pub = await crypto.subtle.importKey('jwk', { kty: 'EC', crv: 'P-256', x: key.x, y: key.y, ext: true },
-      { name: 'ECDSA', namedCurve: 'P-256' }, false, ['verify']);
-    const ok = await crypto.subtle.verify({ name: 'ECDSA', hash: 'SHA-256' }, pub, b64uToBytes(sig), new TextEncoder().encode(body));
-    if (ok) data = JSON.parse(new TextDecoder().decode(b64uToBytes(body)));
-  } catch (e) { data = null; }
-  if (!data || typeof data !== 'object') return { error: 'الرابط غير صالح أو عُدّل بعد إرساله.' };
-  const valid = data.v === 1 && (data.k === 'pt' || data.k === 'st') &&
-    typeof data.p === 'string' && /^\d{9,15}$/.test(data.p) &&
-    typeof data.o === 'string' && /^KF-[A-Z0-9]{5}$/.test(data.o) &&
-    (data.k !== 'pt' || (Number.isInteger(data.n) && data.n > 0 && data.n <= 100000 && (data.w === 0 || data.w === 1))) &&
-    (data.k !== 'st' || (Number.isInteger(data.s) && data.s >= 0 && data.s < STAGES.length));
-  if (!valid) return { error: 'الرابط غير صالح.' };
-  return { data, token };
-}
-function setOrderStatus(code, stage, confirmPoints) {
-  const orders = getOrders();
-  const o = orders.find(x => x.code === code);
-  if (!o) return false;
-  if (stage > o.status) { o.status = stage; (o.history = o.history || []).push({ status: stage, at: Date.now() }); }
-  if (confirmPoints) o.pointsStatus = 'confirmed';
-  saveOrders(orders);
-  return true;
-}
-function voucherMessage(msg) {
-  const input = $('#actCode');
-  if (input && currentRoute === 'points') setFieldError(input, msg);
-  toast(msg, 'err');
-}
-async function applyVoucher(raw) {
-  const res = await readVoucher(raw);
-  if (res.error) { voucherMessage(res.error); return false; }
-  const d = res.data;
-
-  if (d.k === 'st') {
-    if (setOrderStatus(d.o, d.s, false)) {
-      toast(`حالة الطلب ${d.o}: ${STAGES[d.s]}`, 'ok');
-      if (currentRoute !== 'orders') location.hash = '#orders'; else renderOrders();
-    } else voucherMessage(`الطلب ${d.o} غير محفوظ على هذا الجهاز. افتح الرابط من الجهاز الذي أرسلت منه الطلب.`);
-    return true;
-  }
-
-  const u = currentUser();
-  if (!u || u.phone !== d.p) {
-    openLogin(() => applyVoucher(res.token), `هذا الرابط لرقم ينتهي بـ ${d.p.slice(-4)}. سجّل دخولك بنفس الرقم لإضافة النقاط.`);
-    $('#lPhone').value = showPhone(d.p);
-    return false;
-  }
-  if ((u.ledger || []).some(e => e.type === 'voucher' && e.orderCode === d.o)) {
-    voucherMessage(`نقاط الطلب ${d.o} مضافة مسبقاً.`);
-    return false;
-  }
-  updateUser(u.phone, usr => {
-    if (d.w) usr.ledger = usr.ledger.filter(e => e.type !== 'welcome');
-    usr.ledger.push({ id: uid(), type: 'voucher', label: `نقاط الطلب ${d.o}${d.w ? ' مع الترحيبية' : ''}`, points: d.n, status: 'confirmed', orderCode: d.o, date: Date.now() });
-  });
-  setOrderStatus(d.o, STAGES.length - 1, true);
-  toast(`أُضيفت ${d.n} نقطة إلى رصيدك.`, 'ok');
-  if (currentRoute !== 'points') location.hash = '#points';
-  refreshAuthUI();
-  return true;
-}
-function redeem(i) {
+async function redeem(i) {
   const r = CONFIG.REWARDS[i];
   const u = currentUser();
   if (!u || !r || balances(u).confirmed < r.points) return;
-  const code = 'KFD-' + randCode(6);
-  updateUser(u.phone, usr => {
-    usr.ledger.push({ id: uid(), type: 'redeem', label: `استبدال كوبون خصم ${money(r.value)}`, points: -r.points, status: 'confirmed', date: Date.now() });
-    usr.coupons.push({ code, value: r.value, points: r.points, createdAt: Date.now(), usedAt: null });
-  });
-  refreshAuthUI();
-  copyText(code, 'الكوبون');
+  if (!(await confirmBox(`استبدال ${r.points} نقطة بكوبون خصم ${money(r.value)}؟`, 'استبدال'))) return;
+  const res = await api('redeem', { i });
+  if (!res.ok) { toast(res.error, 'err'); if (res.status === 401) setMe(null); return; }
+  setMe(res.me);
+  copyText(res.coupon, 'الكوبون');
 }
 function applyCoupon(raw) {
   const u = currentUser();
@@ -2350,15 +2294,7 @@ function bindEvents() {
   // لأن بعض نوافذ المعاينة داخل التطبيقات تمنع إرسال النماذج فلا يصل الحدث
   const FORMS = {
     orderForm: openPreview,
-    activateForm: () => applyVoucher($('#actCode').value),
-    loginForm: () => {
-      const id = validateIdentity($('#lName'), $('#lPhone'));
-      if (!id) return;
-      login(id.name, id.phone);
-      closeDialog($('#dlgLogin'));
-      const after = state.afterLogin; state.afterLogin = null;
-      if (after) after();
-    }
+    loginForm: submitLogin
   };
   document.addEventListener('submit', e => {
     const fn = FORMS[e.target.id];
@@ -2376,11 +2312,11 @@ function bindEvents() {
     new IntersectionObserver(entries => { cartPanelVisible = entries[0].isIntersecting; updateCartBar(); }, { threshold: .15 }).observe($('#cartPanel'));
   }
 
-  // مزامنة بين التبويبات المفتوحة
+  // مزامنة السلة بين التبويبات، وتحديث الحساب عند الرجوع للصفحة
   window.addEventListener('storage', e => {
     if (e.key === K.cart) { state.cart = store.get(K.cart, []); renderCart(); }
-    if ([K.users, K.session, K.orders].includes(e.key)) refreshAuthUI();
   });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) { refreshMe(); loadStatus(); } });
 }
 
 /* =========================================================
@@ -2462,7 +2398,7 @@ function setupTierLift() {
    ========================================================= */
 function init() {
   $('#year').textContent = new Date().getFullYear();
-  migrateData();
+  OLD_KEYS.forEach(k => store.del(k));   // بيانات النظام القديم على الجهاز: بدأنا من الصفر في الخادم
   setTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light', false);
   loadDraft();
   renderServices();
@@ -2475,6 +2411,8 @@ function init() {
   renderCart();
   route();
   setupPWA();
+  loadMe().then(fillOrderIdentity);
+  loadStatus();
 }
 init();
 </script>

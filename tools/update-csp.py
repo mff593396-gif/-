@@ -1,8 +1,7 @@
 #!/usr/bin/env python3
 """Recompute the Content-Security-Policy script hashes.
 
-Covers index.html and tools/points-signer.html. Run after editing any
-<script> in either file:
+Covers index.html. Run after editing any <script> in it:
     python3 tools/update-csp.py
 With --check it only verifies the hashes and exits non-zero if they are stale.
 """
@@ -28,15 +27,6 @@ PAGES = {
         "base-uri 'none'; "
         "form-action 'none'; "
         "upgrade-insecure-requests"
-    ),
-    # The owner's tool may not load or contact anything: no connect-src at all.
-    ROOT / "tools" / "points-signer.html": (
-        "default-src 'none'; "
-        "script-src {hashes}; "
-        "style-src 'unsafe-inline'; "
-        "img-src data:; "
-        "base-uri 'none'; "
-        "form-action 'none'"
     ),
 }
 

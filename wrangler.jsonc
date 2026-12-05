@@ -1,11 +1,26 @@
-// إعداد Cloudflare Workers: ينشر مجلد dist/ (يبنيه tools/build-pages.sh) كموقع ثابت.
+// إعداد Cloudflare Workers: الموقع الثابت من dist/ (يبنيه tools/build-pages.sh)،
+// وخادم worker/index.js لمسارات /api و /tg، مع قاعدة بيانات SQLite داخل Durable Object.
 // في Cloudflare: Build command = sh tools/build-pages.sh ، Deploy command = npx wrangler deploy
 // اسم المشروع في Cloudflare لازم يطابق "name" هنا.
+// رمز بوت تيليجرام لا يُكتب هنا: يُضاف كـ Secret باسم TELEGRAM_TOKEN من لوحة Cloudflare.
 {
   "name": "zubdat-alafkar",
+  "main": "worker/index.js",
   "compatibility_date": "2025-09-01",
   "assets": {
     "directory": "./dist",
+    "binding": "ASSETS",
     "not_found_handling": "404-page"
-  }
+  },
+  "durable_objects": {
+    "bindings": [{ "name": "STORE", "class_name": "Store" }]
+  },
+  "migrations": [
+    { "tag": "v1", "new_sqlite_classes": ["Store"] }
+  ],
+  "vars": {
+    "OWNER_PHONE": "966553143099",
+    "SITE_HOST": "zubdat-alafkar.mff593396.workers.dev"
+  },
+  "observability": { "enabled": true }
 }

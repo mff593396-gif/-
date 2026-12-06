@@ -7,7 +7,7 @@
   ولا تُحمَّل خطوط أو أنماط إلا من Google Fonts. بعد أي تعديل على السكربتات شغّل:
   python3 tools/update-csp.py
 -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-mo5R9h8+Med9bjV9BO6EW5WQ2q2DaYW/uQrGtqpCO1U=' 'sha256-wQ95l1CYlEyKDbAoYidWYZnd3mJed09sT/3miHZnUT8='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; manifest-src 'self'; connect-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-mo5R9h8+Med9bjV9BO6EW5WQ2q2DaYW/uQrGtqpCO1U=' 'sha256-2POcGjXGVamzOW+SAkNIgf2EB6m7jDVOWbfUpjOr7PU='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; manifest-src 'self'; connect-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>خلاصة الفكرة</title>
@@ -1053,7 +1053,7 @@ dialog::backdrop { background: rgba(22, 12, 44, .55); }
         <ul class="why-list">
           <li><span class="why-ic" aria-hidden="true"><svg><use href="#i-tag"/></svg></span><b>السعر قبل البدء</b><span>نرسل لك السعر النهائي في واتساب، ولا نبدأ قبل موافقتك.</span></li>
           <li><span class="why-ic" aria-hidden="true"><svg><use href="#i-clock"/></svg></span><b>15 طلباً في اليوم</b><span>نحدّ عدد الطلبات لنعطي كل طلب وقته وجودته.</span></li>
-          <li><span class="why-ic" aria-hidden="true"><svg><use href="#i-star"/></svg></span><b>10 نقاط عن كل ريال</b><span>تُضاف بعد التسليم، وتستبدلها بخصم على طلبك القادم.</span></li>
+          <li><span class="why-ic" aria-hidden="true"><svg><use href="#i-star"/></svg></span><b>نقطة عن كل 4 ريال</b><span>تُضاف بعد التسليم، وتستبدلها بخصم على طلبك القادم.</span></li>
           <li><span class="why-ic" aria-hidden="true"><svg><use href="#i-shield"/></svg></span><b>حسابك برمز سري</b><span>طلباتك ونقاطك محفوظة لرقمك، وتفتحها من أي جهاز برمزك السري.</span></li>
         </ul>
       </div>
@@ -1068,7 +1068,7 @@ dialog::backdrop { background: rgba(22, 12, 44, .55); }
           <details><summary>كيف أعرف سعر طلبي؟</summary><p>الأسعار تبدأ من 20 ريال لجميع الطلبات. نراجع وصفك ونرسل لك السعر النهائي عبر واتساب، ولا نبدأ التنفيذ قبل موافقتك.</p></details>
           <details><summary>هل يمكنني استعجال طلبي؟</summary><p>نعم، اختر سرعة التسليم في صفحة الطلب: عادي بدون زيادة، مستعجل بزيادة 10% ويُسلَّم خلال يوم إلى يوم ونص، وضروري بزيادة 30% ويُسلَّم في نفس اليوم.</p></details>
           <details><summary>كيف أرسل ملف PDF؟</summary><p>اختر الملف في نموذج الطلب ليظهر اسمه وحجمه في الرسالة، ثم أرفق الملف نفسه في محادثة واتساب بعد فتحها.</p></details>
-          <details><summary>متى تُضاف نقاط طلبي؟</summary><p>بعد تسليم الطلب والدفع تُضاف إلى حسابك تلقائياً: 10 نقاط عن كل ريال. تشوفها في صفحة نقاطي من أي جهاز.</p></details>
+          <details><summary>متى تُضاف نقاط طلبي؟</summary><p>بعد تسليم الطلب والدفع تُضاف إلى حسابك تلقائياً: نقطة عن كل 4 ريال تدفعها. تشوفها في صفحة نقاطي من أي جهاز.</p></details>
         </div>
         <p class="sec-more"><a class="btn btn-ghost" href="#faq">كل الأسئلة</a></p>
       </div>
@@ -1182,7 +1182,7 @@ dialog::backdrop { background: rgba(22, 12, 44, .55); }
     <div class="wrap">
       <div class="view-head">
         <h1 id="pointsTitle">نقاطي</h1>
-        <p>10 نقاط عن كل ريال تدفعه. تُضاف إلى حسابك تلقائياً بعد تسليم الطلب، ثم تستبدلها بخصم.</p>
+        <p>نقطة عن كل 4 ريال تدفعها (ربع نقطة لكل ريال، وتُحسب النقاط الكاملة فقط). تُضاف إلى حسابك تلقائياً بعد تسليم الطلب، ثم تستبدلها بخصم.</p>
       </div>
       <div id="pointsBody"></div>
     </div>
@@ -1219,7 +1219,7 @@ dialog::backdrop { background: rgba(22, 12, 44, .55); }
         </div>
         <div class="faq-group">
           <h2>النقاط والكوبونات</h2>
-          <details><summary>كيف أكسب النقاط؟</summary><p>10 نقاط عن كل ريال تدفعه بعد أن نتفق على السعر، و50 نقطة ترحيبية تُضاف مع أول طلب مكتمل.</p></details>
+          <details><summary>كيف أكسب النقاط؟</summary><p>نقطة عن كل 4 ريال تدفعها بعد أن نتفق على السعر، وتُحسب النقاط الكاملة فقط: طلب بـ 30 ريال يعطيك 7 نقاط. ولك 5 نقاط ترحيبية تُضاف مع أول طلب مكتمل.</p></details>
           <details><summary>متى تُضاف نقاط طلبي؟</summary><p>بعد تسليم الطلب والدفع تُضاف إلى حسابك تلقائياً. إرسال الطلب وحده لا يضيف نقاطاً.</p></details>
           <details><summary>كيف أستبدل نقاطي؟</summary><p>من صفحة نقاطي اختر قيمة الخصم، فيظهر لك كوبون تطبقه على طلبك القادم ويُخصم من سعره النهائي. كل كوبون يُستخدم مرة واحدة.</p></details>
           <details><summary>هل أحتاج كلمة مرور؟</summary><p>تحتاج رمزاً سرياً من 4 أرقام تختاره أول مرة. ويبقى دخولك محفوظاً على جهازك حتى تسجّل الخروج. نسيت الرمز؟ راسلنا في واتساب ونعيد تعيينه.</p></details>
@@ -1311,14 +1311,14 @@ dialog::backdrop { background: rgba(22, 12, 44, .55); }
 const CONFIG = {
   WHATSAPP: '966553143099',
   DAILY_LIMIT: 15,
-  WELCOME_POINTS: 50,
-  POINTS_PER_RIYAL: 10,
+  WELCOME_POINTS: 5,
+  RIYALS_PER_POINT: 4,                                // ربع نقطة لكل ريال، والنقاط الكاملة فقط (مثل الخادم)
   MIN_PRICE: 20,                                      // أقل سعر لأي طلب (يظهر أيضاً في نصوص الصفحة)
   SW_FILE: 'sw.js',                                   // يعمل على HTTPS فقط، ويُتجاهل في المعاينات
   REWARDS: [
-    { points: 100, value: 2 },
-    { points: 250, value: 6 },
-    { points: 500, value: 15 }
+    { points: 10, value: 2 },
+    { points: 25, value: 6 },
+    { points: 50, value: 15 }
   ]
 };
 
@@ -1381,6 +1381,8 @@ function esc(s) {
 }
 const nf = new Intl.NumberFormat('en-US', { maximumFractionDigits: 2 });
 const money = n => nf.format(n) + ' ريال';
+/* العدد مع كلمة «نقطة» بصيغتها الصحيحة: نقطة واحدة، نقطتان، 3 إلى 10 نقاط، وما سواها نقطة */
+const ptsTxt = n => n === 1 ? 'نقطة واحدة' : n === 2 ? 'نقطتان' : (n >= 3 && n <= 10 ? n + ' نقاط' : n + ' نقطة');
 function fmtDate(ts) {
   try { return new Intl.DateTimeFormat('ar-SA-u-ca-gregory-nu-latn', { dateStyle: 'medium', timeStyle: 'short' }).format(new Date(ts)); }
   catch (e) { return new Date(ts).toLocaleString(); }
@@ -1601,7 +1603,7 @@ function renderCart(flashId) {
       <div class="r"><span>سرعة التسليم</span><span>${esc(urgencyOf(state.urgency).label)} (${pctTxt(urgencyOf(state.urgency))})</span></div>
       <div class="r big"><span>السعر</span><span>يبدأ من ${money(startPrice(state.urgency))}</span></div>
       <div class="r muted"><span>السعر النهائي حسب حجم الطلب</span><span>نرسله لك في واتساب</span></div>
-      <div class="r muted"><span>النقاط</span><span>${CONFIG.POINTS_PER_RIYAL} عن كل ريال بعد التسليم</span></div>
+      <div class="r muted"><span>النقاط</span><span>نقطة عن كل ${CONFIG.RIYALS_PER_POINT} ريال بعد التسليم</span></div>
     </div>
     ${couponUI}`;
 }
@@ -1765,7 +1767,7 @@ function setLoginMode(mode, name) {
   $('#lPinLbl').textContent = mode === 'login' ? 'الرمز السري' : 'اختر رمزاً سرياً (4 أرقام)';
   $('#loginSubmit').textContent = mode === 'register' ? 'إنشاء الحساب' : mode === 'newpin' ? 'حفظ الرمز والدخول' : 'دخول';
   $('#loginIntro').textContent = mode === 'register'
-    ? `رقمك جديد عندنا. اكتب اسمك وأكّد رمزك السري، ولك ${CONFIG.WELCOME_POINTS} نقطة ترحيبية تُضاف مع أول طلب مكتمل.`
+    ? `رقمك جديد عندنا. اكتب اسمك وأكّد رمزك السري، ولك ${ptsTxt(CONFIG.WELCOME_POINTS)} ترحيبية تُضاف مع أول طلب مكتمل.`
     : mode === 'newpin' ? `أهلاً ${name || ''}، أُعيد رمزك السري. اختر رمزاً جديداً تتذكره.`
     : (state.loginIntro || 'ادخل برقم جوالك ورمزك السري. أول مرة؟ اكتب رقمك واختر رمزاً من 4 أرقام.');
 }
@@ -1799,7 +1801,7 @@ async function submitLogin() {
   closeDialog($('#dlgLogin'));
   setMe(r.me);
   fillOrderIdentity();
-  toast(r.created ? `أهلاً ${r.me.name}! لك ${CONFIG.WELCOME_POINTS} نقطة ترحيبية تُضاف مع أول طلب مكتمل.` : `أهلاً بك يا ${r.me.name}.`, 'ok');
+  toast(r.created ? `أهلاً ${r.me.name}! لك ${ptsTxt(CONFIG.WELCOME_POINTS)} ترحيبية تُضاف مع أول طلب مكتمل.` : `أهلاً بك يا ${r.me.name}.`, 'ok');
   const after = state.afterLogin; state.afterLogin = null;
   if (after) after();
 }
@@ -1838,8 +1840,8 @@ function refreshAuthUI() {
   btn.className = u ? 'btn btn-ghost' : 'btn btn-primary';
   const b = balances(u);
   $('#drawerUser').innerHTML = u
-    ? `<b>أهلاً، ${esc(u.name)}</b>رصيدك ${b.confirmed} نقطة${b.pending ? `، و${b.pending} متوقعة بعد التسليم` : ''}`
-    : `<b>مرحباً بك</b>سجّل دخولك لتحصل على ${CONFIG.WELCOME_POINTS} نقطة ترحيبية`;
+    ? `<b>أهلاً، ${esc(u.name)}</b>رصيدك ${ptsTxt(b.confirmed)}${b.pending ? `، و${b.pending} متوقعة بعد التسليم` : ''}`
+    : `<b>مرحباً بك</b>سجّل دخولك لتحصل على ${ptsTxt(CONFIG.WELCOME_POINTS)} ترحيبية`;
   $('#navPoints').textContent = u ? b.confirmed : '';
   const myOrders = u ? getOrders().filter(o => o.phone === u.phone).length : 0;
   $('#navOrders').textContent = myOrders || '';
@@ -1947,7 +1949,7 @@ function buildMessage(o) {
   L.push('📱 الجوال: ' + showPhone(o.phone));
   L.push('📝 الملاحظات: ' + (o.notes || 'لا يوجد'));
   L.push('📎 ملف PDF: ' + (o.pdf ? `${o.pdf.name} (${fmtSize(o.pdf.size)})، سأرفقه في المحادثة` : 'لا يوجد'));
-  L.push(`⭐ النقاط: ${CONFIG.POINTS_PER_RIYAL} عن كل ريال، تُضاف إلى حسابي بعد التسليم والدفع`);
+  L.push(`⭐ النقاط: نقطة عن كل ${CONFIG.RIYALS_PER_POINT} ريال، تُضاف إلى حسابي بعد التسليم والدفع`);
   return L.join('\n');
 }
 const waLink = (phone, text) => `https://wa.me/${phone}?text=${encodeURIComponent(text)}`;
@@ -1980,7 +1982,7 @@ function openPreview() {
       <dt>ملف PDF</dt><dd>${o.pdf ? esc(o.pdf.name) + ' (' + fmtSize(o.pdf.size) + ')' : '<span class="muted">لا يوجد</span>'}</dd>
     </dl></div>
     ${o.pdf ? '<div class="note-box">بعد فتح واتساب، أرفق ملف PDF يدوياً في المحادثة.</div>' : ''}
-    <div class="note-box ok">تحصل على ${CONFIG.POINTS_PER_RIYAL} نقاط عن كل ريال، تُضاف إلى حسابك تلقائياً بعد التسليم والدفع.</div>`;
+    <div class="note-box ok">تحصل على نقطة عن كل ${CONFIG.RIYALS_PER_POINT} ريال، تُضاف إلى حسابك تلقائياً بعد التسليم والدفع.</div>`;
   $('#sendBtn span').textContent = 'إرسال الطلب عبر واتساب';
   openDialog($('#dlgPreview'));
 }
@@ -2047,9 +2049,8 @@ function trackerHTML(status) {
     `<li class="${i < status ? 'done' : ''}${i === status ? ' done now' : ''}" ${i === status ? 'aria-current="step"' : ''}>${s}</li>`).join('')}</ol>`;
 }
 function pointsChip(o) {
-  return o.pointsStatus === 'confirmed'
-    ? `<span class="chip ok">أُضيفت ${o.points} نقطة</span>`
-    : '<span class="chip warn">النقاط بعد التسليم</span>';
+  if (o.status >= STAGES.length - 1) return o.points ? `<span class="chip ok">أُضيفت ${ptsTxt(o.points)}</span>` : '';
+  return '<span class="chip warn">النقاط بعد التسليم</span>';
 }
 function emptyHTML(title, text, actionHTML, art) {
   return `<div class="panel empty">${art || `<svg class="empty-art" viewBox="0 0 96 96" fill="none" aria-hidden="true"><rect x="18" y="20" width="60" height="56" rx="10" stroke="currentColor" stroke-width="2.5"/><path d="M30 38h36M30 48h24" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" opacity=".35"/><circle cx="66" cy="64" r="12" fill="var(--butter)"/><path d="M61 64h10M66 59v10" stroke="#142538" stroke-width="2.5" stroke-linecap="round"/></svg>`}
@@ -2086,7 +2087,7 @@ function renderPoints() {
   const u = currentUser();
   if (state.loading) { box.innerHTML = loadingHTML(); return; }
   if (!u) {
-    box.innerHTML = emptyHTML(`ابدأ بـ ${CONFIG.WELCOME_POINTS} نقطة ترحيبية`, 'ادخل برقم جوالك واختر رمزاً سرياً، لتجمع النقاط وتستبدلها بكوبونات خصم.', '<button class="btn btn-primary" type="button" data-action="auth">تسجيل الدخول</button>');
+    box.innerHTML = emptyHTML(`ابدأ بـ ${ptsTxt(CONFIG.WELCOME_POINTS)} ترحيبية`, 'ادخل برقم جوالك واختر رمزاً سرياً، لتجمع النقاط وتستبدلها بكوبونات خصم.', '<button class="btn btn-primary" type="button" data-action="auth">تسجيل الدخول</button>');
     return;
   }
   const b = balances(u);
@@ -2099,12 +2100,12 @@ function renderPoints() {
           <div><strong>${b.confirmed}</strong><span>رصيد مؤكد</span></div>
           <div><strong>${b.pending}</strong><span>متوقعة بعد التسليم</span></div>
         </div>
-        <p class="hint" style="margin-top:16px">بعد تسليم طلبك والدفع تُضاف نقاطك هنا تلقائياً: ${CONFIG.POINTS_PER_RIYAL} نقاط عن كل ريال.</p>
+        <p class="hint" style="margin-top:16px">بعد تسليم طلبك والدفع تُضاف نقاطك هنا تلقائياً: نقطة عن كل ${CONFIG.RIYALS_PER_POINT} ريال.</p>
       </div>
       <div class="panel">
         <div class="panel-title"><h3>استبدل نقاطك</h3></div>
         <ul class="rewards">${CONFIG.REWARDS.map((r, i) => `
-          <li><div class="rv"><b>خصم ${money(r.value)}</b><span>مقابل ${r.points} نقطة${b.confirmed < r.points ? `، ينقصك ${r.points - b.confirmed}` : ''}</span></div>
+          <li><div class="rv"><b>خصم ${money(r.value)}</b><span>مقابل ${ptsTxt(r.points)}${b.confirmed < r.points ? `، ينقصك ${r.points - b.confirmed}` : ''}</span></div>
           <button class="btn btn-sm ${b.confirmed >= r.points ? 'btn-primary' : 'btn-soft'}" type="button" data-action="redeem" data-i="${i}" ${b.confirmed >= r.points ? '' : 'disabled'}>استبدال</button></li>`).join('')}
         </ul>
       </div>
@@ -2134,7 +2135,7 @@ async function redeem(i) {
   const r = CONFIG.REWARDS[i];
   const u = currentUser();
   if (!u || !r || balances(u).confirmed < r.points) return;
-  if (!(await confirmBox(`استبدال ${r.points} نقطة بكوبون خصم ${money(r.value)}؟`, 'استبدال'))) return;
+  if (!(await confirmBox(`استبدال ${ptsTxt(r.points)} بكوبون خصم ${money(r.value)}؟`, 'استبدال'))) return;
   const res = await api('redeem', { i });
   if (!res.ok) { toast(res.error, 'err'); if (res.status === 401) setMe(null); return; }
   setMe(res.me);

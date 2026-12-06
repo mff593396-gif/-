@@ -11,11 +11,13 @@
 
 import { DurableObject } from 'cloudflare:workers';
 
-const POINTS_PER_RIYAL = 10;
-const WELCOME_POINTS = 50;
+/* النقاط: ربع نقطة لكل ريال من أول ريال، والنقاط الكاملة فقط (20 ريال = 5، 30 ريال = 7) */
+const RIYALS_PER_POINT = 4;
+const pointsFor = amount => Math.floor(amount / RIYALS_PER_POINT);
+const WELCOME_POINTS = 5;
 const DAILY_LIMIT = 15;
 const MIN_PRICE = 20;
-const REWARDS = [{ points: 100, value: 2 }, { points: 250, value: 6 }, { points: 500, value: 15 }];
+const REWARDS = [{ points: 10, value: 2 }, { points: 25, value: 6 }, { points: 50, value: 15 }];
 const STAGES = ['استلام', 'مراجعة', 'تنفيذ', 'تسليم'];
 const STAGE_ICON = ['📥', '🔍', '🛠', '✅'];
 const URGENCY = {
@@ -77,8 +79,18 @@ const cleanText = (s, max) => String(s == null ? '' : s).replace(/[\u0000-\u0008
 const startPrice = u => Math.round(MIN_PRICE * (100 + (URGENCY[u] || URGENCY.normal).pct)) / 100;
 const nf = new Intl.NumberFormat('en-US', { maximumFractionDigits: 2 });
 const money = n => nf.format(n) + ' ريال';
+/* العدد مع كلمة «نقطة» بصيغتها الصحيحة: نقطة واحدة، نقطتان، 3 إلى 10 نقاط، وما سواها نقطة */
+const ptsTxt = n => n === 1 ? 'نقطة واحدة' : n === 2 ? 'نقطتان' : (n >= 3 && n <= 10 ? n + ' نقاط' : n + ' نقطة');
 /* اليوم بتوقيت السعودية، لحد الطلبات اليومي */
 const dayKey = (t = Date.now()) => new Date(t + 3 * 3600 * 1000).toISOString().slice(0, 10);
+const fmtDay = t => new Date(t + 3 * 3600 * 1000).toISOString().slice(0, 10).replace(/-/g, '/');
+function ago(t) {
+  const m = Math.max(0, Math.round((Date.now() - t) / 60000));
+  if (m < 60) return m <= 1 ? 'الآن' : `قبل ${m} دقيقة`;
+  const h = Math.round(m / 60);
+  if (h < 24) return `قبل ${h} ساعة`;
+  return `قبل ${Math.round(h / 24)} يوم`;
+}
 const escHtml = s => String(s == null ? '' : s).replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
 
 function json(data, status = 200, headers = {}) {
@@ -121,6 +133,12 @@ export class Store extends DurableObject {
     this.env = env;
     this.sql = ctx.storage.sql;
     this.sql.exec(SCHEMA);
+    // مرة واحدة: تصفير نقاط النظام السابق (10 نقاط لكل ريال) بطلب صاحب المتجر. الكوبونات تبقى صالحة.
+    if (!this.getKv('wipe_points_2026_12')) {
+      this.sql.exec('DELETE FROM ledger');
+      this.sql.exec('UPDATE orders SET points = 0 WHERE points IS NOT NULL');
+      this.setKv('wipe_points_2026_12', String(Date.now()));
+    }
   }
 
   /* ---------- SQL */
@@ -174,7 +192,7 @@ export class Store extends DurableObject {
 
     if (path === 'status' && method === 'GET') {
       await this.ensureWebhook(url);
-      return json({ today: this.todayCount(), limit: DAILY_LIMIT, rewards: REWARDS, welcome: WELCOME_POINTS, perRiyal: POINTS_PER_RIYAL });
+      return json({ today: this.todayCount(), limit: DAILY_LIMIT, rewards: REWARDS, welcome: WELCOME_POINTS, riyalsPerPoint: RIYALS_PER_POINT });
     }
     if (path === 'login' && method === 'POST') return this.login(body, ip, url);
     if (path === 'logout' && method === 'POST') {
@@ -338,7 +356,7 @@ export class Store extends DurableObject {
       phone, -r.points, `استبدال كوبون خصم ${money(r.value)}`, now);
     this.run('INSERT INTO coupons (code, phone, points, value, created) VALUES (?, ?, ?, ?, ?)', code, phone, r.points, r.value, now);
     const c = this.row('SELECT name FROM customers WHERE phone = ?', phone);
-    await this.tgOwner(`🎟 <b>${escHtml(c.name)}</b> (${showPhone(phone)}) استبدل ${r.points} نقطة بكوبون خصم ${money(r.value)}\nالكوبون: <code>${code}</code>\nيُخصم من طلبه القادم تلقائياً.`);
+    await this.tgOwner(`🎟 <b>${escHtml(c.name)}</b> (${showPhone(phone)}) استبدل ${ptsTxt(r.points)} بكوبون خصم ${money(r.value)}\nالكوبون: <code>${code}</code>\nيُخصم من طلبه القادم تلقائياً.`);
     return json({ me: this.me(phone), coupon: code });
   }
 
@@ -451,6 +469,20 @@ export class Store extends DurableObject {
       this.delKv('await');
       return this.deliver(a.code, num, null);
     }
+    if (a.t === 'pin') {
+      const pin = toLatin(text).trim();
+      if (!/^\d{4}$/.test(pin)) return this.tgOwner('الرمز 4 أرقام فقط، مثل 4821. اكتبه مرة ثانية:');
+      if (/^(\d)\1{3}$/.test(pin) || pin === '1234' || pin === '4321') return this.tgOwner('هذا الرمز سهل التخمين. اختر غيره:');
+      this.delKv('await');
+      const c = this.row('SELECT name FROM customers WHERE phone = ?', a.phone);
+      if (!c) return this.tgOwner('العميل غير موجود.');
+      const salt = randHex(16);
+      this.run('UPDATE customers SET pin_hash = ?, pin_salt = ?, pin_reset = 0, fails = 0, locked_until = 0 WHERE phone = ?', await hashPin(pin, salt), salt, a.phone);
+      this.run('DELETE FROM sessions WHERE phone = ?', a.phone);
+      const wa = `https://wa.me/${a.phone}?text=${encodeURIComponent(`أهلاً ${c.name}، رمزك السري الجديد في خلاصة الفكرة: ${pin}\nادخل برقم جوالك وهذا الرمز.`)}`;
+      return this.tgOwner(`🔑 صار رمز ${escHtml(c.name)} الجديد: <code>${pin}</code>\nخرج من كل أجهزته، ويدخل بهذا الرمز. أرسله له 👇`,
+        { reply_markup: { inline_keyboard: [[{ text: '📤 أرسل له الرمز في واتساب', url: wa }]] } });
+    }
     if (a.t === 'add' || a.t === 'sub') {
       if (!(Number.isInteger(num) && num > 0 && num <= 100000)) return this.tgOwner('اكتب عدد النقاط بالأرقام فقط، مثل 100.');
       this.delKv('await');
@@ -460,7 +492,7 @@ export class Store extends DurableObject {
       if (pts < 0 && this.balance(a.phone).confirmed + pts < 0) return this.tgOwner('رصيد العميل لا يكفي لهذا الخصم.');
       this.run(`INSERT INTO ledger (phone, points, status, type, label, created) VALUES (?, ?, 'confirmed', 'manual', ?, ?)`,
         a.phone, pts, pts > 0 ? 'نقاط من صاحب المتجر' : 'تصحيح من صاحب المتجر', Date.now());
-      await this.tgOwner(`${pts > 0 ? '➕' : '➖'} ${Math.abs(pts)} نقطة ${pts > 0 ? 'أُضيفت إلى' : 'خُصمت من'} ${escHtml(c.name)}. رصيده الآن ${this.balance(a.phone).confirmed}.`);
+      await this.tgOwner(`${pts > 0 ? '➕' : '➖'} ${ptsTxt(Math.abs(pts))} ${pts > 0 ? 'أُضيفت إلى' : 'خُصمت من'} ${escHtml(c.name)}. رصيده الآن ${this.balance(a.phone).confirmed}.`);
       return;
     }
     this.delKv('await');
@@ -477,7 +509,7 @@ export class Store extends DurableObject {
     if (d.notes) L.push(`📝 ${escHtml(d.notes)}`);
     if (d.pdf) L.push(`📎 ملف PDF: ${escHtml(d.pdf.name)} (يرسله في واتساب)`);
     if (o.coupon) L.push(`🎟 كوبون ${o.coupon}: خصم ${money(o.discount)} من السعر (مدفوع بالنقاط)`);
-    if (o.paid != null) L.push(`💰 دفع ${money(o.paid)}، وأُضيفت ${o.points} نقطة`);
+    if (o.paid != null) L.push(`💰 دفع ${money(o.paid)}${o.points ? `، وأُضيفت ${ptsTxt(o.points)}` : ''}`);
     else L.push(`💰 يبدأ من ${money(startPrice(o.urgency))}`);
     return L.join('\n');
   }
@@ -529,6 +561,11 @@ export class Store extends DurableObject {
       await answer();
       return this.tgOwner(act === 'add' ? 'كم نقطة تضيف؟ اكتب الرقم:' : 'كم نقطة تخصم؟ اكتب الرقم:');
     }
+    if (act === 'pin') {
+      this.setKv('await', JSON.stringify({ t: 'pin', phone: code }));
+      await answer();
+      return this.tgOwner(`اكتب الرمز السري الجديد للعميل ${showPhone(code)} (4 أرقام):`);
+    }
     if (act === 'rs') {
       await answer();
       return this.tgOwner(`متأكد تعيد الرمز السري للعميل ${showPhone(code)}؟ سيُطلب منه اختيار رمز جديد عند دخوله القادم.`,
@@ -569,21 +606,21 @@ export class Store extends DurableObject {
     return answer();
   }
 
-  /* التسليم: الحالة «تسليم»، النقاط = المبلغ × 10، وتُفعَّل الترحيبية مع أول طلب مكتمل */
+  /* التسليم: الحالة «تسليم»، النقاط = المبلغ ÷ 4 (كاملة فقط)، وتُفعَّل الترحيبية مع أول طلب مكتمل */
   async deliver(code, amount, msg) {
     const o = this.row('SELECT * FROM orders WHERE code = ?', code);
     if (!o) return this.tgOwner('الطلب غير موجود.');
     if (o.status >= 3) return this.tgOwner(`الطلب ${code} مسلَّم مسبقاً.`);
     if (!(amount > 0 && amount <= 100000)) return this.tgOwner('المبلغ غير صحيح.');
     const now = Date.now();
-    const pts = Math.round(amount * POINTS_PER_RIYAL);
+    const pts = pointsFor(amount);
     this.run('UPDATE orders SET status = 3, paid = ?, points = ?, updated = ? WHERE code = ?', amount, pts, now, code);
-    this.run(`INSERT INTO ledger (phone, points, status, type, label, order_code, created) VALUES (?, ?, 'confirmed', 'order', ?, ?, ?)`,
+    if (pts > 0) this.run(`INSERT INTO ledger (phone, points, status, type, label, order_code, created) VALUES (?, ?, 'confirmed', 'order', ?, ?, ?)`,
       o.phone, pts, `نقاط الطلب ${code} (${money(amount)})`, code, now);
     const welcome = this.row(`SELECT id FROM ledger WHERE phone = ? AND type = 'welcome' AND status = 'pending'`, o.phone);
     if (welcome) this.run(`UPDATE ledger SET status = 'confirmed', label = 'نقاط ترحيبية', created = ? WHERE id = ?`, now, welcome.id);
     const fresh = this.row('SELECT * FROM orders WHERE code = ?', code);
-    const tail = `\n\n✅ سُلّم. أُضيفت ${pts} نقطة${welcome ? ` و${WELCOME_POINTS} ترحيبية` : ''}. رصيد العميل الآن ${this.balance(o.phone).confirmed} نقطة.`;
+    const tail = `\n\n✅ سُلّم. أُضيفت ${ptsTxt(pts)}${welcome ? ` و${WELCOME_POINTS} ترحيبية` : ''}. رصيد العميل الآن ${ptsTxt(this.balance(o.phone).confirmed)}.`;
     if (msg) {
       await this.tg('editMessageText', { chat_id: msg.chat.id, message_id: msg.message_id, parse_mode: 'HTML',
         text: this.orderText(fresh) + tail, reply_markup: { inline_keyboard: [] } });
@@ -611,13 +648,33 @@ export class Store extends DurableObject {
     const c = this.row('SELECT * FROM customers WHERE phone = ?', phone);
     if (!c) return this.tgOwner(`لا يوجد عميل مسجّل بالرقم ${showPhone(phone)}.`);
     const b = this.balance(phone);
-    const orders = this.all('SELECT code, status FROM orders WHERE phone = ? ORDER BY created DESC LIMIT 5', phone);
-    const L = [`👤 <b>${escHtml(c.name)}</b> · <code>${showPhone(phone)}</code>`, `⭐ الرصيد: ${b.confirmed} نقطة${b.pending ? ` (و${b.pending} بانتظار أول طلب مكتمل)` : ''}`];
-    if (orders.length) L.push('🧾 آخر الطلبات: ' + orders.map(o => `${o.code} ${STAGE_ICON[o.status]}`).join('، '));
-    if (c.locked_until > Date.now()) L.push('🔒 الدخول موقوف مؤقتاً بسبب محاولات خاطئة.');
-    const kb = [[{ text: '➕ إضافة نقاط', callback_data: `add:${phone}` }, { text: '➖ خصم نقاط', callback_data: `sub:${phone}` }],
-      [{ text: '🔑 إعادة الرمز السري', callback_data: `rs:${phone}` }]];
+    const stats = this.row(`SELECT COUNT(*) AS n, COALESCE(SUM(CASE WHEN status = 3 THEN 1 END), 0) AS done,
+      COALESCE(SUM(paid), 0) AS paid FROM orders WHERE phone = ?`, phone);
+    const seen = this.row('SELECT MAX(seen) AS t FROM sessions WHERE phone = ?', phone).t;
+    const coupons = this.all('SELECT code, value FROM coupons WHERE phone = ? AND used_at IS NULL ORDER BY created DESC', phone);
+    const orders = this.all('SELECT code, status, urgency, paid, created FROM orders WHERE phone = ? ORDER BY created DESC LIMIT 5', phone);
+    const L = [
+      `👤 <b>${escHtml(c.name)}</b> · <code>${showPhone(phone)}</code>`,
+      `📅 مسجّل من ${fmtDay(c.created)}${seen ? ` · آخر نشاط ${ago(seen)}` : ''}`,
+      `⭐ الرصيد: ${ptsTxt(b.confirmed)}${b.pending ? ` (و${b.pending} بانتظار أول طلب مكتمل)` : ''}`,
+      `🧾 الطلبات: ${stats.n}${stats.n ? ` (${stats.done} مسلّمة) · مجموع المدفوع ${money(stats.paid)}` : ''}`
+    ];
+    if (coupons.length) L.push('🎟 كوبونات لم تُستخدم: ' + coupons.map(x => `${x.code} (${money(x.value)})`).join('، '));
+    if (c.locked_until > Date.now()) L.push('🔒 الدخول موقوف مؤقتاً بسبب محاولات رمز خاطئة.');
+    else if (c.fails) L.push(`⚠️ محاولات رمز خاطئة: ${c.fails}`);
+    if (c.pin_reset) L.push('🔄 بانتظار أن يختار رمزاً جديداً.');
+    L.push('🔐 الرمز السري محفوظ مشفّراً ولا يظهر لأحد، لكن تقدر تعطيه رمزاً جديداً.');
+    if (orders.length) {
+      L.push('', '<b>آخر الطلبات</b>');
+      orders.forEach(o => L.push(`${STAGE_ICON[o.status]} ${o.code} · ${fmtDay(o.created)} · ${(URGENCY[o.urgency] || URGENCY.normal).label}${o.paid != null ? ` · دفع ${money(o.paid)}` : ''}`));
+    }
+    const kb = [
+      [{ text: '💬 واتساب', url: `https://wa.me/${phone}` }],
+      [{ text: '➕ إضافة نقاط', callback_data: `add:${phone}` }, { text: '➖ خصم نقاط', callback_data: `sub:${phone}` }],
+      [{ text: '🔑 أعطه رمزاً جديداً', callback_data: `pin:${phone}` }, { text: '🔄 يختار رمزه بنفسه', callback_data: `rs:${phone}` }]
+    ];
     orders.filter(o => o.status < 3).forEach(o => kb.push([{ text: `فتح ${o.code}`, callback_data: `open:${o.code}` }]));
     return this.tgOwner(L.join('\n'), { reply_markup: { inline_keyboard: kb } });
   }
+
 }

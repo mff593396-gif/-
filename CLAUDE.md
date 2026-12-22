@@ -62,7 +62,7 @@ Project skill in `.claude/skills/graphify/` (from Graphify-Labs/graphify v0.9.12
 
 Official site https://zubdat-alafkar.mff593396.workers.dev/ . The owner confirmed everything through PR #12 (site, accounts, bot); PR #14 (new points rule, wipe, customer card, owner-set PIN) is deployed and passed local tests, but the owner has not reported trying it yet.
 
-- **Design:** first redesign (PRs #9, #10); the second one is described under Invariants and replaces it once its PR is merged.
+- **Design:** second redesign (PR #16, merged 2026-12-22), described under Invariants. It replaced the first one (PRs #9, #10).
 - **Ordering:** custom orders from 20 SAR with a delivery-speed choice (عادي / مستعجل +10% / ضروري +30%). An order needs an account; it is saved on the server, then WhatsApp opens with the ready message. 15 orders a day for the whole shop.
 - **Accounts:** phone + 4-digit PIN, sessions in an HttpOnly cookie, orders and points visible from any device.
 - **Points:** quarter point per riyal, whole points only; welcome 5; rewards 10/25/50 points for 2/6/15 SAR. Old points were wiped on 2026-12-06 (coupons kept).
@@ -80,6 +80,8 @@ Official site https://zubdat-alafkar.mff593396.workers.dev/ . The owner confirme
 | #11 | Dec 5 | Official site moved to the Cloudflare Worker; old links redirect with visitor data |
 | #12 | Dec 5 | Server accounts, orders, points, coupons; Telegram owner bot; points tool retired |
 | #14 | Dec 6 | Quarter point per riyal, rewards ÷ 10, one-time points wipe, richer customer card, owner-set PIN |
+| #15 | Dec 8 | CLAUDE.md status |
+| #16 | Dec 22 | Second redesign: the dot as the thread, Reem Kufi and Zain self-hosted, books on a shelf, phone tab bar |
 
 ### Owner setup already done
 
@@ -87,6 +89,7 @@ Cloudflare project `zubdat-alafkar` (Workers Builds from `main`, build `sh tools
 
 ### Open items
 
-- Second redesign: approved by the owner from screenshots, PR open, waiting for «انشر» after they try the preview link. Netlify previews have no server, so accounts and orders do not work there.
+- No open tasks.
+- Cloudflare's branch preview build (`Workers Builds` check on PR commits) has failed on every branch since PR #12, while every production build on `main` succeeded. The cause is in the Cloudflare build log, which this repo cannot see. Judge a deploy by the check on the merge commit, not on the PR.
 - Around early January 2027: the Netlify site can be deleted (its redirect is no longer needed by then).
 - Ideas mentioned to the owner but not started: a custom domain (would need another origin move, see skill `static-hosting-moves`), reviews/portfolio section, referral rewards, automated tests in CI.

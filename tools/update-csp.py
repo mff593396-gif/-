@@ -17,8 +17,8 @@ PAGES = {
     ROOT / "index.html": (
         "default-src 'self'; "
         "script-src {hashes}; "
-        "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; "
-        "font-src https://fonts.gstatic.com; "
+        "style-src 'self' 'unsafe-inline'; "
+        "font-src 'self'; "
         "img-src 'self' data:; "
         "manifest-src 'self'; "
         "connect-src 'self'; "

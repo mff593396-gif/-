@@ -7,4 +7,5 @@ rm -rf dist
 mkdir -p dist
 cp index.html sw.js manifest.webmanifest _headers dist/
 cp -R icons dist/icons
+cp -R fonts dist/fonts
 echo "dist ready:"; ls -R dist

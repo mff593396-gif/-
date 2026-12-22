@@ -2,7 +2,7 @@
    - الصفحة: من الشبكة أولاً (فتصل التحديثات فوراً)، ومن النسخة المحفوظة عند انقطاع الإنترنت.
    - الأيقونات والملفات الثابتة: من النسخة المحفوظة أولاً.
    غيّر VERSION عند تغيير الأيقونات أو قائمة CORE ليُحدَّث المحفوظ. */
-const VERSION = 'kf-v2';
+const VERSION = 'kf-v3';
 const CORE = [
   './',
   './manifest.webmanifest',
@@ -10,7 +10,10 @@ const CORE = [
   './icons/icon-192.png',
   './icons/icon-512.png',
   './icons/icon-maskable-512.png',
-  './icons/apple-touch-icon.png'
+  './icons/apple-touch-icon.png',
+  './fonts/reem-kufi.woff2',
+  './fonts/zain-400.woff2',
+  './fonts/zain-700.woff2'
 ];
 
 self.addEventListener('install', event => {
@@ -29,8 +32,8 @@ self.addEventListener('fetch', event => {
   const req = event.request;
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
-  // نتعامل مع ملفات الموقع فقط، ونترك الخطوط الخارجية وأداة النقاط للمتصفح
-  if (url.origin !== self.location.origin || url.pathname.includes('/tools/')) return;
+  // نتعامل مع ملفات الموقع فقط. الحساب والطلبات (/api) تأتي من الخادم دائماً ولا تُحفظ هنا
+  if (url.origin !== self.location.origin || url.pathname.startsWith('/api/')) return;
 
   if (req.mode === 'navigate') {
     event.respondWith(

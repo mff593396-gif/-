@@ -9,5 +9,9 @@
 /sw.js
   Cache-Control: no-cache
 
+# الخطوط لا تتغير: تُحفظ في جهاز الزائر سنة
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+
 /manifest.webmanifest
   Content-Type: application/manifest+json

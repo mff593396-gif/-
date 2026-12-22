@@ -13,7 +13,8 @@ Arabic RTL site for student/knowledge services. Customers build a custom order, 
 
 | Path | What |
 |---|---|
-| `index.html` | The whole site: markup, CSS, JS in one file. Hash routes `#about #order #orders #points #faq`. `#about` is the home page: hero with an example order slip, services, steps, prices by delivery speed, why us, FAQ teaser, closing CTA. |
+| `index.html` | The whole site: markup, CSS, JS in one file. Hash routes `#about #order #orders #points #faq`. `#about` is the home page: hero paragraph + headline, services index, steps with an example chat, prices as books, points calculator, facts + FAQ, closing CTA. |
+| `fonts/` | Self-hosted subset fonts (Reem Kufi 600–700, Zain 400 and 700) and their OFL licences. |
 | `worker/index.js` | Server: `/api/*` (status, login, logout, me, orders, redeem) and `/tg/webhook` (owner bot). One Durable Object `Store` with SQLite tables customers, sessions, orders, ledger, coupons, kv, hits. |
 | `tools/update-csp.py` | Recomputes CSP script hashes for `index.html`. |
 | `manifest.webmanifest`, `sw.js`, `icons/` | PWA (installable app, offline). |
@@ -34,11 +35,13 @@ Arabic RTL site for student/knowledge services. Customers build a custom order, 
 - **Accounts and points (server):** login = phone + 4-digit PIN (PBKDF2, 5 wrong → 15 min lock, owner can reset from the bot so the next login picks a new PIN). Session is an HttpOnly SameSite=Strict cookie `kf_s`; every POST needs header `x-kf: 1` and same Origin. Points = a quarter point per riyal from the first riyal, whole points only (`floor(paid / 4)`), added only when the owner marks an order delivered with the paid amount in the bot; the 5 welcome points are pending until the first delivered order. Rewards: 10 → 2 SAR, 25 → 6, 50 → 15. The old 10-per-riyal points were wiped once (kv flag `wipe_points_2026_12`, ledger cleared, coupons kept). Use `ptsTxt(n)` for «نقطة/نقطتان/نقاط» with numbers. Coupons are created and validated by the server. Daily limit 15 orders is global (Saudi day). Signed points links and `tools/points-signer.html` are retired; old `#points?c=` links show a notice. Constants live in both `worker/index.js` and `CONFIG` in `index.html`: keep them equal.
 - **Owner bot:** secret `TELEGRAM_TOKEN` (dashboard). The webhook registers itself on the first `/api/status` on `SITE_HOST`, with a random secret token checked on every update. The owner claims the bot by sharing their own Telegram contact; it must equal `OWNER_PHONE`, and only one owner can be linked (`kv.owner_chat`). Buttons: status steps, delivered → amount buttons or typed amount, menu for open orders, customer lookup, today summary. The customer card shows registration date, last activity, balance, orders and total paid, unused coupons, last 5 orders, lock state; buttons for WhatsApp, +/- points, set a new PIN typed by the owner (then a WhatsApp button that sends it), or let the customer pick one. PINs are never shown: only their PBKDF2 hash is stored. Tests can point `TG_API` at a fake server.
 - **Orders and prices:** custom orders only. Prices start from 20 SAR (`CONFIG.MIN_PRICE`, also written in page text: search `20 ريال`). The order form has a delivery-speed choice (`URGENCY`): عادي +0% (by size), مستعجل +10% (within 1 to 1.5 days), ضروري +30% (same day). It is stored per order and shown in cart, preview, WhatsApp message and order cards; it resets to عادي after sending. The owner still sends the final price on WhatsApp. Default theme is light (white); dark only when chosen.
-- **Design (Dec 2026 redesign, from the owner's reference screenshots):** paper `#F7F4EE`, deep plum `--plum #2B1858` for featured surfaces (slip, featured cards, footer), gold `--gold #F2AC17` (the logo drop) as accent. Fonts: Alexandria (headings) + Readex Pro (body). Floating pill top bar with inline nav on desktop (`.topnav`, kept in sync by `route()`), drawer on mobile. Line icons are SVG symbols (`i-sum i-cap i-image i-book i-bulb i-tag i-clock i-shield i-bolt i-flame`, `drop-mark`); emojis remain only in the WhatsApp message. Owner asked that it must not look AI-made: no invented stats or claims, no eyebrow labels, numbers only on the real 4-step sequence.
-- **Hero motion:** one CSS-only load sequence (skill `css-load-sequence`): the head script adds `hero-anim` unless reduced motion; headline lines rise, then the slip prints in when 30% visible (IntersectionObserver adds `.play`), the logo drop falls onto the price, `.done` stops replays. Slip speed buttons and price-tier buttons set `state.urgency` (`pick-speed`, `slip-order`). Prices shown from `startPrice()` via `data-price-of`.
-- **Scroll motion (owner asked for it):** `setupReveal()` marks home sections and cards `data-reveal`; an IntersectionObserver adds `.in` once, staggering items that enter together (`--rd`); the steps line draws after its step. Uses the individual `translate`/`opacity` properties so it never fights the price tiers' hover, which uses `scale`/`rotate`: on fine pointers `.tier:hover` grows 5% and tilts 2deg clockwise with a spring ease; on touch screens `setupTierLift()` gives the tier crossing the middle of the screen `.lift` (3%, 1.5deg). All off under reduced motion (no `hero-anim` class).
+- **Design (second redesign, Dec 2026, approved by the owner from screenshots):** the thread is «نقطة»: the dot of the logo's خ = the gold drop = a loyalty point, so the drop shape is reserved for that (headline dot, current page, step 4, tracker's current stage, points, facts bullets, phone order tab). Full-width colour fields: plum `#2B1858`, gold `#F2AC17`, white, lilac mist `#F5F2FB`; no beige, no floating card grids. The gold highlighter marks what matters (hero words, hovered service, selected option). Reem Kufi (kufi of book titles) only for large headings and numbers, never below ~36px because it tangles; Zain for everything else (skill `self-host-arabic-fonts`). No third-party requests. No invented stats, no eyebrow labels, numbers only on the real 4-step sequence; the chat is labelled as an example. Emojis only in WhatsApp and Telegram messages.
+- **Home sections:** hero words are buttons (`pick` + `data-service`). Services are a book index with dotted leaders. Prices are `.book`s on a `.shelf`: heights follow `--p` (20/22/26), standing covers from 900px, a stack of spines below; they lean on hover, and on touch the one crossing mid-screen leans (`setupTierLift`), which the owner asked for. `setupCalc()` drives the points calculator from `CONFIG` (10 drops per row = first reward).
+- **Headline:** `h1` is SVG outlines plus `.sr-only` text; the drop's position is in percent of the outline (skill `arabic-outline-headline`, has the script). Changing the wording means regenerating it.
+- **Motion:** CSS only, once, gated by `hero-anim` from the head script and off under reduced motion (skill `css-load-sequence`): paragraph dims while the highlighter sweeps, headline rises, the drop falls onto the خ, `.done` after 2.7s. On scroll, `setupReveal()` adds `.in`: chat bubbles slide from their side, the steps line draws, books land on the shelf.
+- **Phone:** bottom `.tabbar` below 760px (hides while typing; `--tabbar` offsets the cart bar), top bar keeps logo, theme and cart; the drawer opens from «المزيد» (`data-action="menu"`). Inner pages start with a plum `.view-head` band that the first panel overlaps.
 - **Logo:** inline SVG `<symbol id="logo-mark">` (purple single-stroke «خ» via `currentColor`, gold drop). Icons in `icons/` are rendered from it (skill `logo-to-svg`). When cached files change, bump `VERSION` in `sw.js`.
-- **Preview-safe:** storage falls back to memory, forms work by button click, intro re-measures on resize (skill `preview-safe-pages`).
+- **Preview-safe:** storage falls back to memory, forms work by button click (skill `preview-safe-pages`).
 
 ## Testing
 
@@ -53,13 +56,13 @@ Project skill in `.claude/skills/graphify/` (from Graphify-Labs/graphify v0.9.12
 - Limit: the AST pass does not parse the inline `<script>` in `index.html`, so for the site JS read the file directly; `worker/index.js` is a plain JS file and is in the graph. A full `/graphify` run (semantic, uses the model) covers both.
 - `graphify-out/` must never be committed: Netlify publishes the repo root.
 
-## Status (2026-12-08)
+## Status (2026-12-22)
 
 ### Live now (all merged to `main`, Cloudflare production build green)
 
 Official site https://zubdat-alafkar.mff593396.workers.dev/ . The owner confirmed everything through PR #12 (site, accounts, bot); PR #14 (new points rule, wipe, customer card, owner-set PIN) is deployed and passed local tests, but the owner has not reported trying it yet.
 
-- **Design:** plum and gold redesign from the owner's references, short load animation (headline, example order slip, logo drop on the price), scroll reveal, price tiers that grow and tilt on hover (desktop) or when centred (phone).
+- **Design:** first redesign (PRs #9, #10); the second one is described under Invariants and replaces it once its PR is merged.
 - **Ordering:** custom orders from 20 SAR with a delivery-speed choice (عادي / مستعجل +10% / ضروري +30%). An order needs an account; it is saved on the server, then WhatsApp opens with the ready message. 15 orders a day for the whole shop.
 - **Accounts:** phone + 4-digit PIN, sessions in an HttpOnly cookie, orders and points visible from any device.
 - **Points:** quarter point per riyal, whole points only; welcome 5; rewards 10/25/50 points for 2/6/15 SAR. Old points were wiped on 2026-12-06 (coupons kept).
@@ -84,6 +87,6 @@ Cloudflare project `zubdat-alafkar` (Workers Builds from `main`, build `sh tools
 
 ### Open items
 
-- No open tasks or PRs.
+- Second redesign: approved by the owner from screenshots, PR open, waiting for «انشر» after they try the preview link. Netlify previews have no server, so accounts and orders do not work there.
 - Around early January 2027: the Netlify site can be deleted (its redirect is no longer needed by then).
 - Ideas mentioned to the owner but not started: a custom domain (would need another origin move, see skill `static-hosting-moves`), reviews/portfolio section, referral rewards, automated tests in CI.
